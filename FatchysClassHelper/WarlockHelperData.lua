@@ -6,7 +6,7 @@
 -- A raid item looks like: { id = 12345, name = "Item", raid = true, size = 20, boss = "Boss", raidName = "Raid" }
 WarlockHelperData = {
   format = 1,
-  updated = "2026-12-18",
+  updated = "2026-12-19",
   talentPlan = {
     affl = "Affliction: damage over time and drains. Suppression for hit (17% cap).",
     demo = "Demonology: Demonic Pact path with an active demon. Suppression 5/5 for hit.",
@@ -298,11 +298,23 @@ WarlockHelperData = {
     },
   },
   talentBuilds = {
-    affl = {},
-    demo = {},
-    destro = {},
+    affl = {
+      { title = "Affliction 35/16/0", src = "HC Helper (hardcorehelper.com), updated 2026-11-30", note = "Suggested, untested build from the guide (trees as of the Nov 25 hotfixes); no raid logs exist yet. Ranks add up to the stated split.",
+        talents = { { "Suppression", 5 }, { "Improved Corruption", 5 }, { "Improved Drains", 3 }, { "Improved Bane of Agony", 2 }, { "Pandemic", 3 }, { "Malevolence", 5 }, { "Nightfall", 2 }, { "Siphon Life", 1 }, { "Soul Siphon", 3 }, { "Shadow Mastery", 5 }, { "Wrack", 1 }, { "Demonic Embrace", 5 }, { "Unholy Power", 3 }, { "Demonic Aegis", 2 }, { "Fel Vitality", 3 }, { "Demonic Sacrifice", 1 }, { "Master Summoner", 2 } } },
+    },
+    demo = {
+      { title = "Demonology 0/31/20", src = "HC Helper (hardcorehelper.com), updated 2026-11-30", note = "Suggested, untested build from the guide (trees as of the Nov 25 hotfixes); no raid logs exist yet. Ranks add up to the stated split.",
+        talents = { { "Demonic Embrace", 5 }, { "Unholy Power", 5 }, { "Demonic Aegis", 2 }, { "Fel Vitality", 3 }, { "Demonic Sacrifice", 1 }, { "Master Summoner", 2 }, { "Decimation", 2 }, { "Fel Domination", 1 }, { "Soul Link", 1 }, { "Demonic Knowledge", 3 }, { "Master Demonologist", 5 }, { "Demonic Pact", 1 }, { "Improved Shadow Bolt", 5 }, { "Bane", 5 }, { "Molten Skin", 2 }, { "Cataclysm", 3 }, { "Ruin", 5 } } },
+    },
+    destro = {
+      { title = "Destruction 0/13/38", src = "HC Helper (hardcorehelper.com), updated 2026-11-30", note = "Suggested, untested build from the guide (trees as of the Nov 25 hotfixes); no raid logs exist yet. Ranks add up to the stated split.",
+        talents = { { "Demonic Embrace", 5 }, { "Demonic Aegis", 2 }, { "Fel Vitality", 3 }, { "Demonic Sacrifice", 1 }, { "Master Summoner", 2 }, { "Improved Shadow Bolt", 5 }, { "Bane", 5 }, { "Cataclysm", 3 }, { "Aftermath", 2 }, { "Ruin", 5 }, { "Shadowburn", 1 }, { "Intensity", 3 }, { "Agonizing Flames", 3 }, { "Conflagrate", 1 }, { "Bane of Havoc", 1 }, { "Fire and Brimstone", 3 }, { "Shadow and Flame", 5 }, { "Incinerate", 1 } } },
+    },
   },
   changes = {
     "2026-12-18: Fatchy's Class Helper lists created for Warlock.",
+    "2026-12-19: Affl: level 60 talent build added (Affliction 35/16/0) from HC Helper.",
+    "2026-12-19: Demo: level 60 talent build added (Demonology 0/31/20) from HC Helper.",
+    "2026-12-19: Destro: level 60 talent build added (Destruction 0/13/38) from HC Helper.",
   },
 }

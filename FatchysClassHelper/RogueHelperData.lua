@@ -6,7 +6,7 @@
 -- A raid item looks like: { id = 12345, name = "Item", raid = true, size = 20, boss = "Boss", raidName = "Raid" }
 RogueHelperData = {
   format = 1,
-  updated = "2026-12-18",
+  updated = "2026-12-19",
   talentPlan = {
     assn = "Assassination: poisons and Mutilate. Daggers in both hands.",
     combat = "Combat: Blade Flurry, Adrenaline Rush, Dual Wield Specialization. Hit cap 8% (Precision gives 3%).",
@@ -324,11 +324,23 @@ RogueHelperData = {
     },
   },
   talentBuilds = {
-    assn = {},
-    combat = {},
-    sub = {},
+    assn = {
+      { title = "Assassination 38/13/0", src = "HC Helper (hardcorehelper.com), updated 2026-11-30", note = "Suggested, untested build from the guide (trees as of the Nov 25 hotfixes); no raid logs exist yet. Ranks add up to the stated split.",
+        talents = { { "Remorseless Attacks", 2 }, { "Malice", 5 }, { "Ruthlessness", 3 }, { "Improved Slice and Dice", 3 }, { "Vigor", 2 }, { "Lethality", 2 }, { "Vile Poisons", 5 }, { "Cold Blood", 1 }, { "Improved Poisons", 5 }, { "Relentless Strikes", 5 }, { "Venom", 1 }, { "Seal Fate", 3 }, { "Mutilate", 1 }, { "Coup de Grace", 3 }, { "Efficient Strikes", 2 }, { "Puncturing Wounds", 3 }, { "Deflection", 2 }, { "Precision", 3 } } },
+    },
+    combat = {
+      { title = "Combat 15/36/0", src = "HC Helper (hardcorehelper.com), updated 2026-11-30", note = "Suggested, untested build from the guide (trees as of the Nov 25 hotfixes); no raid logs exist yet. Ranks add up to the stated split.",
+        talents = { { "Remorseless Attacks", 2 }, { "Malice", 5 }, { "Ruthlessness", 3 }, { "Improved Slice and Dice", 3 }, { "Lethality", 2 }, { "Coup de Grace", 3 }, { "Efficient Strikes", 2 }, { "Deflection", 3 }, { "Precision", 3 }, { "Endurance", 2 }, { "Riposte", 1 }, { "Composure", 2 }, { "Flawless Execution", 1 }, { "Weapon Expertise", 2 }, { "Aggression", 3 }, { "Dual Wield Specialization", 2 }, { "Blade Flurry", 1 }, { "Hack and Slash", 5 }, { "Flash of Steel", 5 }, { "Adrenaline Rush", 1 } } },
+    },
+    sub = {
+      { title = "Subtlety 20/0/31", src = "HC Helper (hardcorehelper.com), updated 2026-11-30", note = "Suggested, untested build from the guide (trees as of the Nov 25 hotfixes); no raid logs exist yet. Ranks add up to the stated split.",
+        talents = { { "Remorseless Attacks", 2 }, { "Malice", 5 }, { "Ruthlessness", 3 }, { "Improved Slice and Dice", 3 }, { "Vigor", 2 }, { "Lethality", 2 }, { "Cold Blood", 1 }, { "Improved Poisons", 2 }, { "Opportunity", 5 }, { "Dirty Deeds", 2 }, { "Camouflage", 1 }, { "Improved Ambush", 3 }, { "Initiative", 3 }, { "Premeditation", 1 }, { "Serrated Blades", 3 }, { "Elusiveness", 2 }, { "Ghostly Strike", 1 }, { "Heightened Senses", 2 }, { "Preparation", 1 }, { "Hemorrhage", 1 }, { "Boot Knife", 5 }, { "Death Mark", 1 } } },
+    },
   },
   changes = {
     "2026-12-18: Fatchy's Class Helper lists created for Rogue.",
+    "2026-12-19: Assn: level 60 talent build added (Assassination 38/13/0) from HC Helper.",
+    "2026-12-19: Combat: level 60 talent build added (Combat 15/36/0) from HC Helper.",
+    "2026-12-19: Sub: level 60 talent build added (Subtlety 20/0/31) from HC Helper.",
   },
 }

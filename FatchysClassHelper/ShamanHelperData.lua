@@ -6,7 +6,7 @@
 -- A raid item looks like: { id = 12345, name = "Item", raid = true, size = 20, boss = "Boss", raidName = "Raid" }
 ShamanHelperData = {
   format = 1,
-  updated = "2026-12-18",
+  updated = "2026-12-19",
   talentPlan = {
     ele = "Elemental: 35 points deep Elemental to Lightning Mastery, 11 in Restoration for Water Shield, 5 in Enhancement for Thundering Strikes. Hit and Mana per 5 seconds first.",
     enh = "Enhancement: deep Enhancement to Stormstrike with Elemental support, two-handed weapon (Forest Defender's Axe). Hit cap 8%.",
@@ -81,8 +81,8 @@ ShamanHelperData = {
         { id = 11832, name = "Burst of Knowledge", src = "Blackrock Depths" },
       },
       main = {
-        { id = 278209, name = "Bandalar's Grasp", raid = true, size = 20, boss = "boss not confirmed", raidName = "Hyjal Summit" },
-        { id = 278668, name = "The Tangleclaw", raid = true, size = 10, boss = "boss not confirmed", raidName = "Barrow Deeps", guess = true },
+        { id = 278209, name = "Bandalar's Grasp", raid = true, size = 20, boss = "Bandalar", raidName = "Hyjal Summit" },
+        { id = 278668, name = "The Tangleclaw", raid = true, size = 10, boss = "Elder Tangleclaw", raidName = "Barrow Deeps", guess = true },
         { id = 13964, name = "Witchblade", src = "Scholomance, Kirtonos the Herald", guess = true, scholo = true },
         { id = 18396, name = "Mind Carver", src = "Dire Maul West, Prince Tortheldrin" },
         { id = 18048, name = "Mastersmith's Hammer", src = "Blacksmithing" },
@@ -98,7 +98,7 @@ ShamanHelperData = {
         { id = 228176, name = "Totem of Thunder", src = "Enchanting 300 (formula for 240 Merchant's Favor)" },
         { id = 23199, name = "Totem of the Storm", src = "World drop (Auction House)" },
         { id = 249398, name = "Polished Driftwood Icon", src = "Enchanting 130 (formula for 45 Merchant's Favor)" },
-        { id = 278963, name = "Totem of Elders", raid = true, size = 10, boss = "boss not confirmed", raidName = "Barrow Deeps" },
+        { id = 278963, name = "Totem of Elders", raid = true, size = 10, boss = "Elder Tangleclaw", raidName = "Barrow Deeps" },
       },
     },
     enh = {
@@ -147,20 +147,20 @@ ShamanHelperData = {
         { id = 252486, name = "Ironfeather Leggings", src = "Leatherworking" },
         { id = 227020, name = "Legplates of The Five Thunders", src = "Tier 0.5 quests" },
         { id = 12963, name = "Blademaster Leggings", src = "Upper Blackrock Spire" },
-        { id = 278436, name = "Leggings of Borrowed Flesh", raid = true, size = 20, boss = "boss not confirmed", raidName = "Hyjal Summit" },
-        { id = 278443, name = "Leggings of Ancient Council", raid = true, size = 20, boss = "boss not confirmed", raidName = "Hyjal Summit" },
+        { id = 278436, name = "Leggings of Borrowed Flesh", raid = true, size = 20, boss = "Gharalis the Abyssal", raidName = "Hyjal Summit" },
+        { id = 278443, name = "Leggings of Ancient Council", raid = true, size = 20, boss = "Council of Thorns", raidName = "Hyjal Summit" },
         { id = 15062, name = "Devilsaur Leggings", src = "Leatherworking" },
         { id = 14612, name = "Bloodmail Legguards", src = "Scholomance", guess = true, scholo = true },
       },
       feet = {
-        { id = 278274, name = "Summitrider Footpads", raid = true, size = 20, boss = "boss not confirmed", raidName = "Hyjal Summit" },
+        { id = 278274, name = "Summitrider Footpads", raid = true, size = 20, boss = "Sylvestris Dusksong", raidName = "Hyjal Summit" },
         { id = 227023, name = "Treads of The Five Thunders", src = "Tier 0.5 quests" },
         { id = 14616, name = "Bloodmail Boots", src = "Scholomance", guess = true, scholo = true },
-        { id = 278409, name = "Ashleaf Treads", raid = true, size = 20, boss = "boss not confirmed", raidName = "Hyjal Summit" },
+        { id = 278409, name = "Ashleaf Treads", raid = true, size = 20, boss = "Council of Thorns", raidName = "Hyjal Summit" },
         { id = 22231, name = "Kayser's Boots of Precision", src = "War Master Voone, LBRS" },
         { id = 280953, name = "Spiritcaller Treads", raid = true, size = 20, boss = "Tracker Stillwind (tier token, Loren Ravenlock)", raidName = "Hyjal Summit" },
         { id = 13967, name = "Windreaver Greaves", src = "Scholomance", guess = true, scholo = true },
-        { id = 278301, name = "Phasewalkers", raid = true, size = 20, boss = "boss not confirmed", raidName = "Hyjal Summit" },
+        { id = 278301, name = "Phasewalkers", raid = true, size = 20, boss = "Anara Chillwind", raidName = "Hyjal Summit" },
       },
       ring = {
         { id = 278426, name = "Gloomrunner's Ring", raid = true, size = 20, boss = "Old Gloomlurker", raidName = "Hyjal Summit" },
@@ -177,7 +177,7 @@ ShamanHelperData = {
       trinket = {
         { id = 22321, name = "Heart of Wyrmthalak", src = "Lower Blackrock Spire, Overlord Wyrmthalak" },
         { id = 13965, name = "Blackhand's Breadth", src = "Quest: For The Horde! (Upper Blackrock Spire)" },
-        { id = 278939, name = "The Hanging Thread", raid = true, size = 10, boss = "boss not confirmed", raidName = "Barrow Deeps" },
+        { id = 278939, name = "The Hanging Thread", raid = true, size = 10, boss = "Khalith the Dreadspinner", raidName = "Barrow Deeps" },
         { id = 17064, name = "Shard of the Scale", raid = true, size = 40, boss = "Onyxia", raidName = "Onyxia's Lair" },
         { id = 18406, name = "Onyxia Blood Talisman", src = "Onyxia" },
         { id = 278208, name = "Seed of Eternity", raid = true, size = 20, boss = "Bandalar", raidName = "Hyjal Summit" },
@@ -193,8 +193,8 @@ ShamanHelperData = {
         { id = 12784, name = "Arcanite Reaper", src = "Blacksmithing (on the AH)" },
         { id = 280018, name = "Hammer of Thundering Hooves", src = "The Shaper's Terrace, Thunderhoof" },
         { id = 12969, name = "Seeping Willow", src = "Upper Blackrock Spire, The Beast" },
-        { id = 278217, name = "Wyr'raendor, the Rotcleaver", raid = true, size = 20, boss = "boss not confirmed", raidName = "Hyjal Summit" },
-        { id = 278427, name = "Worldspine Maul", raid = true, size = 20, boss = "boss not confirmed", raidName = "Hyjal Summit" },
+        { id = 278217, name = "Wyr'raendor, the Rotcleaver", raid = true, size = 20, boss = "Ancient of Decay", raidName = "Hyjal Summit" },
+        { id = 278427, name = "Worldspine Maul", raid = true, size = 20, boss = "The Wild King", raidName = "Hyjal Summit" },
         { id = 18420, name = "Bonecrusher", src = "Quest: Dire Maul" },
       },
       off = {
@@ -204,7 +204,7 @@ ShamanHelperData = {
       ranged = {
         { id = 272432, name = "Totem of the Maelstrom", src = "50 Undermine Real" },
         { id = 22395, name = "Totem of Rage", src = "Blackrock Depths, Magmus" },
-        { id = 278440, name = "Totem of The Undergrove", raid = true, size = 20, boss = "boss not confirmed", raidName = "Hyjal Summit" },
+        { id = 278440, name = "Totem of The Undergrove", raid = true, size = 20, boss = "Gharalis the Abyssal", raidName = "Hyjal Summit" },
         { id = 249398, name = "Polished Driftwood Icon", src = "Enchanting 130 (formula for 45 Merchant's Favor)" },
         { id = 278963, name = "Totem of Elders", raid = true, size = 10, boss = "Elder Tangleclaw", raidName = "Barrow Deeps" },
         { id = 23199, name = "Totem of the Storm", src = "World drop (Auction House)" },
@@ -293,11 +293,24 @@ ShamanHelperData = {
     },
   },
   talentBuilds = {
-    ele = {},
-    enh = {},
-    resto = {},
+    ele = {
+      { title = "Elemental 32/19/0", src = "HC Helper (hardcorehelper.com), updated 2026-11-30", note = "Suggested, untested build from the guide (trees as of the Nov 25 hotfixes); no raid logs exist yet. Ranks add up to the stated split.",
+        talents = { { "Convection", 5 }, { "Concussion", 5 }, { "Reverberation", 2 }, { "Elemental Alacrity", 3 }, { "Call of Flame", 1 }, { "Elemental Focus", 1 }, { "Eye of the Storm", 3 }, { "Elemental Reach", 2 }, { "Call of Thunder", 1 }, { "Lightning Overload", 3 }, { "Elemental Fury", 5 }, { "Lightning Mastery", 1 }, { "Thundering Strikes", 5 }, { "Ancestral Knowledge", 5 }, { "Guardian Totems", 2 }, { "Elemental Weapons", 3 }, { "Shamanistic Focus", 1 }, { "Toughness", 3 } } },
+    },
+    enh = {
+      { title = "Enhancement 0/34/17", src = "HC Helper (hardcorehelper.com), updated 2026-11-30", note = "Suggested, untested build from the guide (trees as of the Nov 25 hotfixes); no raid logs exist yet. Ranks add up to the stated split.",
+        talents = { { "Thundering Strikes", 5 }, { "Ancestral Knowledge", 5 }, { "Mental Dexterity", 3 }, { "Elemental Weapons", 3 }, { "Shamanistic Focus", 1 }, { "Flurry", 5 }, { "Stormstrike", 1 }, { "Spirit Weapons", 1 }, { "Mental Quickness", 2 }, { "Improved Stormstrike", 2 }, { "Maelstrom Weapon", 5 }, { "Rage of the Farseer", 1 }, { "Tidal Focus", 5 }, { "Mindfulness", 3 }, { "Natural Grace", 1 }, { "Totemic Focus", 5 }, { "Improved Reincarnation", 2 }, { "Water Shield", 1 } } },
+    },
+    resto = {
+      { title = "Restoration 0/14/37", src = "HC Helper (hardcorehelper.com), updated 2026-11-30", note = "Suggested, untested build from the guide (trees as of the Nov 25 hotfixes); no raid logs exist yet. Ranks add up to the stated split.",
+        talents = { { "Earth's Grasp", 2 }, { "Thundering Strikes", 5 }, { "Ancestral Knowledge", 5 }, { "Guardian Totems", 2 }, { "Improved Healing Wave", 5 }, { "Tidal Focus", 5 }, { "Mindfulness", 3 }, { "Totemic Focus", 4 }, { "Ancestral Healing", 3 }, { "Water Shield", 1 }, { "Tidal Mastery", 5 }, { "Mana Tide Totem", 1 }, { "Healing Way", 3 }, { "Nature's Swiftness", 1 }, { "Purification", 5 }, { "Riptide", 1 } } },
+    },
   },
   changes = {
-    "2026-12-18: Shaman: added Shaman with Elemental, Enhancement and Restoration BiS lists, quests, enchants and raid loot.",
+    "2026-12-18: Fatchy's Class Helper lists created for Shaman.",
+    "2026-12-19: Raid boss names confirmed on Method for 12 Shaman raid items (Bandalar, Elder Tangleclaw, Gharalis the Abyssal, Council of Thorns, Sylvestris Dusksong, Anara Chillwind, Khalith the Dreadspinner, Ancient of Decay, The Wild King).",
+    "2026-12-19: Ele: level 60 talent build added (Elemental 32/19/0) from HC Helper.",
+    "2026-12-19: Enh: level 60 talent build added (Enhancement 0/34/17) from HC Helper.",
+    "2026-12-19: Resto: level 60 talent build added (Restoration 0/14/37) from HC Helper.",
   },
 }

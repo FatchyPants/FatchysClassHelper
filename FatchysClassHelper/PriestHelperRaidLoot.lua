@@ -397,4 +397,28 @@ PriestHelperRaidLoot = {
     { n = "Taragaman the Hungerer", items = { {14149,"Subterranean Cape"},{14148,"Crystalline Cuffs"},{14145,"Cursed Felblade"} } },
     { n = "Jergosh the Invoker", items = { {14150,"Robe of Evocation"},{14147,"Cavedweller Bracers"},{14151,"Chanting Blade"} } },
   } },
+  -- Forever Phase 1 raids (boss assignments from the BiS lists, checked against Method/Mobalytics; not every drop is listed)
+  { key = "barrow_p1", name = "Barrow Deeps", size = 10, bosses = {
+    { n = "Amethrax", items = { {278614,"Strataspike"},{278658,"Crystalline Rampart"},{278920,"Talusguard Legplates"},{278921,"Ring of Violet Diamonds"},{279494,"Vambraces of Echoing Stone"} } },
+    { n = "Chillhowl", items = { {18204,"Eskhandar's Pelt"},{278607,"Auroral Epaulets"},{278615,"Crown of the Hollow Queen"},{278616,"Winterhide Cinch"},{278657,"Deepwell Armguards"},{278666,"Crystalstring Hornbow"},{279493,"Chillhowl's Dominion"} } },
+    { n = "Elder Tangleclaw", items = { {278668,"The Tangleclaw"},{278947,"Hands of the Ancestors"},{278960,"Crown of the Blackmaw"},{278961,"Earthshaker Sabatons"},{278962,"Omenfur Pelt"},{278963,"Totem of Elders"},{279497,"Warbelt of the Wildlord"} } },
+    { n = "Khalith the Dreadspinner", items = { {278659,"Webwoven Sash"},{278664,"Gallowsbough"},{278935,"Scarletfang Vest"},{278939,"The Hanging Thread"},{278942,"Gravesilk Mantle"},{279496,"Broodweaver's Sabatons"} } },
+    { n = "Umbrinoth", items = { {278913,"Umbrinoth's Heart"} } },
+    { n = "Well of Sorrow", items = { {278661,"Hexcalibur"},{278667,"Sorrow's Reflection"},{278928,"Manaflow Bracers"},{278932,"Undertow Legplates"},{278992,"Barrow Bastion"},{279495,"Leggings of Overwhelming Power"} } },
+  } },
+  { key = "hyjal_p1", name = "Hyjal Summit", size = 20, bosses = {
+    { n = "Anara Chillwind", items = { {278221,"Eventide Blade"},{278301,"Phasewalkers"},{278303,"Shattering Star Girdle"},{278304,"Prism of Duality"},{278305,"Wand of Pale Light"},{278311,"Ring of Last Light"},{278500,"Convergence Plate"} } },
+    { n = "Ancient of Decay", items = { {278216,"Bulwark of Lost Seasons"},{278217,"Wyr'raendor, the Rotcleaver"},{278236,"Robe of Withered Boughs"},{278237,"Mask of Festering Madness"},{278239,"Grips of Fading Life"},{278240,"Rootbound Girdle"},{278247,"Hood of Twisted Renewal"},{278270,"Decayer's Drape"},{278271,"Seed of Unreason"},{279484,"Shawl of the Seventh Vision"},{279486,"Dynastic Breastplate"} } },
+    { n = "Bandalar", items = { {278204,"Wildkeeper's Cord"},{278207,"Ironoak Breastplate"},{278208,"Seed of Eternity"},{278209,"Bandalar's Grasp"},{278210,"Moonwake Bands"},{278509,"Vest of the Lightless Sky"},{278513,"Belt of Fallen Kingdoms"},{278519,"Votive Ring"} } },
+    { n = "Council of Thorns", items = { {278392,"Grovemender's Cinch"},{278407,"Gloves of Flourishing Grace"},{278409,"Ashleaf Treads"},{278443,"Leggings of Ancient Council"},{279490,"Vanguard Greathelm"} } },
+    { n = "Elder Minderel", items = { {278312,"Frozen Shoulderpads"},{278314,"Chain of the Dark Elder"},{278315,"Helm of the Unbreakable"},{278317,"Shroud of Vitality"},{278319,"Leggings of the White Summit"},{278320,"Waistband of Ala'ro"},{278321,"Snowdrift Bindings"},{278322,"Bearclaw Bracers"},{278542,"Dreamsap Wristguards"} } },
+    { n = "Gharalis the Abyssal", items = { {278432,"Helm of the Empty Vessel"},{278433,"Loop of Lingering Echoes"},{278434,"Specterskin Bracers"},{278435,"Bands of the Abyss"},{278436,"Leggings of Borrowed Flesh"},{278439,"Monolith Sabatons"},{278440,"Totem of The Undergrove"},{278441,"Dreamless Sky Epaulets"},{280206,"Abysswalker Greathammer"} } },
+    { n = "Kathris the Haunted", items = { {278229,"Soulrip Staff"},{278445,"Vambraces of Bound Spirit"},{278449,"Tunic of the Restless"},{278453,"Whisperchain Amulet"},{278463,"Shriekstep Slippers"},{278505,"Shackles of Lost Sisters"},{280454,"Manaflare Mantle"},{280917,"Pauldrons of Conviction"},{280929,"Justice Spaulders"},{280942,"Justice Pauldrons"} } },
+    { n = "Nythus the Dreambound", items = { {278394,"Drake Root Pauldrons"},{278405,"Despair's End"},{278448,"Lucid Slumber Leggings"},{278464,"Gloves of Bitter Service"},{278475,"Gorget of Remorse"} } },
+    { n = "Old Gloomlurker", items = { {278226,"Wand of Forgotten Wails"},{278414,"Miststalker Leggings"},{278418,"Suffocating Gauntlets"},{278419,"Old Gloomlurker Eye"},{278420,"Robe of Unseen Whispers"},{278421,"Spaulders of Lost Paths"},{278422,"Gloomhide Chestguard"},{278424,"Girdle of the Drowned"},{278426,"Gloomrunner's Ring"},{278508,"Last Seer's Handwraps"},{280912,"Robes of Conviction"},{280913,"Handguards of Conviction"} } },
+    { n = "Sylvestris Dusksong", items = { {278272,"Belt of Restorative Gales"},{278274,"Summitrider Footpads"},{278277,"Huntmaster's Gauntlets"},{278278,"Libram of the Wild Sky"},{278297,"Thundercrest Pauldrons"},{278298,"Skywarden Pendant"},{278546,"Shockseed Amulet"} } },
+    { n = "The Wild King", items = { {278427,"Worldspine Maul"},{278488,"Thaloruun, Crown of the Wild King"},{280213,"Darkened Apotheosis Signet"},{280450,"Manaflare Robes"},{280928,"Justice Breastplate"},{280941,"Justice Chestguard"} } },
+    { n = "Time-Lost Battalion", items = { {278260,"Wraithfang Knives"},{278263,"Spritewing Mantle"},{278267,"Legguards of the Last Stand"},{278269,"Basaltus' Seal"},{278498,"Astraea's Promise"},{278526,"Pauldrons of Zin-Azshari"},{278539,"Astral Veil"} } },
+    { n = "Tracker Stillwind", items = { {278389,"Wildweave Pants"},{278390,"Godhunter Grips"},{278412,"Cloak of the Unerring"},{280452,"Manaflare Boots"},{280926,"Justice Greaves"},{280939,"Justice Sabatons"} } },
+  } },
 }

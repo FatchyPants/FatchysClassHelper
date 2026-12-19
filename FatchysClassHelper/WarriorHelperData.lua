@@ -6,7 +6,7 @@
 -- A raid item looks like: { id = 12345, name = "Item", raid = true, size = 20, boss = "Boss", raidName = "Raid" }
 WarriorHelperData = {
   format = 1,
-  updated = "2026-12-18",
+  updated = "2026-12-19",
   talentPlan = {
     arms = "Arms: deep Arms to Mortal Strike with Fury support (Cruelty, Unbridled Wrath). Two-handed weapon.",
     fury = "Fury: Arms for Mortal Strike or Fury for Bloodthirst and Death Wish, dual wielding. Flurry, Cruelty, Dual Wield Specialization.",
@@ -299,11 +299,23 @@ WarriorHelperData = {
     },
   },
   talentBuilds = {
-    arms = {},
-    fury = {},
-    prot = {},
+    arms = {
+      { title = "Arms 33/18/0", src = "HC Helper (hardcorehelper.com), updated 2026-11-30", note = "Suggested, untested build from the guide (trees as of the Nov 25 hotfixes); no raid logs exist yet. Ranks add up to the stated split.",
+        talents = { { "Improved Heroic Strike", 3 }, { "Improved Rend", 3 }, { "Improved Charge", 2 }, { "Improved Tactical Mastery", 3 }, { "Improved Overpower", 2 }, { "Anger Management", 1 }, { "Deep Wounds", 3 }, { "Two-Handed Weapon Specialization", 3 }, { "Impale", 2 }, { "Bloodthrill", 2 }, { "Sweeping Strikes", 1 }, { "Weaponmaster", 5 }, { "Improved Slam", 2 }, { "Mortal Strike", 1 }, { "Cruelty", 5 }, { "Unbridled Wrath", 5 }, { "Enrage", 5 }, { "Reckless Swings", 1 }, { "Improved Execute", 2 } } },
+    },
+    fury = {
+      { title = "Fury 17/34/0", src = "HC Helper (hardcorehelper.com), updated 2026-11-30", note = "Suggested, untested build from the guide (trees as of the Nov 25 hotfixes); no raid logs exist yet. Ranks add up to the stated split.",
+        talents = { { "Improved Heroic Strike", 3 }, { "Improved Rend", 3 }, { "Improved Charge", 2 }, { "Improved Tactical Mastery", 3 }, { "Anger Management", 1 }, { "Deep Wounds", 3 }, { "Impale", 2 }, { "Cruelty", 5 }, { "Unbridled Wrath", 5 }, { "Furious Precision", 3 }, { "Piercing Howl", 1 }, { "Enrage", 5 }, { "Dual Wield Specialization", 5 }, { "Reckless Swings", 1 }, { "Improved Berserker Rage", 2 }, { "Death Wish", 1 }, { "Improved Whirlwind", 2 }, { "Flurry", 3 }, { "Bloodthirst", 1 } } },
+    },
+    prot = {
+      { title = "Protection 17/0/34", src = "HC Helper (hardcorehelper.com), updated 2026-11-30", note = "Suggested, untested build from the guide (trees as of the Nov 25 hotfixes); no raid logs exist yet. Ranks add up to the stated split.",
+        talents = { { "Improved Heroic Strike", 3 }, { "Deflection", 5 }, { "Improved Rend", 3 }, { "Improved Charge", 2 }, { "Improved Tactical Mastery", 3 }, { "Anger Management", 1 }, { "Improved Bloodrage", 2 }, { "Shield Specialization", 5 }, { "Anticipation", 5 }, { "Improved Revenge", 3 }, { "Last Stand", 1 }, { "Master of Defense", 2 }, { "Defiance", 3 }, { "Improved Sunder Armor", 3 }, { "Concussion Blow", 1 }, { "Focused Rage", 3 }, { "Bastion", 5 }, { "Shield Slam", 1 } } },
+    },
   },
   changes = {
     "2026-12-18: Fatchy's Class Helper lists created for Warrior.",
+    "2026-12-19: Arms: level 60 talent build added (Arms 33/18/0) from HC Helper.",
+    "2026-12-19: Fury: level 60 talent build added (Fury 17/34/0) from HC Helper.",
+    "2026-12-19: Prot: level 60 talent build added (Protection 17/0/34) from HC Helper.",
   },
 }

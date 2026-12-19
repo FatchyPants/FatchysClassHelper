@@ -7,7 +7,7 @@
 -- size = 10, 20 or 40 (the raid size the item drops in; the same item can drop in different sizes as separate entries)
 PriestHelperData = {
   format = 1,
-  updated = "2026-12-18",
+  updated = "2026-12-19",
   talentPlan = {
     holy = "Holy healer: deep Holy with Spiritual Guidance, Spiritual Healing, Litany of Light, plus Meditation and Inner Focus.",
     disc = "Discipline healer: Power Infusion, Divine Aegis, Renewed Hope, with Holy Specialization and Divine Fury.",
@@ -28,7 +28,7 @@ PriestHelperData = {
         { id = 14558, name = "Lady Maye's Pendant", src = "World drop, can be on the AH", guess = true },
       },
       shoulder = {
-        { id = 280917, name = "Pauldrons of Conviction", raid = true, size = 20, boss = "Kathris", raidName = "Hyjal Summit" },
+        { id = 280917, name = "Pauldrons of Conviction", raid = true, size = 20, boss = "Kathris the Haunted", raidName = "Hyjal Summit" },
         { id = 226951, name = "Virtuous Mantle", src = "Tier 0.5 quests" },
         { id = 273926, name = "Pauldrons of Conviction (crafted)", src = "Tailoring, Guardians of Hyjal" },
         { id = 14139, name = "Mooncloth Shoulders", src = "Tailoring" },
@@ -47,7 +47,7 @@ PriestHelperData = {
         { id = 13346, name = "Robes of the Exalted", src = "Stratholme (Undead side), Baron Rivendare", side = "Undead" },
       },
       wrist = {
-        { id = 278505, name = "Shackles of Lost Sisters", raid = true, size = 20, boss = "Kathris", raidName = "Hyjal Summit" },
+        { id = 278505, name = "Shackles of Lost Sisters", raid = true, size = 20, boss = "Kathris the Haunted", raidName = "Hyjal Summit" },
         { id = 278434, name = "Specterskin Bracers", raid = true, size = 20, boss = "Gharalis the Abyssal", raidName = "Hyjal Summit" },
         { id = 226949, name = "Virtuous Bracers", src = "Tier 0.5 quests" },
         { id = 276884, name = "Verek's Loyal Wraps", src = "Blackrock Depths, Verek" },
@@ -67,7 +67,7 @@ PriestHelperData = {
         { id = 19047, name = "Wisdom of the Timbermaw", src = "Tailoring, Timbermaw Hold Revered" },
       },
       legs = {
-        { id = 278448, name = "Lucid Slumber Leggings", raid = true, size = 20, boss = "Nythus", raidName = "Hyjal Summit" },
+        { id = 278448, name = "Lucid Slumber Leggings", raid = true, size = 20, boss = "Nythus the Dreambound", raidName = "Hyjal Summit" },
         { id = 273924, name = "Leggings of Conviction", src = "Tailoring (crafted, Guardians of Hyjal)" },
         { id = 226946, name = "Virtuous Skirt", src = "Tier 0.5 quests" },
         { id = 18386, name = "Padre's Trousers", src = "Dire Maul West, Illyanna Ravenoak" },
@@ -124,7 +124,7 @@ PriestHelperData = {
         { id = 14558, name = "Lady Maye's Pendant", src = "World drop, can be on the AH", guess = true },
       },
       shoulder = {
-        { id = 280917, name = "Pauldrons of Conviction", raid = true, size = 20, boss = "Kathris", raidName = "Hyjal Summit" },
+        { id = 280917, name = "Pauldrons of Conviction", raid = true, size = 20, boss = "Kathris the Haunted", raidName = "Hyjal Summit" },
         { id = 226951, name = "Virtuous Mantle", src = "Tier 0.5 quests" },
         { id = 273926, name = "Pauldrons of Conviction (crafted)", src = "Tailoring, Guardians of Hyjal" },
         { id = 14139, name = "Mooncloth Shoulders", src = "Tailoring" },
@@ -143,7 +143,7 @@ PriestHelperData = {
         { id = 13346, name = "Robes of the Exalted", src = "Stratholme (Undead side), Baron Rivendare", side = "Undead" },
       },
       wrist = {
-        { id = 278505, name = "Shackles of Lost Sisters", raid = true, size = 20, boss = "Kathris", raidName = "Hyjal Summit" },
+        { id = 278505, name = "Shackles of Lost Sisters", raid = true, size = 20, boss = "Kathris the Haunted", raidName = "Hyjal Summit" },
         { id = 278434, name = "Specterskin Bracers", raid = true, size = 20, boss = "Gharalis the Abyssal", raidName = "Hyjal Summit" },
         { id = 226949, name = "Virtuous Bracers", src = "Tier 0.5 quests" },
         { id = 276884, name = "Verek's Loyal Wraps", src = "Blackrock Depths, Verek" },
@@ -163,7 +163,7 @@ PriestHelperData = {
         { id = 19047, name = "Wisdom of the Timbermaw", src = "Tailoring, Timbermaw Hold Revered" },
       },
       legs = {
-        { id = 278448, name = "Lucid Slumber Leggings", raid = true, size = 20, boss = "Nythus", raidName = "Hyjal Summit" },
+        { id = 278448, name = "Lucid Slumber Leggings", raid = true, size = 20, boss = "Nythus the Dreambound", raidName = "Hyjal Summit" },
         { id = 273924, name = "Leggings of Conviction", src = "Tailoring (crafted, Guardians of Hyjal)" },
         { id = 226946, name = "Virtuous Skirt", src = "Tier 0.5 quests" },
         { id = 18386, name = "Padre's Trousers", src = "Dire Maul West, Illyanna Ravenoak" },
@@ -223,7 +223,7 @@ PriestHelperData = {
         { id = 14558, name = "Lady Maye's Pendant", src = "World drop, can be on the AH" },
       },
       shoulder = {
-        { id = 280923, name = "Mantle of Conviction", raid = true, size = 20, boss = "Kathris (tier token, Loren Ravenlock)", raidName = "Hyjal Summit" },
+        { id = 280923, name = "Mantle of Conviction", raid = true, size = 20, boss = "Kathris the Haunted (tier token, Loren Ravenlock)", raidName = "Hyjal Summit" },
         { id = 226955, name = "Virtuous Epaulets", src = "Tier 0.5 quests" },
         { id = 19050, name = "Mantle of the Timbermaw", src = "Tailoring, Timbermaw Hold Revered" },
         { id = 18681, name = "Burial Shawl", src = "Scholomance, trash", guess = true, scholo = true },
@@ -264,7 +264,7 @@ PriestHelperData = {
         { id = 18405, name = "Belt of the Archmage", src = "Tailoring (pattern from Knot Thimblejack's Cache, Dire Maul)" },
         { id = 226954, name = "Virtuous Cord", src = "Tier 0.5 quests" },
         { id = 272393, name = "Magician's Cord", src = "100 Undermine Real" },
-        { id = 278659, name = "Webwoven Sash", raid = true, size = 10, boss = "Khalith", raidName = "Barrow Deeps" },
+        { id = 278659, name = "Webwoven Sash", raid = true, size = 10, boss = "Khalith the Dreadspinner", raidName = "Barrow Deeps" },
         { id = 11662, name = "Ban'thok Sash", src = "Dire Maul, trash", guess = true },
       },
       legs = {
@@ -276,7 +276,7 @@ PriestHelperData = {
       },
       feet = {
         { id = 280921, name = "Treads of Conviction", raid = true, size = 20, boss = "Tracker Stillwind (tier token, Loren Ravenlock)", raidName = "Hyjal Summit" },
-        { id = 278463, name = "Shriekstep Slippers", raid = true, size = 20, boss = "Kathris", raidName = "Hyjal Summit" },
+        { id = 278463, name = "Shriekstep Slippers", raid = true, size = 20, boss = "Kathris the Haunted", raidName = "Hyjal Summit" },
         { id = 226959, name = "Virtuous Slippers", src = "Tier 0.5 quests" },
         { id = 10247, name = "Master's Boots of Shadow Wrath", src = "World drop, can be on the AH" },
         { id = 11822, name = "Omnicast Boots", src = "World drop", guess = true },
@@ -300,7 +300,7 @@ PriestHelperData = {
       },
       main = {
         { id = 279513, name = "Dream's Divide", src = "Auction House (pre-raid)" },
-        { id = 278229, name = "Soulrip Staff", raid = true, size = 20, boss = "Kathris", raidName = "Hyjal Summit" },
+        { id = 278229, name = "Soulrip Staff", raid = true, size = 20, boss = "Kathris the Haunted", raidName = "Hyjal Summit" },
         { id = 13937, name = "Headmaster's Charge", src = "Scholomance, Darkmaster Gandling", guess = true, scholo = true },
         { id = 13349, name = "Scepter of the Unholy", src = "Stratholme, Baron Rivendare" },
         { id = 22335, name = "Lord Valthalak's Staff of Command", src = "Upper Blackrock Spire, Lord Valthalak" },
@@ -327,5 +327,6 @@ PriestHelperData = {
   },
   changes = {
     "2026-12-18: Fatchy's Priest Helper lists created for Holy, Discipline and Shadow.",
+    "2026-12-19: Raid boss names unified (Kathris the Haunted, Nythus the Dreambound, Khalith the Dreadspinner).",
   },
 }

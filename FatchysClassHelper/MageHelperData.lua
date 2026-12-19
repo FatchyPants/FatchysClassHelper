@@ -7,7 +7,7 @@
 -- size = 10, 20 or 40 (the raid size the item drops in; the same item can drop in different sizes as separate entries)
 MageHelperData = {
   format = 1,
-  updated = "2026-12-16",
+  updated = "2026-12-19",
   talentPlan = {
     fire = "Guide builds: Fire / Arcane (Method) or Frostfire with Shatter. Exact point splits are added here once a guide with full ranks is found.",
     frost = "Frost: Shatter / Fingers of Frost style build. Exact point splits are added here once a guide with full ranks is found.",
@@ -39,7 +39,7 @@ MageHelperData = {
         { id = 18691, name = "Dark Advisor's Pendant", src = "Scholomance, Darkmaster Gandling", guess = true, scholo = true },
       },
       shoulder = {
-        { id = 280454, name = "Manaflare Mantle", raid = true, size = 20, boss = "Kathris", raidName = "Hyjal Summit" },
+        { id = 280454, name = "Manaflare Mantle", raid = true, size = 20, boss = "Kathris the Haunted", raidName = "Hyjal Summit" },
         { id = 226936, name = "Sorcerer's Mantle", src = "Tier 0.5 quests" },
         { id = 278441, name = "Dreamless Sky Epaulets", raid = true, size = 20, boss = "Gharalis the Abyssal", raidName = "Hyjal Summit" },
         { id = 278312, name = "Frozen Shoulderpads", raid = true, size = 20, boss = "Elder Minderel", raidName = "Hyjal Summit" },
@@ -96,7 +96,7 @@ MageHelperData = {
       waist = {
         { id = 18405, name = "Belt of the Archmage", src = "Tailoring (pattern from Knot Thimblejack's Cache, Dire Maul)" },
         { id = 226934, name = "Sorcerer's Belt", src = "Tier 0.5 quests" },
-        { id = 278659, name = "Webwoven Sash", raid = true, size = 10, boss = "Khalith", raidName = "Barrow Deeps" },
+        { id = 278659, name = "Webwoven Sash", raid = true, size = 10, boss = "Khalith the Dreadspinner", raidName = "Barrow Deeps" },
         { id = 11662, name = "Ban'thok Sash", src = "Dire Maul, trash", guess = true },
         { id = 19090, name = "Frostwolf Cloth Belt", src = "Frostwolf Clan, Honored", guess = true },
         { id = 16685, name = "Magister's Belt", src = "World drop, can be on the AH", guess = true },
@@ -153,7 +153,7 @@ MageHelperData = {
         { id = 22383, name = "Sageblade", src = "Blacksmithing" },
         { id = 278221, name = "Eventide Blade", src = "Anara Chillwind" },
         { id = 228166, name = "Key to the Kingdom", raid = true, size = 40, boss = "Onyxia", raidName = "Onyxia's Lair" },
-        { id = 278229, name = "Soulrip Staff", raid = true, size = 20, boss = "Kathris", raidName = "Hyjal Summit" },
+        { id = 278229, name = "Soulrip Staff", raid = true, size = 20, boss = "Kathris the Haunted", raidName = "Hyjal Summit" },
         { id = 13964, name = "Witchblade", src = "Scholomance, Kirtonos the Herald", guess = true, scholo = true },
         { id = 13937, name = "Headmaster's Charge", src = "Scholomance, Headmaster Kirtonos", guess = true, scholo = true },
         { id = 18758, name = "Specter's Blade", src = "Scholomance, trash", guess = true, scholo = true },
@@ -205,7 +205,7 @@ MageHelperData = {
         { id = 18691, name = "Dark Advisor's Pendant", src = "Scholomance, Darkmaster Gandling", guess = true, scholo = true },
       },
       shoulder = {
-        { id = 280454, name = "Manaflare Mantle", raid = true, size = 20, boss = "Kathris", raidName = "Hyjal Summit" },
+        { id = 280454, name = "Manaflare Mantle", raid = true, size = 20, boss = "Kathris the Haunted", raidName = "Hyjal Summit" },
         { id = 226936, name = "Sorcerer's Mantle", src = "Tier 0.5 quests" },
         { id = 278441, name = "Dreamless Sky Epaulets", raid = true, size = 20, boss = "Gharalis the Abyssal", raidName = "Hyjal Summit" },
         { id = 278312, name = "Frozen Shoulderpads", raid = true, size = 20, boss = "Elder Minderel", raidName = "Hyjal Summit" },
@@ -262,7 +262,7 @@ MageHelperData = {
       waist = {
         { id = 18405, name = "Belt of the Archmage", src = "Tailoring (pattern from Knot Thimblejack's Cache, Dire Maul)" },
         { id = 226934, name = "Sorcerer's Belt", src = "Tier 0.5 quests" },
-        { id = 278659, name = "Webwoven Sash", raid = true, size = 10, boss = "Khalith", raidName = "Barrow Deeps" },
+        { id = 278659, name = "Webwoven Sash", raid = true, size = 10, boss = "Khalith the Dreadspinner", raidName = "Barrow Deeps" },
         { id = 11662, name = "Ban'thok Sash", src = "Dire Maul, trash", guess = true },
         { id = 19090, name = "Frostwolf Cloth Belt", src = "Frostwolf Clan, Honored", guess = true },
         { id = 16685, name = "Magister's Belt", src = "World drop, can be on the AH", guess = true },
@@ -318,7 +318,7 @@ MageHelperData = {
         { id = 22383, name = "Sageblade", src = "Blacksmithing" },
         { id = 278221, name = "Eventide Blade", src = "Anara Chillwind" },
         { id = 228166, name = "Key to the Kingdom", raid = true, size = 40, boss = "Onyxia", raidName = "Onyxia's Lair" },
-        { id = 278229, name = "Soulrip Staff", raid = true, size = 20, boss = "Kathris", raidName = "Hyjal Summit" },
+        { id = 278229, name = "Soulrip Staff", raid = true, size = 20, boss = "Kathris the Haunted", raidName = "Hyjal Summit" },
         { id = 13964, name = "Witchblade", src = "Scholomance, Kirtonos the Herald", guess = true, scholo = true },
         { id = 13937, name = "Headmaster's Charge", src = "Scholomance, Headmaster Kirtonos", guess = true, scholo = true },
         { id = 18758, name = "Specter's Blade", src = "Scholomance, trash", guess = true, scholo = true },
@@ -370,7 +370,7 @@ MageHelperData = {
         { id = 18691, name = "Dark Advisor's Pendant", src = "Scholomance, Darkmaster Gandling", guess = true, scholo = true },
       },
       shoulder = {
-        { id = 280454, name = "Manaflare Mantle", raid = true, size = 20, boss = "Kathris", raidName = "Hyjal Summit" },
+        { id = 280454, name = "Manaflare Mantle", raid = true, size = 20, boss = "Kathris the Haunted", raidName = "Hyjal Summit" },
         { id = 226936, name = "Sorcerer's Mantle", src = "Tier 0.5 quests" },
         { id = 278441, name = "Dreamless Sky Epaulets", raid = true, size = 20, boss = "Gharalis the Abyssal", raidName = "Hyjal Summit" },
         { id = 278312, name = "Frozen Shoulderpads", raid = true, size = 20, boss = "Elder Minderel", raidName = "Hyjal Summit" },
@@ -427,7 +427,7 @@ MageHelperData = {
       waist = {
         { id = 18405, name = "Belt of the Archmage", src = "Tailoring (pattern from Knot Thimblejack's Cache, Dire Maul)" },
         { id = 226934, name = "Sorcerer's Belt", src = "Tier 0.5 quests" },
-        { id = 278659, name = "Webwoven Sash", raid = true, size = 10, boss = "Khalith", raidName = "Barrow Deeps" },
+        { id = 278659, name = "Webwoven Sash", raid = true, size = 10, boss = "Khalith the Dreadspinner", raidName = "Barrow Deeps" },
         { id = 11662, name = "Ban'thok Sash", src = "Dire Maul, trash", guess = true },
         { id = 19090, name = "Frostwolf Cloth Belt", src = "Frostwolf Clan, Honored", guess = true },
         { id = 16685, name = "Magister's Belt", src = "World drop, can be on the AH", guess = true },
@@ -484,7 +484,7 @@ MageHelperData = {
         { id = 22383, name = "Sageblade", src = "Blacksmithing" },
         { id = 278221, name = "Eventide Blade", src = "Anara Chillwind" },
         { id = 228166, name = "Key to the Kingdom", raid = true, size = 40, boss = "Onyxia", raidName = "Onyxia's Lair" },
-        { id = 278229, name = "Soulrip Staff", raid = true, size = 20, boss = "Kathris", raidName = "Hyjal Summit" },
+        { id = 278229, name = "Soulrip Staff", raid = true, size = 20, boss = "Kathris the Haunted", raidName = "Hyjal Summit" },
         { id = 13964, name = "Witchblade", src = "Scholomance, Kirtonos the Herald", guess = true, scholo = true },
         { id = 13937, name = "Headmaster's Charge", src = "Scholomance, Headmaster Kirtonos", guess = true, scholo = true },
         { id = 18758, name = "Specter's Blade", src = "Scholomance, trash", guess = true, scholo = true },
@@ -514,13 +514,26 @@ MageHelperData = {
     },
   },
   talentBuilds = {
-    fire = {},
-    frost = {},
-    arcane = {},
+    arcane = {
+      { title = "Arcane 32/10/9", src = "HC Helper (hardcorehelper.com), updated 2026-11-30", note = "Suggested, untested build from the guide (trees as of the Nov 25 hotfixes); no raid logs exist yet. Ranks add up to the stated split.",
+        talents = { { "Improved Channeling", 5 }, { "Arcane Subtlety", 2 }, { "Arcane Concentration", 5 }, { "Missile Barrage", 2 }, { "Arcane Impact", 3 }, { "Arcane Blast", 1 }, { "Arcane Meditation", 3 }, { "Arcane Wrath", 1 }, { "Presence of Mind", 1 }, { "Arcane Mind", 5 }, { "Arcane Instability", 3 }, { "Arcane Power", 1 }, { "Incineration", 5 }, { "Accelerant", 5 }, { "Frost Warding", 2 }, { "Precision", 3 }, { "Improved Frost Nova", 2 }, { "Permafrost", 2 } } },
+    },
+    fire = {
+      { title = "Fire 18/33/0", src = "HC Helper (hardcorehelper.com), updated 2026-11-30", note = "Suggested, untested build from the guide (trees as of the Nov 25 hotfixes); no raid logs exist yet. Ranks add up to the stated split.",
+        talents = { { "Wand Specialization", 2 }, { "Arcane Resilience", 3 }, { "Arcane Subtlety", 2 }, { "Magic Absorption", 2 }, { "Arcane Concentration", 5 }, { "Missile Barrage", 2 }, { "Arcane Geometry", 2 }, { "Incineration", 5 }, { "Accelerant", 5 }, { "Ignite", 5 }, { "Pyroblast", 1 }, { "Improved Fire Blast", 2 }, { "Improved Scorch", 3 }, { "Heating Up", 1 }, { "Master of Elements", 3 }, { "Critical Mass", 3 }, { "Blast Wave", 1 }, { "Fire Power", 3 }, { "Combustion", 1 } } },
+    },
+    frost = {
+      { title = "Frost 15/5/31", src = "HC Helper (hardcorehelper.com), updated 2026-11-30", note = "Suggested, untested build from the guide (trees as of the Nov 25 hotfixes); no raid logs exist yet. Ranks add up to the stated split.",
+        talents = { { "Wand Specialization", 2 }, { "Arcane Resilience", 3 }, { "Arcane Subtlety", 2 }, { "Magic Absorption", 1 }, { "Arcane Concentration", 5 }, { "Missile Barrage", 2 }, { "Incineration", 5 }, { "Improved Frostbolt", 5 }, { "Precision", 3 }, { "Ice Shards", 5 }, { "Frost Channeling", 3 }, { "Ice Lance", 1 }, { "Arctic Reach", 1 }, { "Ice Block", 1 }, { "Shatter", 3 }, { "Cold Snap", 1 }, { "Fingers of Frost", 2 }, { "Winter's Chill", 5 }, { "Ice Barrier", 1 } } },
+    },
   },
   changes = {
     "2026-12-14: Fatchy's Mage Helper lists created for Fire, Frost and Arcane.",
     "2026-12-15: Fire/Frost/Arcane Chest: added Necropile Robe (#10). Shoulder: added Necropile Mantle (#9), Burial Shawl (#10); dropped Elder Wizard's Mantle, Thuzadin Mantle (no room). Ring: added Amalgam's Band (#10); dropped Band of the Bound Wyrm (no room). Main: added Blade of Necromancy (#9), Dancing Sliver (#10); dropped Flarethorn, Lord Valthalak's Staff of Command (no room).",
     "2026-12-16: Fire/Frost/Arcane Shoulder: added Deadwalker Mantle (#10, Scholomance, Rattlegore); dropped Darkspear Shoulderpads (no room).",
+    "2026-12-19: Raid boss names unified (Kathris the Haunted, Nythus the Dreambound, Khalith the Dreadspinner).",
+    "2026-12-19: Arcane: level 60 talent build added (Arcane 32/10/9) from HC Helper.",
+    "2026-12-19: Fire: level 60 talent build added (Fire 18/33/0) from HC Helper.",
+    "2026-12-19: Frost: level 60 talent build added (Frost 15/5/31) from HC Helper.",
   },
 }
