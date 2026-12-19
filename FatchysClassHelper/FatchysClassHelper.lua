@@ -1,11 +1,11 @@
 -- Fatchy's Class Helper (Forever): shared launcher.
--- One addon holds every class module (Paladin, Mage, Priest, Warrior, Rogue, Warlock). Each module only runs on its own class,
+-- One addon holds every class module (Paladin, Mage, Priest, Warrior, Rogue, Warlock, Shaman). Each module only runs on its own class,
 -- so this file just gives one command (/fatchy) and a small class strip above the window that shows the
 -- other classes grayed out.
 local _, class = UnitClass("player")
 local CLASSES = {
   { "PALADIN", "Paladin" }, { "MAGE", "Mage" }, { "PRIEST", "Priest" },
-  { "ROGUE", "Rogue" }, { "WARLOCK", "Warlock" }, { "WARRIOR", "Warrior" },
+  { "ROGUE", "Rogue" }, { "WARLOCK", "Warlock" }, { "WARRIOR", "Warrior" }, { "SHAMAN", "Shaman" },
 }
 -- class -> { global table of the module, slash command key that opens its window }
 local MODULES = {
@@ -15,6 +15,7 @@ local MODULES = {
   WARRIOR = { "WarriorHelperGX", "WARRIORHELPER", "/warrior" },
   ROGUE = { "RogueHelperGX", "ROGUEHELPER", "/rogue" },
   WARLOCK = { "WarlockHelperGX", "WARLOCKHELPER", "/warlock" },
+  SHAMAN = { "ShamanHelperGX", "SHAMANHELPER", "/shaman" },
 }
 local mod = MODULES[class]
 FatchysClassHelper = { class = class, modules = MODULES }

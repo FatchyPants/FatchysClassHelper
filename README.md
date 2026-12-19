@@ -2,7 +2,7 @@
 
 BiS gear, quest chains, enchants, talents and raid loot for every class in **World of Warcraft: Forever**.
 
-Classes: Paladin, Mage, Priest, Warrior, Rogue, Warlock. Each shows all three specs and greys out nothing you can use.
+Classes: Paladin, Mage, Priest, Warrior, Rogue, Warlock, Shaman. Each shows all three specs and greys out nothing you can use.
 
 ## Install
 Copy the `FatchysClassHelper` folder into `World of Warcraft/_forever_/Interface/AddOns/` and restart the game.

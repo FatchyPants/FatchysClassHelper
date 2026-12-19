@@ -1,10 +1,10 @@
 ## Interface: 16001
 ## Title: Fatchy's Class Helper (Forever)
-## Notes: One addon for every class: gear and stat comparison, BiS lists that update nightly, talents, quests and loot. Paladin, Mage, Priest, Warrior, Rogue and Warlock, all three specs each; every class loads only on its own character.
+## Notes: One addon for every class: gear and stat comparison, BiS lists that update nightly, talents, quests and loot. Paladin, Mage, Priest, Warrior, Rogue, Warlock and Shaman, all three specs each; every class loads only on its own character.
 ## Author: Fatch
-## Version: 1.1
-## SavedVariables: GearExportDB, MageHelperDB, PriestHelperDB, WarriorHelperDB, RogueHelperDB, WarlockHelperDB
-## SavedVariablesPerCharacter: GearExportCharDB, MageHelperCharDB, PriestHelperCharDB, WarriorHelperCharDB, RogueHelperCharDB, WarlockHelperCharDB
+## Version: 1.2
+## SavedVariables: GearExportDB, MageHelperDB, PriestHelperDB, WarriorHelperDB, RogueHelperDB, WarlockHelperDB, ShamanHelperDB
+## SavedVariablesPerCharacter: GearExportCharDB, MageHelperCharDB, PriestHelperCharDB, WarriorHelperCharDB, RogueHelperCharDB, WarlockHelperCharDB, ShamanHelperCharDB
 
 GearExportData.lua
 GearExportEnchants.lua
@@ -48,4 +48,11 @@ WarlockHelperQuests.lua
 WarlockHelperRaidLoot.lua
 WarlockHelper.lua
 WarlockHelperExtras.lua
+ShamanHelperData.lua
+ShamanHelperEnchants.lua
+ShamanHelperQuestData.lua
+ShamanHelperQuests.lua
+ShamanHelperRaidLoot.lua
+ShamanHelper.lua
+ShamanHelperExtras.lua
 FatchysClassHelper.lua

@@ -5,7 +5,7 @@ import re, subprocess, sys, os
 version, tag, date, repo, prev = sys.argv[1:6]
 CLASSES = {
     "GearExport": "Paladin", "MageHelper": "Mage", "PriestHelper": "Priest",
-    "WarriorHelper": "Warrior", "RogueHelper": "Rogue", "WarlockHelper": "Warlock",
+    "WarriorHelper": "Warrior", "RogueHelper": "Rogue", "WarlockHelper": "Warlock", "ShamanHelper": "Shaman",
 }
 ORDER = list(CLASSES.values())
 
@@ -52,7 +52,7 @@ if code_changed:
 out += [
     "## Classes",
     "",
-    "Paladin, Mage, Priest, Warrior, Rogue and Warlock, all three specs each. "
+    "Paladin, Mage, Priest, Warrior, Rogue, Warlock and Shaman, all three specs each. "
     "Best-in-slot gear, quest chains, enchants, talents and raid loot.",
     "",
     "## Install",
