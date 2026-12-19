@@ -13,19 +13,28 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
 
-      - name: Build zip
+      - name: Build zip and notes
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           VER=$(grep -i '^## Version:' FatchysClassHelper/FatchysClassHelper.toc | head -1 | sed 's/.*: *//' | tr -d '\r ')
-          echo "VER=${VER:-1.0}" >> "$GITHUB_ENV"
+          VER="${VER:-1.0}.${GITHUB_RUN_NUMBER}"
+          TAG="v${VER}"
+          DATE=$(TZ=America/Phoenix date +%Y-%m-%d)
+          PREV=$(gh release list --limit 1 --json tagName --jq '.[0].tagName // ""')
+          echo "TAG=$TAG" >> "$GITHUB_ENV"
           zip -qr FatchysClassHelper.zip FatchysClassHelper
+          python3 .github/scripts/notes.py "$VER" "$TAG" "$DATE" "$GITHUB_REPOSITORY" "$PREV" > notes.md
+          cat notes.md
 
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          TAG="v${VER}.${GITHUB_RUN_NUMBER}"
           gh release create "$TAG" FatchysClassHelper.zip \
-            --title "$TAG" \
-            --notes "Automatic build of the latest files. Install through WowUp, or unzip into Interface/AddOns." \
+            --title "Fatchy's Class Helper ${TAG#v}" \
+            --notes-file notes.md \
             --latest
