@@ -13,3 +13,6 @@ Or add this repo to WowUp (Install from URL) and it will update from the latest 
 - `/paladin` `/mage` `/priest` `/warrior` `/rogue` `/warlock` open a specific class
 
 Gear lists are refreshed by a nightly check.
+
+## Updates
+See the Releases page for what changed in each version.
