@@ -38,3 +38,33 @@ jobs:
             --title "Fatchy's Class Helper ${TAG#v}" \
             --notes-file notes.md \
             --latest
+
+      - name: Upload to CurseForge
+        # Runs only when the CurseForge settings exist in the repo (Settings > Secrets and variables > Actions).
+        # A failure here never blocks the GitHub release above.
+        continue-on-error: true
+        env:
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CF_PROJECT_ID: ${{ vars.CF_PROJECT_ID }}
+          CF_GAME_VERSION_ID: ${{ vars.CF_GAME_VERSION_ID }}
+        run: |
+          if [ -z "$CF_API_TOKEN" ] || [ -z "$CF_PROJECT_ID" ]; then
+            echo "CurseForge not set up yet (needs secret CF_API_TOKEN and variable CF_PROJECT_ID). Skipping."
+            exit 0
+          fi
+          if [ -z "$CF_GAME_VERSION_ID" ]; then
+            echo "CF_GAME_VERSION_ID is not set. Available CurseForge WoW game versions (id and name):"
+            curl -s -H "X-Api-Token: $CF_API_TOKEN" https://wow.curseforge.com/api/game/versions \
+              | jq -r '.[] | "\(.id)  \(.name)"' | tail -60
+            echo "Set the variable CF_GAME_VERSION_ID to the id you want, then re-run. Skipping upload."
+            exit 0
+          fi
+          jq -n --arg log "$(cat notes.md)" --arg name "Fatchy's Class Helper ${TAG#v}" --argjson gv "[${CF_GAME_VERSION_ID}]" \
+            '{changelog:$log, changelogType:"markdown", displayName:$name, gameVersions:$gv, releaseType:"release"}' > cf_meta.json
+          curl -sS --fail-with-body -X POST \
+            -H "X-Api-Token: $CF_API_TOKEN" \
+            -F "metadata=<cf_meta.json" \
+            -F "file=@FatchysClassHelper.zip" \
+            "https://wow.curseforge.com/api/projects/${CF_PROJECT_ID}/upload-file"
+          echo
+          echo "Uploaded to CurseForge."
