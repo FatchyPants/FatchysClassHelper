@@ -1,0 +1,31 @@
+name: Release addon zip
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build zip
+        run: |
+          VER=$(grep -i '^## Version:' FatchysClassHelper/FatchysClassHelper.toc | head -1 | sed 's/.*: *//' | tr -d '\r ')
+          echo "VER=${VER:-1.0}" >> "$GITHUB_ENV"
+          zip -qr FatchysClassHelper.zip FatchysClassHelper
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="v${VER}.${GITHUB_RUN_NUMBER}"
+          gh release create "$TAG" FatchysClassHelper.zip \
+            --title "$TAG" \
+            --notes "Automatic build of the latest files. Install through WowUp, or unzip into Interface/AddOns." \
+            --latest
