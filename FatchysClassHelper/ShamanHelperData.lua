@@ -1,3 +1,4 @@
+if select(2, UnitClass("player")) ~= "SHAMAN" and not FCH_PREVIEW then return end -- other classes skip this file (faster login, less memory)
 -- ShamanHelperData.lua : best-in-slot lists for Fatchy's Class Helper (Shaman)
 -- Player is HORDE: only keep items Horde can use.
 -- This file is rewritten automatically each night by a scheduled task. Edit by hand only if you like;

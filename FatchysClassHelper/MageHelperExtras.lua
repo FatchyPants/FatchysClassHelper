@@ -146,6 +146,10 @@ local function buildPanel()
   local mb = G.flatButton(row, 136, 24, "Move banner", true)
   mb:SetPoint("RIGHT", 0, 0)
   mb:SetScript("OnClick", function() callSlash("MAGEALERT", "move") end)
+  if FatchysClassHelper and FatchysClassHelper.buildSoundRows then
+    local okS, ny = pcall(FatchysClassHelper.buildSoundRows, panel, y, G)
+    if okS and tonumber(ny) then y = ny end
+  end
   heading("WINDOW")
   local sc = add()
   local function scaleText() sc:SetText("Window size: " .. math.floor(((tonumber(DB().scale) or 1) * 100) + 0.5) .. "%   (click to change)") end
@@ -1012,6 +1016,8 @@ end
 local REAL_SKIP = { ["trash"] = 1, ["stratholme courier"] = 1, ["darkstone tablet"] = 1, ["blood steward of kirtonos"] = 1,
   ["kormok"] = 1, ["lord valthalak"] = 1, ["death knight darkreaver"] = 1, ["lord blackwood"] = 1, ["malor the zealous"] = 1 }
 function G.realBosses(key)
+  G.realBossCache = G.realBossCache or {}
+  if G.realBossCache[key] then return G.realBossCache[key] end
   local out = {}
   if RUN_INFO[key] ~= "58-60" then return out end -- only the level 58-60 dungeons are tracked
   for _, rl in ipairs(_G.MageHelperRaidLoot or {}) do
@@ -1023,6 +1029,7 @@ function G.realBosses(key)
       end
     end
   end
+  G.realBossCache[key] = out
   return out
 end
 function G.realsToday()

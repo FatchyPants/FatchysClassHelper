@@ -1,3 +1,4 @@
+if select(2, UnitClass("player")) ~= "DRUID" and not FCH_PREVIEW then return end -- other classes skip this file (faster login, less memory)
 -- DruidHelperData.lua : best-in-slot lists for Fatchy's Class Helper (Druid)
 -- Player is HORDE: only keep items Horde can use.
 -- This file is rewritten automatically by a scheduled task. Edit by hand only if you like;

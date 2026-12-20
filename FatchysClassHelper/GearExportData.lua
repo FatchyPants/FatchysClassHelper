@@ -1,3 +1,4 @@
+if select(2, UnitClass("player")) ~= "PALADIN" and not FCH_PREVIEW then return end -- other classes skip this file (faster login, less memory)
 -- GearExportData.lua : best-in-slot lists for GearExport 3.x
 -- Ret Off Hand is intentionally empty (two-handed weapon).
 -- Player is HORDE: only keep items Horde can use (no Alliance-only gear such as Silverwing Sentinels or Stormpike rewards).

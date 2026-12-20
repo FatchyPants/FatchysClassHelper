@@ -3,6 +3,9 @@ name: Release addon zip
 on:
   push:
     branches: [main]
+    # only changes to the addon itself make a release (README or workflow edits do not)
+    paths:
+      - 'FatchysClassHelper/**'
   workflow_dispatch:
 
 permissions:
@@ -15,6 +18,11 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 2
+
+      - name: Safety check (blocks the release if the addon is broken)
+        run: |
+          pip install lupa
+          python3 .github/scripts/check_addon.py
 
       - name: Build zip and notes
         env:

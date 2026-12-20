@@ -24,6 +24,10 @@ local mod = MODULES[class]
 FatchysClassHelper = { class = class, modules = MODULES }
 -- shared "app changes" shown at the top of every class's List changes view (newest 4 days are kept)
 FatchysClassHelper.appChanges = {
+  "2026-12-19: Settings now has a SOUNDS section: pick the game's sound, your own file or off for each alert, with a Test button. Your own files go in the new Sounds folder.",
+  "2026-12-19: Each class now loads only its own data, so logging in is faster and uses less memory.",
+  "2026-12-19: After an update, one chat line tells you to open List changes.",
+  "2026-12-19: Dungeon and raid kill tracking is lighter on big pulls.",
   "2026-12-19: Added the Druid and Hunter helpers. All nine classes now have one.",
   "2026-12-19: The class bar above the window now lists all nine classes.",
   "2026-12-19: The highlighted spec tab text is now sharp instead of blurry.",
@@ -77,8 +81,23 @@ local function attachStrip(frame, owner)
         local m = MODULES[c[1]]
         local fn = m and SlashCmdList and SlashCmdList[m[2]]
         if c[1] == owner then return end
+        -- remember where this window sits and how big it is, so the next class opens in the same place and size
+        local pt, rel, rp, px, py, pw, ph
+        pcall(function()
+          pt, rel, rp, px, py = frame:GetPoint()
+          pw, ph = frame:GetWidth(), frame:GetHeight()
+        end)
         if frame and frame.Hide then frame:Hide() end
         if fn then fn("") else print("|cffff6060Fatchy's Class Helper:|r the " .. c[2] .. " module did not load.") end
+        pcall(function()
+          local tg = m and _G[m[1]]
+          local tf = tg and tg.frame
+          if tf and pt and tf ~= frame then
+            tf:ClearAllPoints()
+            tf:SetPoint(pt, rel or UIParent, rp or pt, px or 0, py or 0)
+            if pw and ph then tf:SetSize(pw, ph) end
+          end
+        end)
       end)
       b:SetScript("OnEnter", function() t:SetText(classHex(c[1]) .. string.upper(c[2]) .. "|r") end)
       b:SetScript("OnLeave", function() t:SetText(((c[1] == owner) and classHex(c[1]) or "|cff9aa0b8") .. string.upper(c[2]) .. "|r") end)
@@ -147,3 +166,188 @@ SLASH_FATCHYCLASSHELPER1 = "/fatchy"
 SLASH_FATCHYCLASSHELPER2 = "/fch"
 SlashCmdList["FATCHYCLASSHELPER"] = openHelper
 FatchysClassHelper.open = openHelper
+
+
+-- ===== sounds: one shared settings block for every class =====
+-- Each alert has its own slot. Pick the game's sound, your own file, or off. Saved for the whole account.
+local SOUND_SLOTS = {
+  { "upgrade", "BiS item picked up", "fatch_upgrade.mp3" },
+  { "yay", "Boss drops gear you need", "yay.mp3" },
+  { "boo", "Boss drops nothing you need", "boo.mp3" },
+}
+local SOUND_CHOICES = {
+  { "Default", "default" }, { "Off", "off" },
+  { "WoW: Raid warning", "kit", 8959 }, { "WoW: Ready check", "kit", 8960 },
+  { "WoW: Level up", "kit", 888 }, { "WoW: Alarm clock", "kit", 12867 },
+  { "Your own file", "file" },
+}
+local SOUND_DIR = "Interface\\AddOns\\FatchysClassHelper\\Sounds\\"
+local function soundDB()
+  if type(FatchysClassHelperDB) ~= "table" then FatchysClassHelperDB = {} end
+  FatchysClassHelperDB.sounds = FatchysClassHelperDB.sounds or {}
+  return FatchysClassHelperDB.sounds
+end
+local function slotChoice(slot)
+  local d = soundDB()
+  d[slot] = d[slot] or {}
+  local c = d[slot]
+  c.pick = tonumber(c.pick) or 1
+  if c.pick < 1 or c.pick > #SOUND_CHOICES then c.pick = 1 end
+  return c
+end
+local function safeFile(name)
+  name = tostring(name or ""):gsub("^%s+", ""):gsub("%s+$", ""):gsub("[\\/]", "")
+  if name == "" or name:find("..", 1, true) then return nil end
+  local ext = name:lower():match("%.(%w+)$")
+  if ext ~= "mp3" and ext ~= "ogg" and ext ~= "wav" then return nil end
+  return name
+end
+local warned = {}
+-- plays the player's choice for a slot; returns true when it handled the sound (including "off")
+local function playSlot(slot, force)
+  local c = slotChoice(slot)
+  local ch = SOUND_CHOICES[c.pick]
+  local kind = ch[2]
+  if kind == "default" then return false end
+  if kind == "off" then return true end
+  if kind == "kit" then pcall(PlaySound, ch[3], "Master") return true end
+  if kind == "file" then
+    local f = safeFile(c.file)
+    if not f then
+      if not warned[slot] or force then
+        warned[slot] = true
+        print("|cffffd100Fatchy's Class Helper:|r type a file name ending in .mp3, .ogg or .wav under 'Your own file' in Settings. The file goes in the addon's Sounds folder, then restart WoW once.")
+      end
+      return false
+    end
+    local ok, will = pcall(PlaySoundFile, SOUND_DIR .. f, "Master")
+    if not ok or will == false then
+      if not warned[slot] or force then
+        warned[slot] = true
+        print("|cffff6060Fatchy's Class Helper:|r the game would not play Sounds\\" .. f .. ". Check the file is in the addon's Sounds folder, then restart WoW fully.")
+      end
+      return false
+    end
+    pcall(PlaySoundFile, SOUND_DIR .. f, "Dialog")
+    return true
+  end
+  return false
+end
+local function slotOf(a)
+  local snd = a and a.sound
+  if type(snd) == "string" then
+    if snd:find("yay.mp3", 1, true) then return "yay" end
+    if snd:find("boo.mp3", 1, true) then return "boo" end
+  end
+  if a and not a.silent then return "upgrade" end
+end
+-- called by every class's alert banner; true = handled here, false = play the built-in sound as before
+function FatchysClassHelper.playAlertSound(a, muted)
+  local slot = slotOf(a)
+  if not slot then return false end
+  if muted then return true end
+  return playSlot(slot) and true or false
+end
+local function testSlot(slot)
+  if playSlot(slot, true) then return end
+  for _, sl in ipairs(SOUND_SLOTS) do
+    if sl[1] == slot then
+      pcall(PlaySoundFile, "Interface\\AddOns\\FatchysClassHelper\\" .. sl[3], "Master")
+    end
+  end
+end
+FatchysClassHelper.testSlot = testSlot
+
+-- adds the SOUNDS block to a class's settings panel; returns the new y position
+function FatchysClassHelper.buildSoundRows(panel, y, G)
+  local fsHead = panel:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+  fsHead:SetPoint("TOPLEFT", 12, y - 2)
+  fsHead:SetText("|cff8b93a7SOUNDS|r")
+  local ln = panel:CreateTexture(nil, "ARTWORK")
+  ln:SetPoint("LEFT", fsHead, "RIGHT", 8, 0)
+  ln:SetPoint("RIGHT", panel, "RIGHT", -12, 0)
+  ln:SetHeight(1)
+  G.setColor(ln, 0.15, 0.18, 0.25, 1)
+  y = y - 20
+  local btns = {}
+  for _, sl in ipairs(SOUND_SLOTS) do
+    local slot, label = sl[1], sl[2]
+    local b = G.flatButton(panel, 196, 24, "", true)
+    b:SetPoint("TOPLEFT", 12, y)
+    local function paint() b:SetText("|cffe8eaf0" .. label .. ":|r " .. "|cffffd100" .. SOUND_CHOICES[slotChoice(slot).pick][1] .. "|r") end
+    b:SetScript("OnClick", function()
+      local c = slotChoice(slot)
+      c.pick = c.pick % #SOUND_CHOICES + 1
+      paint()
+    end)
+    paint()
+    btns[#btns + 1] = paint
+    local t = G.flatButton(panel, 72, 24, "Test", true)
+    t:SetPoint("LEFT", b, "RIGHT", 8, 0)
+    t:SetScript("OnClick", function() testSlot(slot) end)
+    y = y - 28
+  end
+  local note = panel:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+  note:SetPoint("TOPLEFT", 12, y - 2)
+  note:SetWidth(276)
+  note:SetJustifyH("LEFT")
+  note:SetText("|cff8b93a7Click a line to change it. For 'Your own file', put an .mp3, .ogg or .wav in the addon's Sounds folder, type its name below, and restart WoW once.|r")
+  y = y - 44
+  for _, sl in ipairs(SOUND_SLOTS) do
+    local slot, label = sl[1], sl[2]
+    local lab = panel:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    lab:SetPoint("TOPLEFT", 12, y - 5)
+    lab:SetWidth(70)
+    lab:SetJustifyH("LEFT")
+    lab:SetText("|cff8b93a7" .. (slot == "upgrade" and "Pickup" or slot == "yay" and "Needed" or "Nothing") .. " file|r")
+    local ok, eb = pcall(CreateFrame, "EditBox", nil, panel, "InputBoxTemplate")
+    if ok and eb then
+      eb:SetSize(180, 20)
+      eb:SetPoint("TOPLEFT", 90, y)
+      eb:SetAutoFocus(false)
+      eb:SetMaxLetters(60)
+      eb:SetText(slotChoice(slot).file or "")
+      local function save(self) slotChoice(slot).file = self:GetText() end
+      eb:SetScript("OnEnterPressed", function(self) save(self); self:ClearFocus() end)
+      eb:SetScript("OnEditFocusLost", save)
+      eb:SetScript("OnEscapePressed", function(self) self:ClearFocus() end)
+    end
+    y = y - 26
+  end
+  return y - 4
+end
+
+-- ===== what's new: one chat line after an update =====
+local function newestStamp()
+  local best = ""
+  local function scan(list)
+    for _, line in ipairs(list or {}) do
+      local d = type(line) == "string" and line:match("^(%d%d%d%d%-%d%d%-%d%d)")
+      if d and d > best then best = d end
+    end
+  end
+  scan(FatchysClassHelper.appChanges)
+  for _, n in ipairs({ "GearExportData", "MageHelperData", "PriestHelperData", "WarriorHelperData", "RogueHelperData",
+    "WarlockHelperData", "ShamanHelperData", "DruidHelperData", "HunterHelperData" }) do
+    local t = _G[n]
+    if type(t) == "table" then scan(t.changes) end
+  end
+  return best ~= "" and best or nil
+end
+local nf = CreateFrame("Frame")
+nf:RegisterEvent("PLAYER_LOGIN")
+nf:SetScript("OnEvent", function(self)
+  self:UnregisterAllEvents()
+  local function say()
+    local stamp = newestStamp()
+    if type(FatchysClassHelperDB) ~= "table" then FatchysClassHelperDB = {} end
+    local db = FatchysClassHelperDB
+    if stamp and db.seenStamp ~= stamp then
+      if db.seenStamp then
+        print("|cffffd100Fatchy's Class Helper (Horde):|r updated (" .. stamp .. "). Type /fatchy and click List changes to see what is new.")
+      end
+      db.seenStamp = stamp
+    end
+  end
+  if C_Timer and C_Timer.After then C_Timer.After(4, function() pcall(say) end) else pcall(say) end
+end)

@@ -1,3 +1,4 @@
+if select(2, UnitClass("player")) ~= "MAGE" and not FCH_PREVIEW then return end -- other classes skip this file (faster login, less memory)
 -- MageHelperData.lua : best-in-slot lists for Fatchy's Mage Helper
 -- Player is HORDE: only keep items Horde can use.
 -- This file is rewritten automatically each night by a scheduled task. Edit by hand only if you like;

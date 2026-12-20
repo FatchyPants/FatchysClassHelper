@@ -1,3 +1,4 @@
+if select(2, UnitClass("player")) ~= "PALADIN" and not FCH_PREVIEW then return end -- other classes skip this file (faster login, less memory)
 -- GearExportEnchants.lua : enchant / armor kit suggestions per slot for GearExport. Up to 4 are shown per slot.
 -- Stats are read from the game first: "item" = item ID, "spell" = enchant spell ID (used only if its name matches).
 -- "web" = backup values looked up 2026-12-11 on WoW Forever pages (mostly Wowhead Forever). The addon uses them only

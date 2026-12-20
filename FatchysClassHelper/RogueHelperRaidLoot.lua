@@ -1,3 +1,4 @@
+if select(2, UnitClass("player")) ~= "ROGUE" and not FCH_PREVIEW then return end -- other classes skip this file (faster login, less memory)
 -- Raid and dungeon loot tables (original Classic drops, shown on the Raids and Dungeons tabs). Forever may differ for some bosses.
 -- 2026-12-19: Onyxia's Lair, Barrow Deeps and Hyjal Summit use the Forever loot (Method.gg phase 1 raid loot).
 RogueHelperRaidLoot = {

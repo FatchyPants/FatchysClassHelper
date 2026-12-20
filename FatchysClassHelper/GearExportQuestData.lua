@@ -1,3 +1,4 @@
+if select(2, UnitClass("player")) ~= "PALADIN" and not FCH_PREVIEW then return end -- other classes skip this file (faster login, less memory)
 -- GearExportQuestData.lua : quest chains that reward items in the BiS dropdowns.
 -- A chain only shows if one of its reward items is in GearExportData.lua.
 -- Quest IDs and order were collected from public WoW Forever / Classic databases on 2026-12-11 and 2026-12-12.

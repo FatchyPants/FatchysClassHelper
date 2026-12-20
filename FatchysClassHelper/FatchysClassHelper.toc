@@ -3,7 +3,7 @@
 ## Notes: Horde only. One addon for every class: gear and stat comparison, BiS lists that update nightly, talents, quests and loot. Paladin, Mage, Priest, Warrior, Rogue, Warlock, Shaman, Druid and Hunter, all three specs each; every class loads only on its own character.
 ## Author: Fatch
 ## Version: 1.2
-## SavedVariables: GearExportDB, MageHelperDB, PriestHelperDB, WarriorHelperDB, RogueHelperDB, WarlockHelperDB, ShamanHelperDB, DruidHelperDB, HunterHelperDB
+## SavedVariables: FatchysClassHelperDB, GearExportDB, MageHelperDB, PriestHelperDB, WarriorHelperDB, RogueHelperDB, WarlockHelperDB, ShamanHelperDB, DruidHelperDB, HunterHelperDB
 ## SavedVariablesPerCharacter: GearExportCharDB, MageHelperCharDB, PriestHelperCharDB, WarriorHelperCharDB, RogueHelperCharDB, WarlockHelperCharDB, ShamanHelperCharDB, DruidHelperCharDB, HunterHelperCharDB
 
 FatchysClassHelperPreview.lua

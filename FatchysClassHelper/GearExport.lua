@@ -3758,7 +3758,7 @@ local function showNextAlert()
   if a.icon then alertFrame.icon:SetTexture(a.icon) end
   alertFrame:SetAlpha(1)
   if DB().alertNoBanner and not a.hold then alertFrame:Hide() else alertFrame:Show() end
-  do
+  if not (FatchysClassHelper and FatchysClassHelper.playAlertSound and FatchysClassHelper.playAlertSound(a, DB().alertNoSound)) then
     local played = (DB().alertNoSound or a.silent) and true or false
     if PlaySoundFile and not played then
       local ok, will = pcall(PlaySoundFile, "Interface\\AddOns\\FatchysClassHelper\\fatch_upgrade.mp3", "Master")
