@@ -41,7 +41,7 @@ for line in diff.splitlines():
                 seen.add(key)
                 by_class.setdefault(cur, []).append((tag_, body))
 
-out = [f"# Fatchy's Class Helper {version}", f"*{date}*", ""]
+out = [f"# Fatchy's Class Helper (Horde) {version}", f"*{date}*", ""]
 if by_class:
     out += ["## Highlights", ""]
     for c in ORDER:
@@ -63,7 +63,7 @@ out += [
     "## Classes",
     "",
     "Paladin, Mage, Priest, Warrior, Rogue, Warlock, Shaman, Druid and Hunter, all three specs each. "
-    "Best-in-slot gear, quest chains, enchants, talents and raid loot.",
+    "Horde only: every list is built for the Horde side. Best-in-slot gear, quest chains, enchants, talents and raid loot.",
     "",
     "## Install",
     "",

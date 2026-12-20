@@ -109,7 +109,7 @@ local function attachStrip(frame, owner)
   s:SetScript("OnEnter", function(self)
     if GameTooltip then
       GameTooltip:SetOwner(self, "ANCHOR_BOTTOM")
-      GameTooltip:SetText("Fatchy's Class Helper (Forever)")
+      GameTooltip:SetText("Fatchy's Class Helper (Forever, Horde)")
       GameTooltip:AddLine("One addon for every class. The other classes' tools switch on when you log in on that class.", 1, 1, 1, true)
       GameTooltip:Show()
     end

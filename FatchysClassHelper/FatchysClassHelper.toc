@@ -1,6 +1,6 @@
 ## Interface: 16001
-## Title: Fatchy's Class Helper (Forever)
-## Notes: One addon for every class: gear and stat comparison, BiS lists that update nightly, talents, quests and loot. Paladin, Mage, Priest, Warrior, Rogue, Warlock, Shaman, Druid and Hunter, all three specs each; every class loads only on its own character.
+## Title: Fatchy's Class Helper (Forever, Horde)
+## Notes: Horde only. One addon for every class: gear and stat comparison, BiS lists that update nightly, talents, quests and loot. Paladin, Mage, Priest, Warrior, Rogue, Warlock, Shaman, Druid and Hunter, all three specs each; every class loads only on its own character.
 ## Author: Fatch
 ## Version: 1.2
 ## SavedVariables: GearExportDB, MageHelperDB, PriestHelperDB, WarriorHelperDB, RogueHelperDB, WarlockHelperDB, ShamanHelperDB, DruidHelperDB, HunterHelperDB
