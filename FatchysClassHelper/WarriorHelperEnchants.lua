@@ -3,7 +3,7 @@
 -- "web" = backup values from WoW Forever pages. The addon uses them only when the game gives no number, and labels them "web value". "proc" = triggered effect, never counted as stats.
 -- These first lists start from the Paladin / Priest tables (same Forever enchants) with caster or melee-only entries removed; the nightly update replaces them with class guides.
 WarriorHelperEnchants = {
-  updated = "2026-12-18",
+  updated = "2026-12-19",
   arms = {
     head = {
       { name = "Arcanum of Rapidity", item = 18329, src = "Icy Veins", web = { ["Haste %"] = 1 } }, -- 2 sources 2026-12-13
@@ -15,6 +15,7 @@ WarriorHelperEnchants = {
     },
     shoulder = {
       { name = "Might of the Scourge", src = "RankedBoost (Sapphiron)", item = 23548, web = { ["Attack Power"] = 26, ["Crit %"] = 1 } }, -- 2 sources 2026-12-14
+      { name = "Zandalar Signet of Might", item = 20077, src = "RankedBoost", web = { ["Attack Power"] = 30 } },
     },
     back = {
       { name = "Cloak - Agility", item = 273604, src = "Icy Veins, Timesaver", spell = 1219587, web = { ["Agility"] = 5 } }, -- 2 sources 2026-12-12
@@ -38,7 +39,7 @@ WarriorHelperEnchants = {
     main = {
       { name = "Weapon - Crusader", item = 273566, src = "Icy Veins (Unsealed Wrath)", spell = 20034, proc = true },
       { name = "2H Weapon - Strength", src = "Method, RankedBoost", spell = 1248668, web = { ["Strength"] = 25 } }, -- 2 sources 2026-12-13
-      { name = "Iron Counterweight", item = 6043, src = "Icy Veins (cheap Shockadin)", web = { ["Haste %"] = 3 } }, -- 2 sources 2026-12-13
+      { name = "Weapon - Agility", spell = 23800, src = "Wowhead", web = { ["Agility"] = 25 } },
     },
   },
   fury = {
@@ -52,6 +53,7 @@ WarriorHelperEnchants = {
     },
     shoulder = {
       { name = "Might of the Scourge", src = "RankedBoost (Sapphiron)", item = 23548, web = { ["Attack Power"] = 26, ["Crit %"] = 1 } }, -- 2 sources 2026-12-14
+      { name = "Zandalar Signet of Might", item = 20077, src = "RankedBoost", web = { ["Attack Power"] = 30 } },
     },
     back = {
       { name = "Cloak - Agility", item = 273604, src = "Icy Veins, Timesaver", spell = 1219587, web = { ["Agility"] = 5 } }, -- 2 sources 2026-12-12
@@ -75,13 +77,12 @@ WarriorHelperEnchants = {
     main = {
       { name = "Weapon - Crusader", item = 273566, src = "Icy Veins (Unsealed Wrath)", spell = 20034, proc = true },
       { name = "2H Weapon - Strength", src = "Method, RankedBoost", spell = 1248668, web = { ["Strength"] = 25 } }, -- 2 sources 2026-12-13
-      { name = "Iron Counterweight", item = 6043, src = "Icy Veins (cheap Shockadin)", web = { ["Haste %"] = 3 } }, -- 2 sources 2026-12-13
+      { name = "Weapon - Agility", spell = 23800, src = "Wowhead", web = { ["Agility"] = 25 } },
     },
   },
   prot = {
     head = {
       { name = "Arcanum of Protection", item = 18331, src = "Dire Maul (Conquest Capped)", web = { ["Dodge %"] = 1 } }, -- 2 sources 2026-12-13
-      { name = "Arcanum of Focus", item = 18330, src = "Icy Veins", web = { ["Healing Power"] = 8, ["Spell Damage"] = 8 } }, -- 2 sources 2026-12-13
       { name = "Arcanum of Rapidity", item = 18329, src = "Method", web = { ["Haste %"] = 1 } }, -- 2 sources 2026-12-13
       { name = "Lesser Arcanum of Tenacity", src = "RankedBoost (tank option)", item = 11643, web = { ["Bonus Armor"] = 125 } }, -- 2 sources 2026-12-13
     },
@@ -103,18 +104,18 @@ WarriorHelperEnchants = {
       { name = "Chest - Major Stamina", src = "Conquest Capped", spell = 20026, web = { ["Stamina"] = 10 } }, -- 2 sources 2026-12-12
     },
     wrist = {
+      { name = "Bracer - Superior Agility", src = "Timesaver" },
       { name = "Bracer - Superior Deflection", item = 273626, src = "Icy Veins, Method", spell = 1248665, web = { ["Defense"] = 9 } }, -- 2 sources 2026-12-11
       { name = "Bracer - Superior Stamina", src = "Conquest Capped", spell = 20011, web = { ["Stamina"] = 9 } }, -- 2 sources 2026-12-12
       { name = "Bracer - Greater Stamina", src = "Method", spell = 13945, web = { ["Stamina"] = 7 } }, -- 2 sources 2026-12-12
     },
     hands = {
-      { name = "Gloves - Holy Power", item = 273594, src = "Icy Veins, Method", spell = 1213622, web = { ["Holy Damage"] = 20 } }, -- 2 sources 2026-12-12
+      { name = "Gloves - Superior Agility", spell = 25080, src = "Timesaver", web = { ["Agility"] = 15 } },
       { name = "Gloves - Superior Strength", item = 273623, src = "Wowhead", spell = 1248640, web = { ["Strength"] = 15 } }, -- 2 sources 2026-12-11
       { name = "Gloves - Greater Agility", src = "Wowhead", spell = 20012 },
     },
     legs = {
       { name = "Arcanum of Protection", item = 18331, src = "Conquest Capped", web = { ["Dodge %"] = 1 } }, -- 2 sources 2026-12-13
-      { name = "Arcanum of Focus", item = 18330, src = "Icy Veins", web = { ["Healing Power"] = 8, ["Spell Damage"] = 8 } }, -- 2 sources 2026-12-13
       { name = "Arcanum of Rapidity", item = 18329, src = "Method", web = { ["Haste %"] = 1 } }, -- 2 sources 2026-12-13
     },
     feet = {

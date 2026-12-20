@@ -8,7 +8,7 @@
 -- size = 10, 20 or 40 (the raid size the item drops in; the same item can drop in different sizes as separate entries)
 GearExportData = {
   format = 1,
-  updated = "2026-12-14",
+  updated = "2026-12-19",
   talentPlan = {
     prot = "Guide builds (Holy/Protection/Retribution): 0/35/16 or 8/43/0 at level 60. Respec when you switch to tanking.",
     holy = "Holy healer: Holy tree down to Light's Vigil (Illumination, Holy Power, Infusion of Light, Oath of Light, Boundless Light) plus Divine Intellect in Protection. Crit matters most (it refunds mana).",
@@ -29,6 +29,7 @@ GearExportData = {
       },
       neck = {
         { id = 275736, name = "Horn of Ve'han", src = "Quest: Work Well Done" },
+        { id = 278323, name = "Great Bear's Mark", raid = true, size = 20, boss = "Elder Minderel", raidName = "Hyjal Summit" },
         { id = 281636, name = "Museum Keeper's Chain", src = "Quest: Greater Friend of the Library" },
         { id = 19426, name = "Orb of the Darkmoon", src = "1200 Darkmoon tickets" },
         { id = 22403, name = "Nacreous Shell Necklace", src = "Willey, Stratholme", side = "Live" },
@@ -48,6 +49,7 @@ GearExportData = {
       },
       back = {
         { id = 278539, name = "Astral Veil", raid = true, size = 20, boss = "Time-Lost Battalion (Vaelorian)", raidName = "Hyjal Summit" },
+        { id = 278446, name = "Cloak of the Verdant Conclave", raid = true, size = 20, boss = "Council of Thorns", raidName = "Hyjal Summit" },
         { id = 272411, name = "Arcanoweave Cloak", src = "75 Undermine Real" },
         { id = 18511, name = "Shifting Cloak", src = "Leatherworking" },
         { id = 18495, name = "Redoubt Cloak", src = "Mizzle, Dire Maul" },
@@ -67,6 +69,7 @@ GearExportData = {
       },
       wrist = {
         { id = 278445, name = "Vambraces of Bound Spirit", raid = true, size = 20, boss = "Kathris the Haunted", raidName = "Hyjal Summit" },
+        { id = 278507, name = "Dream Prison Shackles", raid = true, size = 20, boss = "Nythus the Dreambound", raidName = "Hyjal Summit" },
         { id = 226985, name = "Soulforge Wristguards", src = "Tier 0.5 quests" },
         { id = 250583, name = "Warder's Wristguards", src = "Blacksmithing" },
         { id = 226970, name = "Soulforge Bracers", src = "Tier 0.5 quests" },
@@ -77,6 +80,7 @@ GearExportData = {
       },
       hands = {
         { id = 278418, name = "Suffocating Gauntlets", raid = true, size = 20, boss = "Old Gloomlurker", raidName = "Hyjal Summit" },
+        { id = 280925, name = "Justice Gauntlets", raid = true, size = 10, boss = "Barrow Deeps (boss not confirmed)", raidName = "Barrow Deeps" },
         { id = 273917, name = "Justice Handguards", src = "Blacksmithing" },
         { id = 226990, name = "Soulforge Handguards", src = "Tier 0.5 quests" },
         { id = 250553, name = "Warder's Gloves", src = "Blacksmithing" },
@@ -92,9 +96,11 @@ GearExportData = {
         { id = 272404, name = "Vindicator's Belt", src = "100 Undermine Real" },
         { id = 14620, name = "Deathbone Girdle", src = "Scholomance bosses", scholo = true },
         { id = 18702, name = "Belt of the Ordained", src = "Scholomance, trash", guess = true, scholo = true },
+        { id = 226986, name = "Soulforge Waistguard", src = "Tier 0.5 quests" },
       },
       legs = {
         { id = 278267, name = "Legguards of the Last Stand", raid = true, size = 20, boss = "Time-Lost Battalion (Vaelorian)", raidName = "Hyjal Summit" },
+        { id = 280940, name = "Justice Legguards", raid = true, size = 10, boss = "Barrow Deeps (boss not confirmed)", raidName = "Barrow Deeps" },
         { id = 278920, name = "Talusguard Legplates", raid = true, size = 10, boss = "Amethrax", raidName = "Barrow Deeps" },
         { id = 273916, name = "Justice Legguards", src = "Blacksmithing" },
         { id = 226988, name = "Soulforge Legguards", src = "Tier 0.5 quests" },
@@ -114,10 +120,12 @@ GearExportData = {
         { id = 16734, name = "Boots of Valor", src = "Scholomance, Kirtonos the Herald", guess = true, scholo = true },
         { id = 14537, name = "Corpselight Greaves", src = "Scholomance, Rattlegore", guess = true, scholo = true },
         { id = 18692, name = "Death Knight Sabatons", src = "Scholomance, Marduk Blackpool", guess = true, scholo = true },
+        { id = 226991, name = "Soulforge Sabatons", src = "Tier 0.5 quests" },
       },
       ring = {
         { id = 275984, name = "Warden's Signet of Vigilance", src = "The Watchers exalted" },
         { id = 272409, name = "Ring of Awareness", src = "75 Undermine Real" },
+        { id = 278927, name = "Purified Loop", raid = true, size = 10, boss = "Well of Sorrow", raidName = "Barrow Deeps" },
         { id = 278921, name = "Ring of Violet Diamonds", raid = true, size = 10, boss = "Amethrax", raidName = "Barrow Deeps", sim = true },
         { id = 279512, name = "Ring of Feral Hunger", raid = true, size = 10, boss = "Trash", raidName = "Barrow Deeps", sim = true },
         { id = 22331, name = "Band of the Steadfast Hero", src = "Scholomance, Kormok", guess = true, scholo = true },
@@ -126,6 +134,7 @@ GearExportData = {
         { id = 22326, name = "Amalgam's Band", src = "Scholomance, Kormok", guess = true, scholo = true },
         { id = 22433, name = "Don Mauricio's Band of Domination", src = "Scholomance, Darkmaster Gandling", guess = true, scholo = true },
         { id = 276073, name = "Band of the Damned", src = "Scholomance, Vectus", guess = true, scholo = true },
+        { id = 11669, name = "Naglering", src = "Blackrock Depths, Golem Lord Argelmach" },
       },
       trinket = {
         { id = 278208, name = "Seed of Eternity", raid = true, size = 20, boss = "Bandalar", raidName = "Hyjal Summit" },
@@ -136,6 +145,9 @@ GearExportData = {
         { id = 22321, name = "Heart of Wyrmthalak", src = "Wyrmthalak, LBRS" },
         { id = 17759, name = "Mark of Resolution", src = "Quest: Alas, Andorhal (Scholomance)", guess = true, scholo = true },
         { id = 13544, name = "Spectral Essence", src = "Quest: Kirtonos the Herald (Scholomance)", guess = true, scholo = true },
+        { id = 19120, name = "Rune of the Guard Captain", src = "Quest: Job Opening: Guard Captain of Revantusk Village (Hinterlands)" },
+        { id = 20512, name = "Sanctified Orb", src = "Quest: Forging the Mightstone" },
+        { id = 17774, name = "Mark of the Chosen", src = "Quest: Amulet of Union (Maraudon)" },
       },
       main = {
         { id = 22383, name = "Sageblade", src = "Blacksmithing" },
@@ -182,6 +194,7 @@ GearExportData = {
         { id = 16727, name = "Lightforge Helm", src = "Scholomance, Darkmaster Gandling", guess = true, scholo = true },
         { id = 16731, name = "Helm of Valor", src = "Scholomance, Darkmaster Gandling", guess = true, scholo = true },
         { id = 276071, name = "The Black Helm", src = "Scholomance, Marduk Blackpool", guess = true, scholo = true },
+        { id = 226976, name = "Soulforge Greathelm", src = "Tier 0.5 quests" },
       },
       neck = {
         { id = 278475, name = "Gorget of Remorse", raid = true, size = 20, boss = "Nythus the Dreambound", raidName = "Hyjal Summit" },
@@ -192,6 +205,7 @@ GearExportData = {
         { id = 19491, name = "Amulet of the Darkmoon", src = "1200 Darkmoon tickets" },
         { id = 13960, name = "Heart of the Fiend", src = "Scholomance, Kirtonos the Herald", guess = true, scholo = true },
         { id = 18691, name = "Dark Advisor's Pendant", src = "Scholomance, Vectus", guess = true, scholo = true },
+        { id = 22150, name = "Beads of Ogre Might", src = "Quest: Falrin's Vendetta" },
       },
       shoulder = {
         { id = 280929, name = "Justice Spaulders", raid = true, size = 20, boss = "Kathris the Haunted", raidName = "Hyjal Summit" },
@@ -263,6 +277,7 @@ GearExportData = {
         { id = 13498, name = "Handcrafted Mastersmith Leggings", src = "Goraluk Anvilcrack, UBRS" },
         { id = 14623, name = "Deathbone Legguards", src = "Scholomance, Instructor Malicia", guess = true, scholo = true },
         { id = 18690, name = "Wraithplate Leggings", src = "Scholomance, Jandice Barov", guess = true, scholo = true },
+        { id = 226972, name = "Soulforge Legplates", src = "Tier 0.5 quests" },
       },
       feet = {
         { id = 280926, name = "Justice Greaves", raid = true, size = 20, boss = "Tracker Stillwind", raidName = "Hyjal Summit" },
@@ -298,8 +313,11 @@ GearExportData = {
         { id = 278304, name = "Prism of Duality", raid = true, size = 20, boss = "Anara Chillwind", raidName = "Hyjal Summit", guess = true },
         { id = 17759, name = "Mark of Resolution", src = "Quest: Alas, Andorhal (Scholomance)", guess = true, scholo = true },
         { id = 13544, name = "Spectral Essence", src = "Quest: Kirtonos the Herald (Scholomance)", guess = true, scholo = true },
+        { id = 17774, name = "Mark of the Chosen", src = "Quest: Amulet of Union (Maraudon)" },
       },
       main = {
+        { id = 279260, name = "Forest Defender's Axe", src = "Blacksmithing (300, Master Forge plan)" },
+        { id = 647, name = "Destiny", src = "World BoE" },
         { id = 19169, name = "Nightfall", src = "Blacksmithing" },
         { id = 278614, name = "Strataspike", raid = true, size = 10, boss = "Amethrax", raidName = "Barrow Deeps", guess = true },
         { id = 278661, name = "Hexcalibur", raid = true, size = 10, boss = "Well of Sorrow", raidName = "Barrow Deeps" },
@@ -310,6 +328,7 @@ GearExportData = {
         { id = 13982, name = "Warblade of Caer Darrow", src = "Quest: The Lich, Scholomance", guess = true, scholo = true },
         { id = 14531, name = "Frightskull Shaft", src = "Scholomance, Rattlegore", guess = true, scholo = true },
         { id = 22333, name = "Hammer of Divine Might", src = "Scholomance, Kormok", guess = true, scholo = true },
+        { id = 272604, name = "Premier High Warlord's Greatsword", src = "Horde PvP Rank 14" },
       },
       off = {
       },
@@ -396,12 +415,15 @@ GearExportData = {
         { id = 270276, name = "Cleansed Vilebranch Icon", src = "Quest (Hinterlands, Horde)" },
         { id = 11832, name = "Burst of Knowledge", src = "Blackrock Depths" },
         { id = 18472, name = "Royal Seal of Eldre'Thalas", src = "Quest: Dire Maul North" },
+        { id = 19288, name = "Darkmoon Card: Blue Dragon", src = "Darkmoon Faire (Beast Deck)" },
+        { id = 17064, name = "Shard of the Scale", raid = true, size = 40, boss = "Onyxia", raidName = "Onyxia's Lair" },
       },
       main = {
         { id = 278551, name = "Matron's Call", raid = true, size = 40, boss = "Onyxia", raidName = "Onyxia's Lair" },
         { id = 22315, name = "Hammer of Revitalization", src = "Dire Maul, Isalien" },
         { id = 276404, name = "Masterwork Crimson Hammer", src = "Stratholme, Crimson Hammersmith" },
         { id = 18717, name = "Hammer of the Grand Crusader", src = "Stratholme (Live side), Balnazzar", side = "Live" },
+        { id = 11923, name = "The Hammer of Grace", src = "Blackrock Depths, Chest of The Seven" },
       },
       off = {
         { id = 278405, name = "Despair's End", raid = true, size = 20, boss = "Nythus the Dreambound", raidName = "Hyjal Summit" },
@@ -412,6 +434,8 @@ GearExportData = {
       ranged = {
         { id = 272436, name = "Libram of Economy", src = "Undermine Real (Pix Xizzix)" },
         { id = 23201, name = "Libram of Divinity", src = "Scholomance (rare drop)", scholo = true },
+        { id = 279248, name = "Libram of Infusion", src = "Auction House (BoE)" },
+        { id = 228175, name = "Libram of Holy Alacrity", src = "Enchanting, or Pix Xizzix for 15 Tarnished Undermine Real" },
       },
     },
   },
@@ -469,6 +493,11 @@ GearExportData = {
     },
   },
   changes = {
+    "2026-12-19: Holy: Ranged: added Libram of Infusion and Libram of Holy Alacrity (CC list). Trinket: added Darkmoon Card: Blue Dragon, Shard of the Scale. Main Hand: added The Hammer of Grace",
+    "2026-12-19: Prot: Neck: added Great Bear's Mark; Back: Cloak of the Verdant Conclave; Wrist: Dream Prison Shackles; Hands: Justice Gauntlets; Legs: Justice Legguards (Icy Veins)",
+    "2026-12-19: Prot: Ring: added Purified Loop, Naglering. Trinket: added Rune of the Guard Captain, Sanctified Orb (Icy Veins)",
+    "2026-12-19: Quest gives synced: added Soulforge Legplates, Greathelm (Ret), Soulforge Waistguard, Sabatons (Prot), Beads of Ogre Might and Mark of the Chosen to the lists",
+    "2026-12-19: Ret: Main Hand: added Forest Defender's Axe (#1, Timesaver), Destiny (#2), Premier High Warlord's Greatsword. Head: added Thaloruun. Trinket: added Hand of Justice (Icy Veins)",
     "2026-12-14: Prot Ring: added Ring of Awareness (#2); removed Band of the Bound Wyrm. Ret Trinket: added Old Gloomlurker Eye (#6)",
     "2026-12-14: Ret Shoulder: Justice Spaulders #2 to #1. Ret Chest: Justice Breastplate #5 to #1",
     "2026-12-14: Ret Waist: added Winterhide Cinch (#1). Ret Hands: added Justice Gauntlets (#1). Ret Feet: added raid Justice Greaves (#1)",

@@ -3,7 +3,7 @@
 -- "web" = backup values looked up 2026-12-11 on WoW Forever pages (mostly Wowhead Forever). The addon uses them only
 -- when the game gives no number, and labels them "web value". "proc" = triggered effect, never counted as stats.
 GearExportEnchants = {
-  updated = "2026-12-14",
+  updated = "2026-12-19",
   prot = {
     head = {
       { name = "Arcanum of Protection", item = 18331, src = "Dire Maul (Conquest Capped)", web = { ["Dodge %"] = 1 } }, -- 2 sources 2026-12-13
@@ -14,7 +14,6 @@ GearExportEnchants = {
     neck = {
       { name = "Necklace - Deflection", item = 273634, src = "Icy Veins, Method", spell = 1249060, web = { ["Defense"] = 5 } }, -- 2 sources 2026-12-11
       { name = "Necklace - Spell Power", item = 273631, src = "Icy Veins, Method", spell = 1249057, web = { ["Spell Power"] = 6 } }, -- 2 sources 2026-12-11
-      { name = "Necklace - Agility", src = "Wowhead", spell = 1249059, web = { ["Agility"] = 5 } }, -- 2 sources 2026-12-11
     },
     shoulder = {
       { name = "Chromatic Mantle of the Dawn", item = 18182, src = "Icy Veins", web = { ["All Resistances"] = 5 } }, -- 2 sources 2026-12-14
@@ -39,8 +38,6 @@ GearExportEnchants = {
     hands = {
       { name = "Gloves - Holy Power", item = 273594, src = "Icy Veins, Method", spell = 1213622, web = { ["Holy Damage"] = 20 } }, -- 2 sources 2026-12-12
       { name = "Mystic Rugged Armor Kit", item = 252487, src = "Icy Veins, Method (armor kit)", web = { ["Spell Power"] = 6, ["Bonus Armor"] = 40 } }, -- 2 sources 2026-12-11
-      { name = "Gloves - Superior Strength", item = 273623, src = "Wowhead", spell = 1248640, web = { ["Strength"] = 15 } }, -- 2 sources 2026-12-11
-      { name = "Gloves - Greater Agility", src = "Wowhead", spell = 20012 },
     },
     legs = {
       { name = "Mystic Rugged Armor Kit", item = 252487, src = "Method (armor kit)", web = { ["Spell Power"] = 6, ["Bonus Armor"] = 40 } }, -- 2 sources 2026-12-11
@@ -58,7 +55,6 @@ GearExportEnchants = {
       { name = "Weapon - Crusader", item = 273566, src = "Icy Veins, Method", spell = 20034, proc = true },
       { name = "Weapon - Fiery", src = "Method (cheaper)", spell = 13898, spellName = "Enchant Weapon - Fiery Weapon", proc = true },
       { name = "Weapon - Spell Power", src = "Conquest Capped", spell = 22749, web = { ["Spell Damage"] = 30 } }, -- 2 sources 2026-12-13
-      { name = "Weapon - Agility", src = "Wowhead", spell = 23800 },
     },
     off = {
       { name = "Shield - Lesser Block", item = 273513, src = "Icy Veins, Method", spell = 13689, web = { ["Block %"] = 2 } }, -- 2 sources 2026-12-13
@@ -114,12 +110,15 @@ GearExportEnchants = {
       { name = "Arcanum of Focus", item = 18330, src = "Icy Veins", web = { ["Spell Damage"] = 8 } },
     },
     neck = {
-      { name = "Necklace - Healing Power", src = "Icy Veins", item = 273632, web = { ["Healing Power"] = 6 } },
+      { name = "Necklace - Healing Power", src = "Icy Veins", item = 273632, spell = 1249058, web = { ["Healing Power"] = 6 } },
     },
     shoulder = {
       { name = "Chromatic Mantle of the Dawn", item = 18182, src = "Icy Veins", web = { ["All Resistances"] = 5 } },
+      { name = "Zandalar Signet of Serenity", item = 20078, src = "RankedBoost", web = { ["Healing Power"] = 33 } },
+      { name = "Resilience of the Scourge", item = 23547, src = "RankedBoost (Sapphiron)", web = { ["Healing Power"] = 31 } },
     },
     back = {
+      { name = "Cloak - Superior Defense", spell = 20015, src = "Timesaver", web = { ["Bonus Armor"] = 70 } },
       { name = "Cloak - Greater Resistance", src = "Icy Veins", item = 273551, web = { ["All Resistances"] = 5 } },
     },
     chest = {
@@ -141,14 +140,15 @@ GearExportEnchants = {
       { name = "Boots - Speed", src = "Icy Veins", item = 289559, web = {  } },
     },
     main = {
-      { name = "Weapon - Healing Power", src = "Icy Veins", item = 273571, web = {  } },
+      { name = "Weapon - Healing Power", src = "Icy Veins, Method", item = 273571, spell = 22750, web = { ["Healing Power"] = 55, ["Spell Damage"] = 19 } },
       { name = "Weapon - Mighty Intellect", src = "Icy Veins", item = 273577, web = {  } },
       { name = "Weapon - Revelation", src = "Icy Veins", item = 273629, web = {  } },
-      { name = "2H Weapon - Mighty Healing Power", src = "Icy Veins", item = 273622, web = { ["Healing Power"] = 55 } },
+      { name = "2H Weapon - Mighty Healing Power", src = "Icy Veins", item = 273622, web = { ["Healing Power"] = 100, ["Spell Damage"] = 34 } },
     },
     off = {
-      { name = "Shield - Critical Strike", src = "Icy Veins", item = 273605, web = {  } },
+      { name = "Shield - Critical Strike", src = "Icy Veins, Method", item = 273605, spell = 1220623, web = {  } },
       { name = "Off-Hand - Wisdom", src = "Icy Veins", item = 273600, web = {  } },
+      { name = "Off-Hand - Superior Spirit", src = "Timesaver" },
     },
   },
 }

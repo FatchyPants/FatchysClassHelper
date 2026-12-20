@@ -22,10 +22,10 @@ local function ids(...)
 end
 
 local QG = {
-  Alliance = { text = "Deliana in Ironforge (43.6, 52.7)", zone = "Ironforge", x = 43.6, y = 52.7, npc = "Deliana" },
+  Alliance = { text = "Deliana in Ironforge (43.5, 52.6)", zone = "Ironforge", x = 43.5, y = 52.6, npc = "Deliana" },
   Horde = { text = "Mokvar in Orgrimmar (35.0, 38.3)", zone = "Orgrimmar", x = 35.0, y = 38.3, npc = "Mokvar" },
 }
-local MUX = { text = "Mux Manascrambler in Gadgetzan, Tanaris (52.5, 27.2)", zone = "Tanaris", x = 52.5, y = 27.2, npc = "Mux Manascrambler" }
+local MUX = { text = "Mux Manascrambler in Gadgetzan, Tanaris (52.4, 27.2)", zone = "Tanaris", x = 52.4, y = 27.2, npc = "Mux Manascrambler" }
 local ANTHION = { text = "Anthion Harmon, outside Stratholme, Eastern Plaguelands (26.1, 11.3). Use the Ghost Revealer to see him", zone = "Eastern Plaguelands", x = 26.1, y = 11.3, npc = "Anthion Harmon" }
 local FALRIN = { text = "Falrin Treeshaper in the Dire Maul library" }
 local BODLEY = { text = "Bodley in Burning Steppes (32.3, 25.8). Use the Ghost Revealer to see him", zone = "Burning Steppes", x = 32.3, y = 25.8, npc = "Bodley" }
@@ -43,7 +43,7 @@ WarriorHelperQuests = {
     again = { buy = true, text = "Deliana in Ironforge (Alliance) or Mokvar in Orgrimmar (Horde) sells the Heroism pieces for gold once you finish the whole chain." },
     againItem = { [22150] = { text = "No other way found: Falrin's Vendetta is a one-time quest." } },
     steps = {
-      { n = "An Earnest Proposition", a = ids({ 8905, 8912 }), h = ids({ 8913, 8920 }, 97411), pick = QG,
+      { n = "An Earnest Proposition", a = ids({ 8905, 8912 }), h = ids({ 8913, 8920 }, 97411, 84147), pick = QG,
         todo = { Alliance = "Bring your Bracers of Valor, 15 Winterspring blood samples and 20g.", Horde = "Bring your Bracers of Valor, 15 Silithus venom samples and 20g." },
         gives = { 226863, 226865 } },
       { n = "A Supernatural Device", a = { 8922 }, h = { 8923 }, pick = QG, todo = "Take the sealed container to Mux Manascrambler in Tanaris." },
@@ -65,18 +65,84 @@ WarriorHelperQuests = {
       { n = "Anthion's Parting Words", ids = ids({ 8951, 8959 }, { 9016, 9022 }, { 84179, 84194 }, 97413, 97449), pick = ANTHION,
         todo = "Bring Boots of Valor, Legplates of Valor and Spaulders of Valor to Deliana / Mokvar.", gives = { 226857, 226859, 226858, 226871, 226868, 226867 } },
       { n = "Bodley's Unfortunate Fate", ids = { 8960, 9032 }, pick = QG, todo = "Find Bodley in Burning Steppes with the Ghost Revealer." },
-      { n = "Three Kings of Flame", ids = { 8961 }, pick = BODLEY, todo = "Embers from Incendius (BRD), Pyroguard Emberseer and the third flame, plus a Hallowed Brazier (120g from an Argent Dawn quartermaster, needs Honored)." },
-      { n = "Components of Importance", ids = ids({ 8962, 8965 }), pick = BODLEY, todo = "Get Soul Ashes of the Banished from the ghosts on Purgation Isle (Hillsbrad)." },
-      { n = "Left Piece of Lord Valthalak's Amulet", ids = ids({ 8966, 8969 }), pick = BODLEY, todo = "Scholomance: summon Kormok with the Brazier of Beckoning and loot the Left Piece." },
-      { n = "I See Alcaz Island In Your Future...", ids = { 8970 }, pick = BODLEY, todo = "Follow the quest log to Alcaz Island business." },
-      { n = "More Components of Importance", ids = ids({ 8985, 8988 }), pick = BODLEY, todo = "Gather the next set of components in the quest log." },
-      { n = "Right Piece of Lord Valthalak's Amulet", ids = ids({ 8989, 8992 }), pick = BODLEY, todo = "Lower Blackrock Spire: summon Mor Grayhoof and loot the Right Piece." },
-      { n = "Final Preparations", ids = { 8994 }, pick = BODLEY, todo = "40 Blackrock Bracers and a Flask of Supreme Power." },
+      { n = "Three Kings of Flame", ids = { 8961 }, pick = BODLEY, todo = "Incendicite of Incendius (Lord Incendius, BRD), Ember of Emberseer (Pyroguard Emberseer, UBRS), Ash of Asharell (summon Executor Asharell at the Forgotten Brazier, southeast Burning Steppes about 74, 66), plus a Hallowed Brazier (about 120g, needs Honored with the Argent Dawn: Miranda Breechlock in Eastern Plaguelands, Hasana in Tirisfal Glades for Horde)." },
+      { n = "Components of Importance", ids = ids({ 8962, 8965 }), pick = BODLEY, todo = "Bring ONE component to Bodley. For a Warrior the guides list: Druidical Remains (Hive'Regal, Silithus) summons Mor Grayhoof in Lower Blackrock Spire; Starbreeze Village Relic (Frostwhisper Gorge, Winterspring) summons Isalien in Dire Maul East. Guides disagree on whether this is fixed per class or random, so read Bodley's quest text; you may get a different relic. Items: Druidical Remains, Starbreeze Village Relic, Brilliant Sword of Zealotry, Soul Ashes of the Banished." },
+      { n = "Left Piece of Lord Valthalak's Amulet", ids = ids({ 8966, 8969 }), pick = BODLEY, todo = "Use the Brazier of Beckoning with the component from the last step to summon its boss, kill it and loot the Left Piece of Lord Valthalak's Amulet (first kill = left piece)." },
+      { n = "I See Alcaz Island In Your Future...", ids = { 8970 }, pick = BODLEY, todo = "Collect 20 Bloodkelp on Alcaz Island, Dustwallow Marsh (pick the Bloodkelp Elixir of your choice)." },
+      { n = "More Components of Importance", ids = ids({ 8985, 8988 }), pick = BODLEY, todo = "Bring the second component (see Components of Importance above for your class's pair) and pick the Bloodkelp Elixir reward." },
+      { n = "Right Piece of Lord Valthalak's Amulet", ids = ids({ 8989, 8992 }), pick = BODLEY, todo = "Use the Brazier of Beckoning with the second component to summon its boss (see above for your class) and loot the Right Piece (second kill = right piece)." },
+      { n = "Final Preparations", ids = { 8994 }, pick = BODLEY, todo = "40 Blackrock Bracers (quest drops from orcs in LBRS/UBRS) and 1 Flask of Supreme Power. Reward: the Brazier of Beckoning used for Lord Valthalak." },
       { n = "Mea Culpa, Lord Valthalak", ids = { 8995 }, pick = BODLEY, todo = "Upper Blackrock Spire: summon and defeat Lord Valthalak." },
-      { n = "Return to Bodley", ids = { 8996 }, pick = { text = "Lord Valthalak's encounter in Upper Blackrock Spire" }, todo = "Go back to Bodley in Burning Steppes." },
+      { n = "Return to Bodley", ids = { 8996 }, pick = { text = "Lord Valthalak's encounter in Upper Blackrock Spire" }, todo = "Go back to Bodley in Burning Steppes; he gives the Brazier of Invocation (22057)." },
       { n = "Back to the Beginning", a = { 8997 }, h = { 8998 }, pick = BODLEY, todo = "Return to Deliana / Mokvar." },
       { n = "Saving the Best for Last", ids = ids({ 8999, 9014 }, { 84195, 84210 }, 97414, 97450), pick = QG,
         todo = "Bring your Helm of Valor and Breastplate of Valor.", gives = { 226860, 226862, 226869, 226872 } },
     },
   },
+  {
+    key = "horn", title = "Horn of Ve'han", level = 54,
+    note = "At the end pick the Horn (it is 1 of 5 rewards). Steps in the middle of the chain can be picked up and done together.",
+    again = { text = "No other way found: the quest is a one-time reward." },
+    steps = {
+      { n = "The Dying God", ids = { 96321 }, pick = hy("Velician", 36.7, 78.2), todo = "Take the staff to the Curious Crow (48.3, 85.7)." },
+      { n = "An Oldstone But An Old Friend", ids = { 96131 }, pick = hy("Curious Crow", 48.3, 85.7), todo = "Go to Ketharas (73.3, 81.9)." },
+      { n = "Aid from Moonglade", ids = { 92612 }, pick = hy("Ketharas", 73.3, 81.9), todo = "See Dendrite Starblaze in Moonglade (56.2, 30.6)." },
+      { n = "The Ancient, Orokai", ids = { 96209 }, pick = { text = "Dendrite Starblaze in Moonglade (56.2, 30.6)", zone = "Moonglade", x = 56.2, y = 30.6, npc = "Dendrite Starblaze" }, todo = "Find Orokai (41.5, 43.6)." },
+      { n = "Stolen Power", ids = { 95006 }, pick = { text = "Orokai (41.5, 43.6)" }, todo = "Do the objective and return to Dendrite Starblaze." },
+      { n = "The Pact", ids = { 93773 }, pick = { text = "Dendrite Starblaze in Moonglade (56.2, 30.6)", zone = "Moonglade", x = 56.2, y = 30.6, npc = "Dendrite Starblaze" }, todo = "Return to Ketharas." },
+      { n = "The Capricious Corvid", ids = { 96930 }, par = 1, pick = hy("Ketharas", 73.3, 81.9), todo = "Return to the Curious Crow. Pick up Taking to New Heights too." },
+      { n = "Heading Up the Mountain", ids = { 96931 }, par = 1, pick = hy("Curious Crow", 48.3, 85.7), todo = "Touch the Crow Effigy (about 41.1, 45.2) to call Jereman." },
+      { n = "A Clever Creature", ids = { 96964 }, par = 1, pick = hy("Jereman", 41.3, 45.3), todo = "Go to Renalard (60.0, 49.4)." },
+      { n = "Ashes of the Legion Ascent", ids = { 92335 }, par = 1, pick = hy("Renalard", 60.0, 49.4), todo = "Collect ashes (about 49.4, 34.5) and hand in to Ketharas." },
+      { n = "The Balance of Life and Death", ids = { 96939 }, par = 1, pick = hy("Jereman", 41.3, 45.3), todo = "Go to Marrosis (27.1, 50.0)." },
+      { n = "Stolen Life", ids = { 92317 }, par = 1, pick = hy("Marrosis", 27.1, 50.0), todo = "Do the objective near 24.6, 53.9 and hand in to Ketharas." },
+      { n = "Violent Venison", ids = { 96978 }, par = 1, opt = true, pick = hy("Jereman", 41.3, 45.3), todo = "Only needed if Prey and Predator is not offered yet." },
+      { n = "Prey and Predator", ids = { 93617 }, par = 1, pick = hy("Kala'th", 28.7, 43.0), todo = "Kill 6 stags (about 35.2, 41.8)." },
+      { n = "Taking to New Heights", ids = { 92171 }, par = 1, pick = hy("Ketharas", 73.3, 81.9), todo = "See Skylord Omnuron (54.3, 64.0)." },
+      { n = "A Bit of the Sky", ids = { 92500 }, par = 1, pick = hy("Skylord Omnuron", 54.3, 64.0), todo = "Harpy nests (about 47.8, 59.5), then Ketharas." },
+      { n = "The Staff of the Mountain", ids = { 90647 }, par = 1, pick = hy("Ketharas", 73.3, 81.9), todo = "See Tiala Whitemane (68.8, 50.6)." },
+      { n = "Paying Back the Pact", ids = { 92169 }, pick = hy("Tiala Whitemane", 68.8, 50.6), todo = "Do the quest log objective for Tiala." },
+      { n = "Ve'han's Fall", ids = { 92833 }, pick = hy("Tiala Whitemane", 68.8, 50.6), todo = "Kill Ve'han Talongrasp at the Nordrassil Lodge." },
+      { n = "Work Well Done", ids = { 93848 }, pick = hy("Tiala Whitemane", 68.8, 50.6), todo = "Hand in to Ketharas and choose Horn of Ve'han.", gives = { 275736 } },
+    },
+  },
+
+  {
+    key = "fordring", title = "In Dreams (Mark of Fordring, Ornate Adamantium Breastplate)", level = 52,
+    again = { text = "No other way found: the quest is a one-time reward." },
+    steps = {
+      { n = "Demon Dogs", ids = { 5542 }, par = 1, pick = TIRION, todo = "First of three quests from Tirion; do all three." },
+      { n = "Blood Tinged Skies", ids = { 5543 }, par = 1, pick = TIRION, todo = "Second of Tirion's three quests." },
+      { n = "Carrion Grubbage", ids = { 5544 }, par = 1, pick = TIRION, todo = "Third of Tirion's three quests." },
+      { n = "Redemption", ids = { 5742 }, pick = TIRION, todo = "Listen to Tirion's story." },
+      { n = "Of Forgotten Memories", ids = { 5781 }, pick = TIRION, todo = "Recover Taelan's Hammer at the Undercroft." },
+      { n = "Of Lost Honor", ids = { 5845 }, pick = TIRION, todo = "Get the Symbol of Lost Honor from Northdale." },
+      { n = "Of Love and Family", ids = { 5846 }, pick = TIRION, todo = "Follow the quest to Caer Darrow." },
+      { n = "Of Love and Family (part 2)", ids = { 5848 }, pick = { text = "Caer Darrow (follow-up to the last step)" }, todo = "Follow the quest to Stratholme." },
+      { n = "Find Myranda", ids = { 5861 }, pick = TIRION, todo = "Find Myranda near Uther's Tomb, Western Plaguelands." },
+      { n = "Scarlet Subterfuge", ids = { 5862 }, pick = { text = "Myranda in Western Plaguelands" }, todo = "Do Myranda's task." },
+      { n = "In Dreams", ids = { 5944 }, pick = { text = "Myranda in Western Plaguelands" }, todo = "See Highlord Taelan Fordring in Hearthglen, escort him, then turn in to Tirion.", gives = { 15411, 15413 } },
+    },
+  },
+
+  {
+    key = "onyxia_h", title = "Head of Onyxia", faction = "Horde", level = 60,
+    note = "Choose ONE reward: Pendant or Signet (or the Talisman). You need Onyxia attunement (Drakefire Amulet) to get into the raid.",
+    again = { text = "No other way found: the Head of Onyxia reward is a one-time choice." },
+    steps = {
+      { n = "Victory for the Horde", ids = { 7490 }, pick = { text = "Right-click the Head of Onyxia after killing her" }, todo = "Take the head to Thrall in Orgrimmar." },
+      { n = "For All To See", ids = { 7491 }, pick = { text = "Thrall in Orgrimmar" }, todo = "See Overlord Runthak at the Orgrimmar gate and choose your reward.", gives = { 18404 } },
+    },
+  },
+
+  {
+    key = "breadth_h", title = "Blackhand's Breadth (For The Horde!)", faction = "Horde", level = 55,
+    again = { text = "No other way found: the quest is a one-time reward." },
+    steps = {
+      { n = "Warlord's Command", ids = { 4903 }, pick = { text = "Warlord Goretooth in Kargath, Badlands (5.8, 47.5)", zone = "Badlands", x = 5.8, y = 47.5, npc = "Warlord Goretooth" }, todo = "LBRS: kill Omokk, Voone and Wyrmthalak and get the Important Blackrock Documents." },
+      { n = "Eitrigg's Wisdom", ids = { 4941 }, pick = { text = "Warlord Goretooth in Kargath, Badlands (5.8, 47.5)", zone = "Badlands", x = 5.8, y = 47.5, npc = "Warlord Goretooth" }, todo = "Speak with Eitrigg in Orgrimmar." },
+      { n = "For The Horde!", ids = { 4974 }, pick = { text = "Thrall in Orgrimmar (31.7, 37.8)", zone = "Orgrimmar", x = 31.7, y = 37.8, npc = "Thrall" }, todo = "UBRS: kill Warchief Rend Blackhand, take his head to Thrall, choose Blackhand's Breadth.", gives = { 13965 } },
+    },
+  },
+
 }

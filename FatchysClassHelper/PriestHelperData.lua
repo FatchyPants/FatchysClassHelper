@@ -26,6 +26,8 @@ PriestHelperData = {
         { id = 18723, name = "Animated Chain Necklace", src = "Stratholme (Undead side), Ramstein the Gorger", side = "Undead" },
         { id = 1443, name = "Jeweled Amulet of Cainwyn", src = "World drop, can be on the AH" },
         { id = 14558, name = "Lady Maye's Pendant", src = "World drop, can be on the AH", guess = true },
+        { id = 278453, name = "Whisperchain Amulet", raid = true, size = 20, boss = "Kathris", raidName = "Hyjal Summit" },
+        { id = 19426, name = "Orb of the Darkmoon", src = "1200 Darkmoon tickets" },
       },
       shoulder = {
         { id = 280917, name = "Pauldrons of Conviction", raid = true, size = 20, boss = "Kathris the Haunted", raidName = "Hyjal Summit" },
@@ -92,6 +94,8 @@ PriestHelperData = {
         { id = 18469, name = "Royal Seal of Eldre'Thalas", src = "Quest: Dire Maul", guess = true },
         { id = 18362, name = "Holy Bologna: What the Light Won't Tell You", src = "Dire Maul", guess = true },
         { id = 11819, name = "Second Wind", src = "Blackrock Depths, Golem Lord Argelmach" },
+        { id = 19288, name = "Darkmoon Card: Blue Dragon", src = "Darkmoon Faire (Beast Deck)" },
+        { id = 17064, name = "Shard of the Scale", raid = true, size = 40, boss = "Onyxia", raidName = "Onyxia's Lair" },
       },
       main = {
         { id = 278551, name = "Matron's Call", raid = true, size = 40, boss = "Onyxia", raidName = "Onyxia's Lair" },
@@ -99,16 +103,21 @@ PriestHelperData = {
         { id = 812, name = "Glowing Brightwood Staff", src = "World drop" },
         { id = 13360, name = "Gift of the Elven Magi", src = "Stratholme (Live side), Balnazzar", side = "Live" },
         { id = 18491, name = "Lorespinner", src = "Dire Maul East, Lethtendris's Web" },
+        { id = 272681, name = "Premier High Warlord's Battle Mace", src = "Horde PvP Rank 14" },
       },
       off = {
         { id = 278405, name = "Despair's End", raid = true, size = 20, boss = "Nythus the Dreambound", raidName = "Hyjal Summit" },
         { id = 15805, name = "Penelope's Rose", src = "Scholomance, Kirtonos the Herald (quest)", guess = true, scholo = true },
+        { id = 272686, name = "Premier High Warlord's Tome of Mending", src = "Horde PvP Rank 14" },
+        { id = 19312, name = "Lei of the Lifegiver", src = "Alterac Valley, Frostwolf Clan (PvP)" },
       },
       ranged = {
         { id = 278305, name = "Wand of Pale Light", raid = true, size = 20, boss = "Anara Chillwind", raidName = "Hyjal Summit" },
         { id = 278667, name = "Sorrow's Reflection", raid = true, size = 10, boss = "Well of Sorrow", raidName = "Barrow Deeps" },
         { id = 22254, name = "Wand of Eternal Light", src = "Blackrock Depths" },
         { id = 13938, name = "Bonecreeper Stylus", src = "Scholomance, Darkmaster Gandling", guess = true, scholo = true },
+        { id = 18761, name = "Oblivion's Touch", src = "Scholomance, Death Knight Darkreaver", scholo = true },
+        { id = 15283, name = "Lunar Wand of the Prophet", src = "World drop" },
       },
     },
     disc = {
@@ -122,6 +131,8 @@ PriestHelperData = {
         { id = 18723, name = "Animated Chain Necklace", src = "Stratholme (Undead side), Ramstein the Gorger", side = "Undead" },
         { id = 1443, name = "Jeweled Amulet of Cainwyn", src = "World drop, can be on the AH" },
         { id = 14558, name = "Lady Maye's Pendant", src = "World drop, can be on the AH", guess = true },
+        { id = 278453, name = "Whisperchain Amulet", raid = true, size = 20, boss = "Kathris", raidName = "Hyjal Summit" },
+        { id = 19426, name = "Orb of the Darkmoon", src = "1200 Darkmoon tickets" },
       },
       shoulder = {
         { id = 280917, name = "Pauldrons of Conviction", raid = true, size = 20, boss = "Kathris the Haunted", raidName = "Hyjal Summit" },
@@ -188,6 +199,8 @@ PriestHelperData = {
         { id = 18469, name = "Royal Seal of Eldre'Thalas", src = "Quest: Dire Maul", guess = true },
         { id = 18362, name = "Holy Bologna: What the Light Won't Tell You", src = "Dire Maul", guess = true },
         { id = 11819, name = "Second Wind", src = "Blackrock Depths, Golem Lord Argelmach" },
+        { id = 19288, name = "Darkmoon Card: Blue Dragon", src = "Darkmoon Faire (Beast Deck)" },
+        { id = 17064, name = "Shard of the Scale", raid = true, size = 40, boss = "Onyxia", raidName = "Onyxia's Lair" },
       },
       main = {
         { id = 278551, name = "Matron's Call", raid = true, size = 40, boss = "Onyxia", raidName = "Onyxia's Lair" },
@@ -195,16 +208,21 @@ PriestHelperData = {
         { id = 812, name = "Glowing Brightwood Staff", src = "World drop" },
         { id = 13360, name = "Gift of the Elven Magi", src = "Stratholme (Live side), Balnazzar", side = "Live" },
         { id = 18491, name = "Lorespinner", src = "Dire Maul East, Lethtendris's Web" },
+        { id = 272681, name = "Premier High Warlord's Battle Mace", src = "Horde PvP Rank 14" },
       },
       off = {
         { id = 278405, name = "Despair's End", raid = true, size = 20, boss = "Nythus the Dreambound", raidName = "Hyjal Summit" },
         { id = 15805, name = "Penelope's Rose", src = "Scholomance, Kirtonos the Herald (quest)", guess = true, scholo = true },
+        { id = 272686, name = "Premier High Warlord's Tome of Mending", src = "Horde PvP Rank 14" },
+        { id = 19312, name = "Lei of the Lifegiver", src = "Alterac Valley, Frostwolf Clan (PvP)" },
       },
       ranged = {
         { id = 278305, name = "Wand of Pale Light", raid = true, size = 20, boss = "Anara Chillwind", raidName = "Hyjal Summit" },
         { id = 278667, name = "Sorrow's Reflection", raid = true, size = 10, boss = "Well of Sorrow", raidName = "Barrow Deeps" },
         { id = 22254, name = "Wand of Eternal Light", src = "Blackrock Depths" },
         { id = 13938, name = "Bonecreeper Stylus", src = "Scholomance, Darkmaster Gandling", guess = true, scholo = true },
+        { id = 18761, name = "Oblivion's Touch", src = "Scholomance, Death Knight Darkreaver", scholo = true },
+        { id = 15283, name = "Lunar Wand of the Prophet", src = "World drop" },
       },
     },
     shadow = {
@@ -217,12 +235,14 @@ PriestHelperData = {
         { id = 18526, name = "Crown of the Ogre King", src = "Dire Maul, King Gordok", guess = true },
       },
       neck = {
+        { id = 278495, name = "King's Covenant", raid = true, size = 20, boss = "The Wild King", raidName = "Hyjal Summit" },
         { id = 278546, name = "Shockseed Amulet", raid = true, size = 20, boss = "Sylvestris Dusksong", raidName = "Hyjal Summit" },
         { id = 22403, name = "Nacreous Shell Necklace", src = "Stratholme, Cannon Master Willey" },
         { id = 22149, name = "Beads of Ogre Mojo", src = "Quest: Falrin's Vendetta" },
         { id = 14558, name = "Lady Maye's Pendant", src = "World drop, can be on the AH" },
       },
       shoulder = {
+        { id = 278441, name = "Dreamless Sky Epaulets", raid = true, size = 20, boss = "Gharalis", raidName = "Hyjal Summit" },
         { id = 280923, name = "Mantle of Conviction", raid = true, size = 20, boss = "Kathris the Haunted (tier token, Loren Ravenlock)", raidName = "Hyjal Summit" },
         { id = 226955, name = "Virtuous Epaulets", src = "Tier 0.5 quests" },
         { id = 19050, name = "Mantle of the Timbermaw", src = "Tailoring, Timbermaw Hold Revered" },
@@ -246,6 +266,7 @@ PriestHelperData = {
         { id = 14626, name = "Necropile Robe", src = "Scholomance, trash", guess = true, scholo = true },
       },
       wrist = {
+        { id = 280208, name = "Bracers of the Unmade King", raid = true, size = 20, boss = "The Wild King", raidName = "Hyjal Summit" },
         { id = 278210, name = "Moonwake Bands", raid = true, size = 20, boss = "Bandalar", raidName = "Hyjal Summit" },
         { id = 226953, name = "Virtuous Wraps", src = "Tier 0.5 quests" },
         { id = 254067, name = "Netherpearl Cuffs", src = "Tailoring (pattern for 60 Merchant's Favor)" },
@@ -254,6 +275,7 @@ PriestHelperData = {
         { id = 18497, name = "Sublime Wristguards", src = "Dire Maul North, trash", guess = true },
       },
       hands = {
+        { id = 278413, name = "Mirewoven Mitts", raid = true, size = 20, boss = "Old Gloomlurker", raidName = "Hyjal Summit" },
         { id = 273921, name = "Gloves of Conviction", src = "Tailoring (crafted, on the AH)" },
         { id = 226958, name = "Virtuous Hands", src = "Tier 0.5 quests" },
         { id = 14146, name = "Gloves of Spell Mastery", src = "Tailoring (rare pattern, Blackrock Spire)" },
@@ -321,12 +343,36 @@ PriestHelperData = {
     },
   },
   talentBuilds = {
-    holy = {},
-    disc = {},
-    shadow = {},
+    holy = {
+      { title = "Holy 19/32/0", src = "Foreverguide (foreverguide.onrender.com)", note = "Dungeon and raid healer with a level-by-level order (10 to 60). Suggested, untested build; ranks add up to the 19 Discipline + 32 Holy split.",
+        order = { { "10", "Improved Renew", 1, 3 }, { "11", "Improved Renew", 2, 3 }, { "12", "Improved Renew", 3, 3 }, { "13", "Holy Specialization", 1, 5 }, { "14", "Holy Specialization", 2, 5 }, { "15", "Divine Fury", 1, 5 }, { "16", "Divine Fury", 2, 5 }, { "17", "Divine Fury", 3, 5 }, { "18", "Divine Fury", 4, 5 }, { "19", "Divine Fury", 5, 5 }, { "20", "Inspiration", 1, 3 }, { "21", "Inspiration", 2, 3 }, { "22", "Inspiration", 3, 3 }, { "23", "Holy Specialization", 3, 5 }, { "24", "Holy Specialization", 4, 5 }, { "25", "Holy Specialization", 5, 5 }, { "26", "Improved Healing", 1, 3 }, { "27", "Improved Healing", 2, 3 }, { "28", "Improved Healing", 3, 3 }, { "29", "Holy Nova", 1, 1 }, { "30", "Spiritual Guidance", 1, 5 }, { "31", "Spiritual Guidance", 2, 5 }, { "32", "Spiritual Guidance", 3, 5 }, { "33", "Spiritual Guidance", 4, 5 }, { "34", "Spiritual Guidance", 5, 5 }, { "35", "Spiritual Healing", 1, 3 }, { "36", "Spiritual Healing", 2, 3 }, { "37", "Spiritual Healing", 3, 3 }, { "38", "Spirit of Redemption", 1, 1 }, { "39", "Litany of Light", 1, 2 }, { "40", "Prayer of Mending", 1, 1 }, { "41", "Litany of Light", 2, 2 }, { "42", "Twin Disciplines", 1, 5 }, { "43", "Twin Disciplines", 2, 5 }, { "44", "Twin Disciplines", 3, 5 }, { "45", "Twin Disciplines", 4, 5 }, { "46", "Twin Disciplines", 5, 5 }, { "47", "Mental Strength", 1, 5 }, { "48", "Mental Strength", 2, 5 }, { "49", "Mental Strength", 3, 5 }, { "50", "Silent Resolve", 1, 3 }, { "51", "Silent Resolve", 2, 3 }, { "52", "Meditation", 1, 3 }, { "53", "Meditation", 2, 3 }, { "54", "Meditation", 3, 3 }, { "55", "Inner Focus", 1, 1 }, { "56", "Silent Resolve", 3, 3 }, { "57", "Improved Power Word: Shield", 1, 3 }, { "58", "Improved Power Word: Shield", 2, 3 }, { "59", "Improved Power Word: Shield", 3, 3 }, { "60", "Soul Warding", 1, 1 } },
+        talents = { { "Twin Disciplines", 5 }, { "Silent Resolve", 3 }, { "Mental Strength", 3 }, { "Inner Focus", 1 }, { "Improved Power Word: Shield", 3 }, { "Meditation", 3 }, { "Soul Warding", 1 }, { "Improved Renew", 3 }, { "Holy Specialization", 5 }, { "Divine Fury", 5 }, { "Holy Nova", 1 }, { "Inspiration", 3 }, { "Improved Healing", 3 }, { "Litany of Light", 2 }, { "Spirit of Redemption", 1 }, { "Spiritual Guidance", 5 }, { "Spiritual Healing", 3 }, { "Prayer of Mending", 1 } } },
+      { title = "Holy 15/36/0", src = "HC Helper (hardcorehelper.com), updated 2026-11-30", note = "Suggested, untested build from the guide (trees as of the Nov 25 hotfixes); no raid logs exist yet. Ranks add up to the stated split.",
+        talents = { { "Twin Disciplines", 5 }, { "Mental Strength", 5 }, { "Mental Agility", 1 }, { "Inner Focus", 1 }, { "Meditation", 3 }, { "Twilight Focus", 3 }, { "Improved Renew", 3 }, { "Holy Specialization", 5 }, { "Divine Fury", 5 }, { "Holy Nova", 1 }, { "Inspiration", 3 }, { "Improved Healing", 3 }, { "Holy Binding", 1 }, { "Litany of Light", 2 }, { "Spirit of Redemption", 1 }, { "Spiritual Guidance", 5 }, { "Spiritual Healing", 3 }, { "Prayer of Mending", 1 } } },
+    },
+    disc = {
+      { title = "Discipline 33/18/0", src = "HC Helper (hardcorehelper.com), updated 2026-11-30", note = "Suggested, untested build from the guide (trees as of the Nov 25 hotfixes); no raid logs exist yet. Ranks add up to the stated split. Foreverguide and LepreStore list the same 33/18/0 shape with Silent Resolve 2 in place of Improved Inner Fire 2.",
+        talents = { { "Twin Disciplines", 5 }, { "Mental Strength", 5 }, { "Mental Agility", 3 }, { "Inner Focus", 1 }, { "Improved Power Word: Shield", 3 }, { "Meditation", 3 }, { "Improved Inner Fire", 2 }, { "Soul Warding", 1 }, { "Penance", 1 }, { "Renewed Hope", 5 }, { "Divine Aegis", 3 }, { "Power Infusion", 1 }, { "Improved Renew", 3 }, { "Holy Specialization", 5 }, { "Divine Fury", 5 }, { "Inspiration", 2 }, { "Improved Healing", 3 } } },
+    },
+    shadow = {
+      { title = "Shadow 17/0/34", src = "Timesaver.gg (leveling build 40-60)", note = "Leveling build with a level-by-level order (10 to 60); also the 51-point end build. Ranks add up to the 17 Discipline + 34 Shadow split.",
+        order = { { "10", "Shadow Focus", 1, 5 }, { "11", "Shadow Focus", 2, 5 }, { "12", "Shadow Focus", 3, 5 }, { "13", "Spirit Tap", 1, 5 }, { "14", "Spirit Tap", 2, 5 }, { "15", "Spirit Tap", 3, 5 }, { "16", "Spirit Tap", 4, 5 }, { "17", "Spirit Tap", 5, 5 }, { "18", "Improved Shadow Word: Pain", 1, 2 }, { "19", "Improved Shadow Word: Pain", 2, 2 }, { "20", "Mind Flay", 1, 1 }, { "21", "Improved Mind Flay", 1, 2 }, { "22", "Improved Mind Flay", 2, 2 }, { "23", "Shadow Reach", 1, 2 }, { "24", "Shadow Reach", 2, 2 }, { "25", "Vampiric Embrace", 1, 1 }, { "26", "Shadow Weaving", 1, 3 }, { "27", "Shadow Weaving", 2, 3 }, { "28", "Shadow Weaving", 3, 3 }, { "29", "Dark Inspiration", 1, 5 }, { "30", "Dark Inspiration", 2, 5 }, { "31", "Devouring Contagion", 1, 2 }, { "32", "Devouring Contagion", 2, 2 }, { "33", "Dark Inspiration", 3, 5 }, { "34", "Silence", 1, 1 }, { "35", "Darkness", 1, 5 }, { "36", "Darkness", 2, 5 }, { "37", "Darkness", 3, 5 }, { "38", "Darkness", 4, 5 }, { "39", "Darkness", 5, 5 }, { "40", "Shadowform", 1, 1 }, { "41", "Wand Specialization", 1, 2 }, { "42", "Wand Specialization", 2, 2 }, { "43", "Twin Disciplines", 1, 5 }, { "44", "Twin Disciplines", 2, 5 }, { "45", "Twin Disciplines", 3, 5 }, { "46", "Twin Disciplines", 4, 5 }, { "47", "Twin Disciplines", 5, 5 }, { "48", "Mental Strength", 1, 5 }, { "49", "Mental Strength", 2, 5 }, { "50", "Mental Strength", 3, 5 }, { "51", "Inner Focus", 1, 1 }, { "52", "Meditation", 1, 3 }, { "53", "Meditation", 2, 3 }, { "54", "Meditation", 3, 3 }, { "55", "Mental Agility", 1, 3 }, { "56", "Mental Agility", 2, 3 }, { "57", "Mental Agility", 3, 3 }, { "58", "Dark Inspiration", 4, 5 }, { "59", "Dark Inspiration", 5, 5 }, { "60", "Shadow Focus", 4, 5 } },
+        talents = { { "Wand Specialization", 2 }, { "Twin Disciplines", 5 }, { "Mental Strength", 3 }, { "Mental Agility", 3 }, { "Inner Focus", 1 }, { "Meditation", 3 }, { "Shadow Focus", 4 }, { "Spirit Tap", 5 }, { "Improved Shadow Word: Pain", 2 }, { "Shadow Reach", 2 }, { "Mind Flay", 1 }, { "Improved Mind Flay", 2 }, { "Dark Inspiration", 5 }, { "Vampiric Embrace", 1 }, { "Shadow Weaving", 3 }, { "Silence", 1 }, { "Devouring Contagion", 2 }, { "Darkness", 5 }, { "Shadowform", 1 } } },
+      { title = "Shadow 20/0/31", src = "HC Helper (hardcorehelper.com), updated 2026-11-30", note = "Suggested, untested build from the guide (trees as of the Nov 25 hotfixes); no raid logs exist yet. Ranks add up to the stated split.",
+        talents = { { "Wand Specialization", 2 }, { "Twin Disciplines", 5 }, { "Silent Resolve", 1 }, { "Mental Strength", 5 }, { "Mental Agility", 3 }, { "Inner Focus", 1 }, { "Meditation", 3 }, { "Shadow Focus", 5 }, { "Improved Mind Blast", 5 }, { "Improved Shadow Word: Pain", 2 }, { "Mind Flay", 1 }, { "Improved Mind Flay", 2 }, { "Dark Inspiration", 5 }, { "Vampiric Embrace", 1 }, { "Shadow Weaving", 3 }, { "Silence", 1 }, { "Darkness", 5 }, { "Shadowform", 1 } } },
+    },
   },
   changes = {
     "2026-12-18: Fatchy's Priest Helper lists created for Holy, Discipline and Shadow.",
     "2026-12-19: Raid boss names unified (Kathris the Haunted, Nythus the Dreambound, Khalith the Dreadspinner).",
+    "2026-12-19: Holy: Off Hand: added Premier High Warlord's Tome of Mending, Lei of the Lifegiver (Icy Veins). Main Hand: added Premier High Warlord's Battle Mace. Neck: added Whisperchain Amulet, Orb of the Darkmoon",
+    "2026-12-19: Disc: Off Hand: added Premier High Warlord's Tome of Mending, Lei of the Lifegiver (Icy Veins). Main Hand: added Premier High Warlord's Battle Mace. Neck: added Whisperchain Amulet, Orb of the Darkmoon",
+    "2026-12-19: Holy: Trinket: added Darkmoon Card: Blue Dragon, Shard of the Scale. Ranged: added Oblivion's Touch, Lunar Wand of the Prophet",
+    "2026-12-19: Disc: Trinket: added Darkmoon Card: Blue Dragon, Shard of the Scale. Ranged: added Oblivion's Touch, Lunar Wand of the Prophet",
+    "2026-12-19: Shadow: Hands: added Mirewoven Mitts (#1). Neck: King's Covenant (#1). Shoulder: Dreamless Sky Epaulets (#1). Wrist: Bracers of the Unmade King (#1) (Icy Veins full raid BiS)",
+    "2026-12-19: Holy: added level 60 talent builds 19/32/0 (with level-by-level order, Foreverguide) and 15/36/0 (HC Helper).",
+    "2026-12-19: Disc: added level 60 talent build 33/18/0 (HC Helper, matches Foreverguide and LepreStore).",
+    "2026-12-19: Shadow: added level 60 talent builds 17/0/34 (with level-by-level order, Timesaver.gg) and 20/0/31 (HC Helper).",
+    "2026-12-19: Raid loot tables for Onyxia, Barrow Deeps and Hyjal Summit updated to Forever loot (Method.gg).",
   },
 }

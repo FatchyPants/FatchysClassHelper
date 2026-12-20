@@ -22,10 +22,10 @@ local function ids(...)
 end
 
 local QG = {
-  Alliance = { text = "Deliana in Ironforge (43.6, 52.7)", zone = "Ironforge", x = 43.6, y = 52.7, npc = "Deliana" },
+  Alliance = { text = "Deliana in Ironforge (43.5, 52.6)", zone = "Ironforge", x = 43.5, y = 52.6, npc = "Deliana" },
   Horde = { text = "Mokvar in Orgrimmar (35.0, 38.3)", zone = "Orgrimmar", x = 35.0, y = 38.3, npc = "Mokvar" },
 }
-local MUX = { text = "Mux Manascrambler in Gadgetzan, Tanaris (52.5, 27.2)", zone = "Tanaris", x = 52.5, y = 27.2, npc = "Mux Manascrambler" }
+local MUX = { text = "Mux Manascrambler in Gadgetzan, Tanaris (52.4, 27.2)", zone = "Tanaris", x = 52.4, y = 27.2, npc = "Mux Manascrambler" }
 local ANTHION = { text = "Anthion Harmon, outside Stratholme, Eastern Plaguelands (26.1, 11.3). Use the Ghost Revealer to see him", zone = "Eastern Plaguelands", x = 26.1, y = 11.3, npc = "Anthion Harmon" }
 local FALRIN = { text = "Falrin Treeshaper in the Dire Maul library" }
 local BODLEY = { text = "Bodley in Burning Steppes (32.3, 25.8). Use the Ghost Revealer to see him", zone = "Burning Steppes", x = 32.3, y = 25.8, npc = "Bodley" }
@@ -42,7 +42,7 @@ MageHelperQuests = {
     again = { buy = true, text = "Deliana in Ironforge (Alliance) or Mokvar in Orgrimmar (Horde) sells the Sorcerer's pieces for gold once you finish the whole chain." },
     againItem = { [22149] = { text = "No other way found: Falrin's Vendetta is a one-time quest." } },
     steps = {
-      { n = "An Earnest Proposition", a = ids({ 8905, 8912 }), h = ids({ 8913, 8920 }, 97411), pick = QG,
+      { n = "An Earnest Proposition", a = ids({ 8905, 8912 }), h = ids({ 8913, 8920 }, 97411, 84147), pick = QG,
         todo = { Alliance = "Bring your Magister's Bindings, 15 Winterspring blood samples and 20g.", Horde = "Bring your Magister's Bindings, 15 Silithus venom samples and 20g." },
         gives = { 226929 } },
       { n = "A Supernatural Device", a = { 8922 }, h = { 8923 }, pick = QG, todo = "Take the sealed container to Mux Manascrambler in Tanaris." },
@@ -64,18 +64,39 @@ MageHelperQuests = {
       { n = "Anthion's Parting Words", ids = ids({ 8951, 8959 }, { 9016, 9022 }, { 84179, 84194 }, 97413, 97449), pick = ANTHION,
         todo = "Bring Magister's Boots, Leggings and Mantle to Deliana / Mokvar.", gives = { 226931, 226933, 226936 } },
       { n = "Bodley's Unfortunate Fate", ids = { 8960, 9032 }, pick = QG, todo = "Find Bodley in Burning Steppes with the Ghost Revealer." },
-      { n = "Three Kings of Flame", ids = { 8961 }, pick = BODLEY, todo = "Embers from Incendius (BRD), Pyroguard Emberseer and the third flame, plus a Hallowed Brazier (120g from an Argent Dawn quartermaster, needs Honored)." },
-      { n = "Components of Importance", ids = ids({ 8962, 8965 }), pick = BODLEY, todo = "Get Soul Ashes of the Banished from the ghosts on Purgation Isle (Hillsbrad)." },
-      { n = "Left Piece of Lord Valthalak's Amulet", ids = ids({ 8966, 8969 }), pick = BODLEY, todo = "Scholomance: summon Kormok with the Brazier of Beckoning and loot the Left Piece." },
-      { n = "I See Alcaz Island In Your Future...", ids = { 8970 }, pick = BODLEY, todo = "Follow the quest log to Alcaz Island business." },
-      { n = "More Components of Importance", ids = ids({ 8985, 8988 }), pick = BODLEY, todo = "Gather the next set of components in the quest log." },
-      { n = "Right Piece of Lord Valthalak's Amulet", ids = ids({ 8989, 8992 }), pick = BODLEY, todo = "Lower Blackrock Spire: summon Mor Grayhoof and loot the Right Piece." },
-      { n = "Final Preparations", ids = { 8994 }, pick = BODLEY, todo = "40 Blackrock Bracers and a Flask of Supreme Power." },
+      { n = "Three Kings of Flame", ids = { 8961 }, pick = BODLEY, todo = "Incendicite of Incendius (Lord Incendius, BRD), Ember of Emberseer (Pyroguard Emberseer, UBRS), Ash of Asharell (summon Executor Asharell at the Forgotten Brazier, southeast Burning Steppes about 74, 66), plus a Hallowed Brazier (about 120g, needs Honored with the Argent Dawn: Miranda Breechlock in Eastern Plaguelands, Hasana in Tirisfal Glades for Horde)." },
+      { n = "Components of Importance", ids = ids({ 8962, 8965 }), pick = BODLEY, todo = "Bring ONE component to Bodley. For a Mage the guides list: Druidical Remains (Hive'Regal, Silithus) summons Mor Grayhoof in Lower Blackrock Spire; Brilliant Sword of Zealotry (Scarlet Praetorians at Tyr's Hand) summons Jarien and Sothos in Stratholme (Live side). Guides disagree on whether this is fixed per class or random, so read Bodley's quest text; you may get a different relic. Items: Druidical Remains, Starbreeze Village Relic, Brilliant Sword of Zealotry, Soul Ashes of the Banished." },
+      { n = "Left Piece of Lord Valthalak's Amulet", ids = ids({ 8966, 8969 }), pick = BODLEY, todo = "Use the Brazier of Beckoning with the component from the last step to summon its boss, kill it and loot the Left Piece of Lord Valthalak's Amulet (first kill = left piece)." },
+      { n = "I See Alcaz Island In Your Future...", ids = { 8970 }, pick = BODLEY, todo = "Collect 20 Bloodkelp on Alcaz Island, Dustwallow Marsh (pick the Bloodkelp Elixir of your choice)." },
+      { n = "More Components of Importance", ids = ids({ 8985, 8988 }), pick = BODLEY, todo = "Bring the second component (see Components of Importance above for your class's pair) and pick the Bloodkelp Elixir reward." },
+      { n = "Right Piece of Lord Valthalak's Amulet", ids = ids({ 8989, 8992 }), pick = BODLEY, todo = "Use the Brazier of Beckoning with the second component to summon its boss (see above for your class) and loot the Right Piece (second kill = right piece)." },
+      { n = "Final Preparations", ids = { 8994 }, pick = BODLEY, todo = "40 Blackrock Bracers (quest drops from orcs in LBRS/UBRS) and 1 Flask of Supreme Power. Reward: the Brazier of Beckoning used for Lord Valthalak." },
       { n = "Mea Culpa, Lord Valthalak", ids = { 8995 }, pick = BODLEY, todo = "Upper Blackrock Spire: summon and defeat Lord Valthalak." },
-      { n = "Return to Bodley", ids = { 8996 }, pick = { text = "Lord Valthalak's encounter in Upper Blackrock Spire" }, todo = "Go back to Bodley in Burning Steppes." },
+      { n = "Return to Bodley", ids = { 8996 }, pick = { text = "Lord Valthalak's encounter in Upper Blackrock Spire" }, todo = "Go back to Bodley in Burning Steppes; he gives the Brazier of Invocation (22057)." },
       { n = "Back to the Beginning", a = { 8997 }, h = { 8998 }, pick = BODLEY, todo = "Return to Deliana / Mokvar." },
       { n = "Saving the Best for Last", ids = ids({ 8999, 9014 }, { 84195, 84210 }, 97414, 97450), pick = QG,
         todo = "Bring your Magister's Crown and Magister's Robes.", gives = { 226935, 226932 } },
     },
   },
+  {
+    key = "kirtonos", title = "Kirtonos the Herald (Spectral Essence, Mirah's Song)", level = 55,
+    note = "The last quest gives Spectral Essence plus a choice: take Mirah's Song (the caster choice). Keep the Essence, the Ras Frostwhisper chain needs it.",
+    again = { text = "No other way found: the quest is a one-time reward." },
+    steps = {
+      { n = "Doctor Theolen Krastinov, the Butcher", ids = { 5382 }, pick = { text = "Eva Sarkhoff in Caer Darrow, Western Plaguelands (70.2, 73.8)", zone = "Western Plaguelands", x = 70.2, y = 73.8, npc = "Eva Sarkhoff" }, todo = "Scholomance: kill Doctor Theolen Krastinov, then lay the Sarkhoffs' remains to rest." },
+      { n = "Krastinov's Bag of Horrors", ids = { 5515 }, pick = { text = "Eva Sarkhoff in Caer Darrow, Western Plaguelands (70.2, 73.8)", zone = "Western Plaguelands", x = 70.2, y = 73.8, npc = "Eva Sarkhoff" }, todo = "Scholomance: defeat Jandice Barov, bring Krastinov's Bag of Horrors back to Eva." },
+      { n = "Kirtonos the Herald", ids = { 5384 }, pick = { text = "Eva Sarkhoff in Caer Darrow, Western Plaguelands (70.2, 73.8)", zone = "Western Plaguelands", x = 70.2, y = 73.8, npc = "Eva Sarkhoff" }, todo = "Scholomance: pour the Blood of Innocents on the brazier on the porch, kill Kirtonos, return to Eva.", gives = { 13544, 15806 } },
+    },
+  },
+
+  {
+    key = "breadth_h", title = "Eye of the Beast (For The Horde!)", faction = "Horde", level = 55,
+    again = { text = "No other way found: the quest is a one-time reward." },
+    steps = {
+      { n = "Warlord's Command", ids = { 4903 }, pick = { text = "Warlord Goretooth in Kargath, Badlands (5.8, 47.5)", zone = "Badlands", x = 5.8, y = 47.5, npc = "Warlord Goretooth" }, todo = "LBRS: kill Omokk, Voone and Wyrmthalak and get the Important Blackrock Documents." },
+      { n = "Eitrigg's Wisdom", ids = { 4941 }, pick = { text = "Warlord Goretooth in Kargath, Badlands (5.8, 47.5)", zone = "Badlands", x = 5.8, y = 47.5, npc = "Warlord Goretooth" }, todo = "Speak with Eitrigg in Orgrimmar." },
+      { n = "For The Horde!", ids = { 4974 }, pick = { text = "Thrall in Orgrimmar (31.7, 37.8)", zone = "Orgrimmar", x = 31.7, y = 37.8, npc = "Thrall" }, todo = "UBRS: kill Warchief Rend Blackhand, take his head to Thrall, choose Eye of the Beast.", gives = { 13968 } },
+    },
+  },
+
 }
