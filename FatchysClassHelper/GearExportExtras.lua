@@ -71,10 +71,15 @@ end
 
 local function buildPanel()
   if panel then return panel end
+  if FatchysClassHelper and FatchysClassHelper.buildSettingsPanel then -- the shared Settings window (launcher); the older panel below is the fallback
+    local okP, p = pcall(FatchysClassHelper.buildSettingsPanel, G, "GEAR", DB, applyScale)
+    if okP and p then panel = p; return panel end
+    if not okP then print("|cffff6060Fatchy's Class Helper:|r the new Settings window had a problem, showing the old one. Please report this: " .. tostring(p)) end
+  end
   local f = G.frame
   panel = CreateFrame("Frame", "GearExportSettings", f)
   panel:SetSize(300, 392)
-  panel:SetFrameStrata("DIALOG")
+  panel:SetFrameStrata("FULLSCREEN_DIALOG"); panel:SetFrameLevel((tonumber(G.frame and G.frame:GetFrameLevel()) or 1) + 100); panel:EnableMouse(true) -- above the gear rows, and blocks clicks from reaching them
   panel.bg = panel:CreateTexture(nil, "BACKGROUND")
   panel.bg:SetAllPoints()
   G.setColor(panel.bg, 0.085, 0.10, 0.145, 0.99)
@@ -1444,7 +1449,7 @@ ev:SetScript("OnEvent", function(self, event, isLogin, isReload)
         local db = DB()
         if db.chgSeen == nil then G.markChangesSeen() return end
         local n = newChangeCount()
-        if n > 0 and isLogin then
+        if n > 0 and isLogin and select(2, UnitClass("player")) == "PALADIN" then -- only your own class (the preview build loads all nine)
           print("|cffffd100Fatchy's Paladin Helper:|r " .. n .. " new change" .. (n == 1 and "" or "s") .. " to your gear lists. Open the window and click List changes.")
         end
         if G.recordProgress then G.recordProgress() end

@@ -24,6 +24,9 @@ local mod = MODULES[class]
 FatchysClassHelper = { class = class, modules = MODULES }
 -- shared "app changes" shown at the top of every class's List changes view (newest 4 days are kept)
 FatchysClassHelper.appChanges = {
+  "2026-12-19: Removed the chat messages at login that listed gear and talents changed since last session. Changes are still kept in the report.",
+  "2026-12-19: Fixed the counts line at the top of the Gear tab (on your BiS list, upgrades waiting, need enchants, need armor kits) wrapping onto the next line and overlapping it.",
+  "2026-12-19: Fixed the Settings panel so it sits above the gear list and its buttons can be clicked. The sound lines now describe when each one plays. \"Boss drops gear you need\" has two sounds to pick from and \"Boss drops nothing you need\" has three. \"BiS item picked up\" has four.",
   "2026-12-19: The minimap button now shows your class picture (the dabbing paladin for Paladin) instead of a gear.",
   "2026-12-19: Settings now has a SOUNDS section: pick the game's sound, your own file or off for each alert, with a Test button. Your own files go in the new Sounds folder.",
   "2026-12-19: Each class now loads only its own data, so logging in is faster and uses less memory.",
@@ -170,19 +173,35 @@ FatchysClassHelper.open = openHelper
 
 
 -- ===== sounds: one shared settings block for every class =====
--- Each alert has its own slot. Pick the game's sound, your own file, or off. Saved for the whole account.
+-- Each alert has its own slot. Pick one of the sounds that come with the addon, your own file, or off. Saved for the whole account.
 local SOUND_SLOTS = {
-  { "upgrade", "BiS item picked up", "fatch_upgrade.mp3" },
-  { "yay", "Boss drops gear you need", "yay.mp3" },
-  { "boo", "Boss drops nothing you need", "boo.mp3" },
+  { "upgrade", "BiS item picked up" },
+  { "yay", "Boss drops gear you need" },
+  { "boo", "Boss drops nothing you need" },
 }
 local SOUND_CHOICES = {
   { "Default", "default" }, { "Off", "off" },
-  { "WoW: Raid warning", "kit", 8959 }, { "WoW: Ready check", "kit", 8960 },
-  { "WoW: Level up", "kit", 888 }, { "WoW: Alarm clock", "kit", 12867 },
   { "Your own file", "file" },
 }
 local SOUND_DIR = "Interface\\AddOns\\FatchysClassHelper\\Sounds\\"
+local BUNDLED_DIR = "Interface\\AddOns\\FatchysClassHelper\\"
+-- sounds that come with the addon, per line. They sit right after "Default" in the list; the first one is the default.
+local SLOT_BUNDLED = {
+  upgrade = { { "Uhhhh Yeah", "fatch_upgrade.mp3", "loud" }, { "Fat LEWTZ", "FatLEWTZ.mp3", "loud" }, { "I'll Take DAT", "IllTakeDAT.mp3", "loud" }, { "Brit Bitch", "BritBitch.mp3", "loud" } },
+  yay = { { "Got What I Need", "GotWhatINeed.mp3", "loud" }, { "Some Of That", "SomeOfThat.mp3", "loud" } },
+  boo = { { "Giirrrlllll", "Giirrrlllll.mp3", "loud" }, { "Take UR Butt", "TakeURButt.mp3", "loud" }, { "You Suck", "YouSuck.mp3", "loud" } },
+}
+-- "Default" is the first bundled sound, so it is not listed a second time; clicking goes on to the next sound
+local function choiceCount(slot) return #SOUND_CHOICES + math.max((SLOT_BUNDLED[slot] and #SLOT_BUNDLED[slot] or 0) - 1, 0) end
+-- returns the name, kind and value of choice number i for a line
+local function choiceAt(slot, i)
+  local bl = SLOT_BUNDLED[slot] or {}
+  local n = #bl
+  if i == 1 then return SOUND_CHOICES[1][1], "default" end
+  if i <= n then local b = bl[i]; return b[1], "bundled", b[2], b[3] end
+  local ch = SOUND_CHOICES[i - math.max(n - 1, 0)]
+  return ch[1], ch[2], ch[3]
+end
 local function soundDB()
   if type(FatchysClassHelperDB) ~= "table" then FatchysClassHelperDB = {} end
   FatchysClassHelperDB.sounds = FatchysClassHelperDB.sounds or {}
@@ -193,7 +212,7 @@ local function slotChoice(slot)
   d[slot] = d[slot] or {}
   local c = d[slot]
   c.pick = tonumber(c.pick) or 1
-  if c.pick < 1 or c.pick > #SOUND_CHOICES then c.pick = 1 end
+  if c.pick < 1 or c.pick > choiceCount(slot) then c.pick = 1 end
   return c
 end
 local function safeFile(name)
@@ -207,11 +226,29 @@ local warned = {}
 -- plays the player's choice for a slot; returns true when it handled the sound (including "off")
 local function playSlot(slot, force)
   local c = slotChoice(slot)
-  local ch = SOUND_CHOICES[c.pick]
-  local kind = ch[2]
-  if kind == "default" then return false end
+  local _, kind, val, loud = choiceAt(slot, c.pick)
+  if kind == "default" then
+    local bl = SLOT_BUNDLED[slot]
+    if bl and bl[1] then kind, val, loud = "bundled", bl[1][2], bl[1][3] else return true end -- no bundled sound: silent until picked 
+  end
   if kind == "off" then return true end
-  if kind == "kit" then pcall(PlaySound, ch[3], "Master") return true end
+  if kind == "kit" then pcall(PlaySound, val, "Master") return true end
+  if kind == "bundled" then
+    local ok, will = pcall(PlaySoundFile, BUNDLED_DIR .. val, "Master")
+    if not ok or will == false then
+      if not warned[slot] or force then
+        warned[slot] = true
+        print("|cffff6060Fatchy's Class Helper:|r the game would not play " .. val .. ". Restart WoW fully so it finds new sound files.")
+      end
+      return false
+    end
+    pcall(PlaySoundFile, BUNDLED_DIR .. val, "Dialog")
+    if loud then -- the quiet original: stack extra copies so it plays about three times as loud
+      pcall(PlaySoundFile, BUNDLED_DIR .. val, "Master")
+      for _, chn in ipairs({ "SFX", "Ambience", "Music" }) do pcall(PlaySoundFile, BUNDLED_DIR .. val, chn) end
+    end
+    return true
+  end
   if kind == "file" then
     local f = safeFile(c.file)
     if not f then
@@ -251,60 +288,73 @@ function FatchysClassHelper.playAlertSound(a, muted)
 end
 local function testSlot(slot)
   if playSlot(slot, true) then return end
-  for _, sl in ipairs(SOUND_SLOTS) do
-    if sl[1] == slot then
-      pcall(PlaySoundFile, "Interface\\AddOns\\FatchysClassHelper\\" .. sl[3], "Master")
-    end
-  end
+  if slot == "upgrade" then pcall(PlaySoundFile, "Interface\\AddOns\\FatchysClassHelper\\fatch_upgrade.mp3", "Master") end
 end
 FatchysClassHelper.testSlot = testSlot
 
 -- adds the SOUNDS block to a class's settings panel; returns the new y position
-function FatchysClassHelper.buildSoundRows(panel, y, G)
-  local fsHead = panel:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-  fsHead:SetPoint("TOPLEFT", 12, y - 2)
-  fsHead:SetText("|cff8b93a7SOUNDS|r")
-  local ln = panel:CreateTexture(nil, "ARTWORK")
-  ln:SetPoint("LEFT", fsHead, "RIGHT", 8, 0)
-  ln:SetPoint("RIGHT", panel, "RIGHT", -12, 0)
-  ln:SetHeight(1)
-  G.setColor(ln, 0.15, 0.18, 0.25, 1)
-  y = y - 20
+function FatchysClassHelper.buildSoundRows(panel, y, G, opts)
+  opts = opts or {}
+  local X, W = opts.x or 12, opts.w or 276
+  if not opts.noHeading then
+    local fsHead = panel:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    fsHead:SetPoint("TOPLEFT", X, y - 2)
+    fsHead:SetText("|cff8b93a7SOUNDS|r")
+    local ln = panel:CreateTexture(nil, "ARTWORK")
+    ln:SetPoint("LEFT", fsHead, "RIGHT", 8, 0)
+    ln:SetPoint("RIGHT", panel, "RIGHT", -12, 0)
+    ln:SetHeight(1)
+    G.setColor(ln, 0.15, 0.18, 0.25, 1)
+    y = y - 20
+  end
+  local note = panel:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+  note:SetPoint("TOPLEFT", X, y)
+  note:SetWidth(W)
+  note:SetJustifyH("LEFT")
+  local nt = opts.note or "Click a sound to change it. For 'Your own file', put an .mp3, .ogg or .wav in the addon's Sounds folder, type its name in the box, and restart WoW once."
+  note:SetText("|cff8b93a7" .. nt .. "|r")
+  y = y - (opts.noteH or 40)
+  local HELP = {
+    upgrade = "Picked up a piece of loot on your BiS",
+    yay = "When you target or start a fight with a boss that could drop a piece of gear on your BiS list",
+    boo = "For when the boss you're fighting has nothing you want",
+  }
+  local perLine = math.floor(W / 6)
   local btns = {}
   for _, sl in ipairs(SOUND_SLOTS) do
-    local slot, label = sl[1], sl[2]
-    local b = G.flatButton(panel, 196, 24, "", true)
-    b:SetPoint("TOPLEFT", 12, y)
-    local function paint() b:SetText("|cffe8eaf0" .. label .. ":|r " .. "|cffffd100" .. SOUND_CHOICES[slotChoice(slot).pick][1] .. "|r") end
+    local slot = sl[1]
+    local text = HELP[slot] or sl[2]
+    local lab = panel:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    lab:SetPoint("TOPLEFT", X, y)
+    lab:SetWidth(W)
+    lab:SetJustifyH("LEFT")
+    lab:SetText("|cffe8eaf0" .. text .. "|r")
+    y = y - (#text > perLine and 28 or 16)
+    local b = G.flatButton(panel, W - 72, 24, "", true)
+    b:SetPoint("TOPLEFT", X, y)
+    local function paint()
+      local nm = choiceAt(slot, slotChoice(slot).pick)
+      if slotChoice(slot).pick == 1 then
+        local bl = SLOT_BUNDLED[slot]
+        nm = "Default: " .. (bl and bl[1] and bl[1][1] or "silent")
+      end
+      b:SetText("|cffffd100" .. nm .. "|r")
+    end
     b:SetScript("OnClick", function()
       local c = slotChoice(slot)
-      c.pick = c.pick % #SOUND_CHOICES + 1
+      c.pick = c.pick % choiceCount(slot) + 1
       paint()
     end)
     paint()
     btns[#btns + 1] = paint
-    local t = G.flatButton(panel, 72, 24, "Test", true)
-    t:SetPoint("LEFT", b, "RIGHT", 8, 0)
+    local t = G.flatButton(panel, 60, 24, "Test", true)
+    t:SetPoint("LEFT", b, "RIGHT", 6, 0)
     t:SetScript("OnClick", function() testSlot(slot) end)
     y = y - 28
-  end
-  local note = panel:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-  note:SetPoint("TOPLEFT", 12, y - 2)
-  note:SetWidth(276)
-  note:SetJustifyH("LEFT")
-  note:SetText("|cff8b93a7Click a line to change it. For 'Your own file', put an .mp3, .ogg or .wav in the addon's Sounds folder, type its name below, and restart WoW once.|r")
-  y = y - 44
-  for _, sl in ipairs(SOUND_SLOTS) do
-    local slot, label = sl[1], sl[2]
-    local lab = panel:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-    lab:SetPoint("TOPLEFT", 12, y - 5)
-    lab:SetWidth(70)
-    lab:SetJustifyH("LEFT")
-    lab:SetText("|cff8b93a7" .. (slot == "upgrade" and "Pickup" or slot == "yay" and "Needed" or "Nothing") .. " file|r")
     local ok, eb = pcall(CreateFrame, "EditBox", nil, panel, "InputBoxTemplate")
     if ok and eb then
-      eb:SetSize(180, 20)
-      eb:SetPoint("TOPLEFT", 90, y)
+      eb:SetSize(W - 20, 20)
+      eb:SetPoint("TOPLEFT", X + 6, y)
       eb:SetAutoFocus(false)
       eb:SetMaxLetters(60)
       eb:SetText(slotChoice(slot).file or "")
@@ -313,9 +363,172 @@ function FatchysClassHelper.buildSoundRows(panel, y, G)
       eb:SetScript("OnEditFocusLost", save)
       eb:SetScript("OnEscapePressed", function(self) self:ClearFocus() end)
     end
-    y = y - 26
+    y = y - 30
   end
-  return y - 4
+  return y - 4, function() for _, pt in ipairs(btns) do pt() end end
+end
+
+-- ===== the Settings window: one shared build for every class =====
+-- Four tabs (Display, Alerts, Sounds, Window), each setting has a plain-words explanation under it.
+function FatchysClassHelper.buildSettingsPanel(G, prefix, DB, applyScale)
+  local f = G.frame
+  if not f or not G.flatButton then return nil end
+  local PW, PH = 500, 540
+  local CW = PW - 32
+  local panel = CreateFrame("Frame", nil, f)
+  panel:SetSize(PW, PH)
+  panel:SetFrameStrata("FULLSCREEN_DIALOG")
+  panel:SetFrameLevel((tonumber(f:GetFrameLevel()) or 1) + 100)
+  panel:EnableMouse(true)
+  panel:SetClampedToScreen(true)
+  panel.bg = panel:CreateTexture(nil, "BACKGROUND")
+  panel.bg:SetAllPoints()
+  G.setColor(panel.bg, 0.085, 0.10, 0.145, 0.99)
+  panel.edge = panel:CreateTexture(nil, "BORDER")
+  panel.edge:SetPoint("TOPLEFT"); panel.edge:SetPoint("TOPRIGHT"); panel.edge:SetHeight(2)
+  G.setColor(panel.edge, 0.90, 0.72, 0.25, 1)
+  local title = panel:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+  title:SetPoint("TOPLEFT", 14, -12)
+  title:SetText("Settings")
+  local sub = panel:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+  sub:SetPoint("LEFT", title, "RIGHT", 10, 0)
+  sub:SetText("|cff8b93a7Changes save by themselves.|r")
+  local close = G.flatButton(panel, 60, 22, "Close", true)
+  close:SetPoint("TOPRIGHT", -12, -9)
+  close:SetScript("OnClick", function() panel:Hide() end)
+
+  local function callSlash(cmd, arg) if SlashCmdList and SlashCmdList[cmd] then pcall(SlashCmdList[cmd], arg) end end
+  local names = { "Display", "Alerts", "Sounds", "Window" }
+  local pages, tabs, toggles = {}, {}, {}
+  local repaintSounds, scaleText
+  local function showPage(n)
+    for i, pg in ipairs(pages) do
+      if i == n then pg:Show() else pg:Hide() end
+      local t = tabs[i]
+      if i == n then t.base = { 0.45, 0.33, 0.02, 1 }; t.hover = { 0.62, 0.46, 0.04, 1 }
+      else t.base = { 0.15, 0.16, 0.21, 1 }; t.hover = { 0.23, 0.25, 0.32, 1 } end
+      t.paint(false)
+    end
+  end
+  for i, nm in ipairs(names) do
+    local t = G.flatButton(panel, 114, 26, "|cffffffff" .. nm .. "|r", true)
+    t:SetPoint("TOPLEFT", 14 + (i - 1) * 118, -42)
+    t:SetScript("OnClick", function() showPage(i) end)
+    tabs[i] = t
+    local pg = CreateFrame("Frame", nil, panel)
+    pg:SetPoint("TOPLEFT", 14, -80)
+    pg:SetSize(CW, PH - 92)
+    pages[i] = pg
+  end
+
+  -- small page-building helpers; cur.y walks down the page
+  local function para(pg, cur, s, color, gap)
+    local fs = pg:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    fs:SetPoint("TOPLEFT", 2, cur.y)
+    fs:SetWidth(CW - 4)
+    fs:SetJustifyH("LEFT")
+    fs:SetText((color or "|cff8b93a7") .. s .. "|r")
+    cur.y = cur.y - math.max(1, math.ceil(#s / 74)) * 12 - (gap or 8)
+  end
+  local function toggleRow(pg, cur, label, desc, isOn, setter)
+    local b = G.flatButton(pg, CW, 26, "", true)
+    b:SetPoint("TOPLEFT", 0, cur.y)
+    b.sync = function()
+      b.base = { 0.105, 0.125, 0.175, 1 }
+      b.hover = { 0.17, 0.20, 0.28, 1 }
+      b:SetText("|cffe8eaf0" .. label .. "|r      " .. (isOn() and "|cff7fe08aON|r" or "|cff6b7080OFF|r"))
+      b.paint(false)
+    end
+    b:SetScript("OnClick", function() setter(not isOn()); for _, t in ipairs(toggles) do t.sync() end; G.refresh() end)
+    toggles[#toggles + 1] = b
+    cur.y = cur.y - 30
+    para(pg, cur, desc, "|cff8b93a7", 10)
+  end
+
+  -- DISPLAY
+  local c = { y = 0 }
+  para(pages[1], c, "What shows on your screen besides this window. Click a line to turn it on or off.", "|cffc8cde0", 10)
+  toggleRow(pages[1], c, "BiS line on item tooltips", "Adds a line to item tooltips that says if the item is best-in-slot for your spec and where it ranks on your list.",
+    function() return not DB().tipOff end, function(on) callSlash(prefix .. "TIP", on and "on" or "off") end)
+  toggleRow(pages[1], c, "Mini bar", "A small bar you can leave on your screen with a quick view of your gear progress. Drag it anywhere you like.",
+    function() return DB().miniShown and true or false end, function(on)
+      local m = G.createMini()
+      if on then m:Show() else m:Hide() end
+      DB().miniShown = on
+    end)
+  toggleRow(pages[1], c, "Count dungeon runs", "Keeps count of how many times you clear each dungeon. You can see the totals on the Runs tab.",
+    function() return not DB().runsOff end, function(on) DB().runsOff = not on end)
+
+  -- ALERTS
+  c = { y = 0 }
+  para(pages[2], c, "Alerts tell you when something happens that matters for your BiS list. The first switch turns all of them off at once.", "|cffc8cde0", 10)
+  toggleRow(pages[2], c, "BiS alerts (master switch)", "Off means no alerts at all, whatever the lines below say.",
+    function() return not DB().alertOff end, function(on) callSlash(prefix .. "ALERT", on and "on" or "off") end)
+  toggleRow(pages[2], c, "Banner", "Shows the banner on screen when an alert happens.",
+    function() return not DB().alertNoBanner end, function(on) DB().alertNoBanner = not on end)
+  toggleRow(pages[2], c, "Sound", "Plays a sound with each alert. You choose the sounds on the Sounds tab.",
+    function() return not DB().alertNoSound end, function(on) DB().alertNoSound = not on end)
+  toggleRow(pages[2], c, "Loot roll warning", "Warns you when a BiS item shows up in the loot window or comes up for a roll.",
+    function() return not DB().alertNoRoll end, function(on) DB().alertNoRoll = not on end)
+  toggleRow(pages[2], c, "Quest reward warning", "Marks BiS items among the rewards when you pick a quest reward.",
+    function() return not DB().alertNoQuest end, function(on) DB().alertNoQuest = not on end)
+  toggleRow(pages[2], c, "Quest pop-up", "Pops up when a quest you take is part of a chain that leads to BiS gear.",
+    function() return not DB().chainPopupOff end, function(on) DB().chainPopupOff = not on end)
+  local tb = G.flatButton(pages[2], 226, 26, "Test alert", true)
+  tb:SetPoint("TOPLEFT", 0, c.y)
+  tb:SetScript("OnClick", function() callSlash(prefix .. "ALERT", "test") end)
+  local mb = G.flatButton(pages[2], 226, 26, "Move banner", true)
+  mb:SetPoint("TOPRIGHT", 0, c.y)
+  mb:SetScript("OnClick", function() callSlash(prefix .. "ALERT", "move") end)
+  c.y = c.y - 30
+  para(pages[2], c, "Test alert shows a sample banner. Move banner lets you drag the banner to where you want it; it remembers the spot.", "|cff8b93a7", 4)
+
+  -- SOUNDS
+  c = { y = 0 }
+  if FatchysClassHelper.buildSoundRows then
+    local okS, ny, rp = pcall(FatchysClassHelper.buildSoundRows, pages[3], c.y, G,
+      { x = 2, w = CW - 4, noHeading = true, noteH = 44,
+        note = "Pick a sound for each alert and press Test to hear it. Sounds come with the addon. For 'Your own file', put an .mp3, .ogg or .wav in the addon's Sounds folder, type its name in the box under that sound, and restart WoW once so the game finds it." })
+    if okS then repaintSounds = rp end
+  end
+
+  -- WINDOW
+  c = { y = 0 }
+  para(pages[4], c, "How big the window is and where it sits.", "|cffc8cde0", 10)
+  local sc = G.flatButton(pages[4], CW, 26, "", true)
+  sc:SetPoint("TOPLEFT", 0, c.y)
+  scaleText = function() sc:SetText("|cffe8eaf0Window size|r      |cffffd100" .. math.floor(((tonumber(DB().scale) or 1) * 100) + 0.5) .. "%|r   (click to change)") end
+  sc:SetScript("OnClick", function()
+    local cur = tonumber(DB().scale) or 1
+    local nxt = cur + 0.1
+    if nxt > 1.31 then nxt = 0.8 end
+    DB().scale = math.floor(nxt * 100 + 0.5) / 100
+    applyScale()
+    scaleText()
+  end)
+  c.y = c.y - 30
+  para(pages[4], c, "Each click makes the window a little bigger, from 80% up to 130%, then starts over at 80%.", "|cff8b93a7", 10)
+  local rs = G.flatButton(pages[4], CW, 26, "Reset window position and size", true)
+  rs:SetPoint("TOPLEFT", 0, c.y)
+  rs:SetScript("OnClick", function()
+    DB().scale = 1
+    applyScale()
+    scaleText()
+    local rb = G.ui and G.ui.resetBtn
+    local fn = rb and rb:GetScript("OnClick")
+    if fn then pcall(fn, rb) end
+  end)
+  c.y = c.y - 30
+  para(pages[4], c, "Use this if the window gets lost off-screen or ends up too small or too big. It goes back to the middle at normal size.", "|cff8b93a7", 4)
+
+  panel.sync = function()
+    for _, t in ipairs(toggles) do t.sync() end
+    if scaleText then scaleText() end
+    if repaintSounds then repaintSounds() end
+  end
+  showPage(1)
+  panel:Hide()
+  return panel
 end
 
 -- ===== what's new: one chat line after an update =====

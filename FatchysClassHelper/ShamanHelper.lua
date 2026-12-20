@@ -2565,7 +2565,7 @@ local function createFrame()
   setColor(ui.card, 0.085, 0.10, 0.145, 1)
 
   summary = text(frame, "GameFontHighlightSmall", "TOPLEFT", 22, -104)
-  summary:SetWidth(500)
+  summary:SetWidth(660); summary:SetWordWrap(false) -- one line: wide enough for all five counts
   warnText = text(frame, "GameFontHighlightSmall", "TOPRIGHT", -22, -104, "RIGHT")
   warnText:SetWidth(260)
   summaryCells = {}
@@ -3310,7 +3310,7 @@ refresh = function()
       cnt(nBis, "are your target"), cnt(nUp, "upgrades waiting") }
     if needEnch > 0 then bits[#bits + 1] = "|cffff9a3c" .. needEnch .. "|r |cff8b93a7need enchants|r" end
     if needKit > 0 then bits[#bits + 1] = "|cffff9a3c" .. needKit .. "|r |cff8b93a7need armor kits|r" end
-    summary:SetText(table.concat(bits, "   |cff3a4258|||r   "))
+    summary:SetText(table.concat(bits, "  |cff3a4258|||r  "))
   end
   if viewMode ~= "gear" then
     for _, c in ipairs(summaryCells) do c:Hide() end
@@ -3443,16 +3443,7 @@ local function snapshotGear(announce)
   end
   local first = (db.gear == nil)
   db.gear = now
-  if announce then
-    if first then
-      print("|cff00ff00Fatchy's Shaman Helper:|r first gear snapshot saved.")
-    elseif #changes > 0 then
-      print("|cff00ff00Fatchy's Shaman Helper:|r gear changed since last session:")
-      for _, c in ipairs(changes) do print("   " .. c) end
-    else
-      print("|cff00ff00Fatchy's Shaman Helper:|r gear unchanged since last session.")
-    end
-  end
+  -- no chat spam at login: the changes are kept in the log, and the Gear tab shows what you wear now
   return changes
 end
 
@@ -3463,7 +3454,6 @@ local function snapshotTalents(announce)
   db.log = db.log or {}
   local ok, list = pcall(talentList)
   if not ok or type(list) ~= "table" or #list == 0 then
-    if announce then print("|cff00ff00Fatchy's Shaman Helper:|r talents could not be read this time.") end
     return {}
   end
   local now, total = {}, 0
@@ -3493,19 +3483,7 @@ local function snapshotTalents(announce)
   end
   local first = (db.talents == nil)
   db.talents = now
-  if announce then
-    if first then
-      print("|cff00ff00Fatchy's Shaman Helper:|r first talent snapshot saved (" .. total .. " points).")
-    elseif #changes > 0 then
-      print("|cff00ff00Fatchy's Shaman Helper:|r talents changed since last session (" .. total .. " points now):")
-      for i, c in ipairs(changes) do
-        if i > 12 then print("   ...and " .. (#changes - 12) .. " more (see the report)") break end
-        print("   " .. c)
-      end
-    else
-      print("|cff00ff00Fatchy's Shaman Helper:|r talents unchanged since last session (" .. total .. " points).")
-    end
-  end
+  -- no chat spam at login: changes are kept in the log (see the report)
   return changes
 end
 GX.snapshotTalents = snapshotTalents
