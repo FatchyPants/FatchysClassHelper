@@ -1,4 +1,4 @@
-if select(2, UnitClass("player")) ~= "WARLOCK" then return end
+if select(2, UnitClass("player")) ~= "WARLOCK" and not FCH_PREVIEW then return end
 -- WarlockHelperQuests.lua : the Quests tab. Shows quest chains that reward items in the BiS dropdowns.
 
 local Q = {}

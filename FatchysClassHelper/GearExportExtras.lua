@@ -1,4 +1,4 @@
-if select(2, UnitClass("player")) ~= "PALADIN" then return end
+if select(2, UnitClass("player")) ~= "PALADIN" and not FCH_PREVIEW then return end
 -- GearExportExtras.lua : Settings panel, caps bars, Talents and Progress tabs, change badge.
 -- Lives in its own file because GearExport.lua is at Lua's limit of 200 top-level locals.
 local G = GearExportGX
@@ -20,6 +20,7 @@ local GREEN, RED, ORANGE = "|cff4ade80", "|cffff7b7b", "|cffffa500"
 local function changeLines()
   local out = {}
   for _, c in ipairs((GearExportData and GearExportData.changes) or {}) do out[#out + 1] = tostring(c) end
+  for _, c in ipairs((FatchysClassHelper and FatchysClassHelper.appChanges) or {}) do out[#out + 1] = tostring(c) end
   return out
 end
 local function newChangeCount()

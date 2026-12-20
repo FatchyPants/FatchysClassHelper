@@ -1,4 +1,4 @@
-if select(2, UnitClass("player")) ~= "MAGE" then return end
+if select(2, UnitClass("player")) ~= "MAGE" and not FCH_PREVIEW then return end
 -- Fatchy's Mage Helper v1.1
 -- /mage : Fire / Frost / Arcane comparison window. Lists come from MageHelperData.lua
 -- /magedebug           : list which API functions exist in this client
@@ -2069,8 +2069,10 @@ function CV.layout()
   plain("Latest changes to the gear lists  (lists updated " .. tostring(DATA.updated or "?") .. ")", CV.C.date)
   plain("Hover an item name to see its stats. Shift-click an item to link it in chat.", CV.C.dim)
   y = y + 8
+  local function renderList(list, heading)
+  plain(heading, CV.C.date)
+  y = y + 2
   local lastDate
-  local list = DATA.changes or {}
   -- group by date, newest date first, keeping the written order inside each date
   local ordered = {}
   for i, c in ipairs(list) do
@@ -2085,6 +2087,15 @@ function CV.layout()
     if a.r ~= b.r then return a.r < b.r end
     return a.i < b.i
   end)
+  -- keep only the 4 newest update days; older ones drop off
+  do
+    local keep, nDays, lastD = {}, 0, nil
+    for _, o in ipairs(ordered) do
+      if o.d ~= lastD then nDays = nDays + 1; lastD = o.d end
+      if nDays <= 4 then keep[#keep + 1] = o end
+    end
+    ordered = keep
+  end
   for _, o in ipairs(ordered) do
     local d, body = o.d, o.body
     if d ~= lastDate then
@@ -2121,6 +2132,13 @@ function CV.layout()
     y = y + LH + SP
   end
   if #list == 0 then plain("No changes recorded yet.", CV.C.text) end
+  end
+  local app = (FatchysClassHelper and FatchysClassHelper.appChanges) or {}
+  if #app > 0 then
+    renderList(app, "APP CHANGES  (all classes: looks, stability, features)")
+    y = y + 14
+  end
+  renderList(DATA.changes or {}, "MAGE LIST CHANGES  (gear lists for this class only)")
   CV.child:SetHeight(y + 10)
 end
 function CV.show()
@@ -2276,6 +2294,8 @@ local function updateTabs()
   if not specBtns then return end
   for k, b in pairs(specBtns) do
     b:SetText((k == spec and "|cff1a1405" or "|cff8b93a7") .. SPECS[k] .. "|r")
+    -- dark text on the gold tab blurs with the default black shadow, so drop the shadow on the active tab
+    if b.fs and b.fs.SetShadowOffset then if k == spec then b.fs:SetShadowOffset(0, 0) else b.fs:SetShadowOffset(1, -1) end end
     if k == spec then b:LockHighlight() else b:UnlockHighlight() end
   end
   local names = { gear = "Gear", stats = "Stats", quests = "Quests", talents = "Talents", runs = "Dungeons", raids = "Raids" }
@@ -2875,7 +2895,7 @@ refresh = function()
   local level = num(try(UnitLevel, "player"))
   local upgrades = {}
   local needEnch, needKit = 0, 0
-  if updatedText then updatedText:SetText(MUTED .. "Mage gear planner  |  lists updated " .. tostring(DATA.updated or "unknown") .. "|r") end
+  if updatedText then updatedText:SetText(MUTED .. "lists updated " .. tostring(DATA.updated or "unknown") .. "|r") end
 
   -- the per-slot work only matters for the Gear tab and the mini window; other tabs skip it (it all reruns when you return to Gear)
   local needGear = viewMode == "gear" or miniActive()

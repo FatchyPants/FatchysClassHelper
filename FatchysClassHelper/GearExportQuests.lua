@@ -1,4 +1,4 @@
-if select(2, UnitClass("player")) ~= "PALADIN" then return end
+if select(2, UnitClass("player")) ~= "PALADIN" and not FCH_PREVIEW then return end
 -- GearExportQuests.lua : the Quests tab. Shows quest chains that reward items in the BiS dropdowns.
 
 local Q = {}

@@ -1,4 +1,4 @@
-if select(2, UnitClass("player")) ~= "WARLOCK" then return end
+if select(2, UnitClass("player")) ~= "WARLOCK" and not FCH_PREVIEW then return end
 -- WarlockHelperExtras.lua : Settings panel, caps bars, Talents and Progress tabs, change badge.
 -- Lives in its own file because WarlockHelper.lua is at Lua's limit of 200 top-level locals.
 local G = WarlockHelperGX
@@ -26,6 +26,7 @@ local GREEN, RED, ORANGE = "|cff4ade80", "|cffff7b7b", "|cffffa500"
 local function changeLines()
   local out = {}
   for _, c in ipairs((WarlockHelperData and WarlockHelperData.changes) or {}) do out[#out + 1] = tostring(c) end
+  for _, c in ipairs((FatchysClassHelper and FatchysClassHelper.appChanges) or {}) do out[#out + 1] = tostring(c) end
   return out
 end
 local function newChangeCount()

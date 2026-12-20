@@ -1,4 +1,4 @@
-if select(2, UnitClass("player")) ~= "WARRIOR" then return end
+if select(2, UnitClass("player")) ~= "WARRIOR" and not FCH_PREVIEW then return end
 -- WarriorHelperExtras.lua : Settings panel, caps bars, Talents and Progress tabs, change badge.
 -- Lives in its own file because WarriorHelper.lua is at Lua's limit of 200 top-level locals.
 local G = WarriorHelperGX
@@ -26,6 +26,7 @@ local GREEN, RED, ORANGE = "|cff4ade80", "|cffff7b7b", "|cffffa500"
 local function changeLines()
   local out = {}
   for _, c in ipairs((WarriorHelperData and WarriorHelperData.changes) or {}) do out[#out + 1] = tostring(c) end
+  for _, c in ipairs((FatchysClassHelper and FatchysClassHelper.appChanges) or {}) do out[#out + 1] = tostring(c) end
   return out
 end
 local function newChangeCount()
