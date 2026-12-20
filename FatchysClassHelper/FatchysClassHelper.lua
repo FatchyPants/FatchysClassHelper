@@ -24,6 +24,7 @@ local mod = MODULES[class]
 FatchysClassHelper = { class = class, modules = MODULES }
 -- shared "app changes" shown at the top of every class's List changes view (newest 4 days are kept)
 FatchysClassHelper.appChanges = {
+  "2026-12-19: The minimap button now shows your class picture (the dabbing paladin for Paladin) instead of a gear.",
   "2026-12-19: Settings now has a SOUNDS section: pick the game's sound, your own file or off for each alert, with a Test button. Your own files go in the new Sounds folder.",
   "2026-12-19: Each class now loads only its own data, so logging in is faster and uses less memory.",
   "2026-12-19: After an update, one chat line tells you to open List changes.",
