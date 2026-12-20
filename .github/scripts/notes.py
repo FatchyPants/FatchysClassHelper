@@ -27,9 +27,9 @@ for line in diff.splitlines():
                 code_changed.add(cur)
         continue
     if line.startswith("+") and not line.startswith("+++") and cur:
-        mm = re.search(r"(\d{4}-\d{2}-\d{2}):\s*([^\"]+)", line)
+        mm = re.search(r'(\d{4}-\d{2}-\d{2}):\s*((?:[^"\\]|\\.)+)', line)
         if mm:
-            text = mm.group(2).strip().rstrip(",")
+            text = mm.group(2).strip().rstrip(",").replace('\\"', '"')
             if cur == "__app__":
                 if text not in app_lines:
                     app_lines.append(text)
