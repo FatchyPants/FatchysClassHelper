@@ -4268,8 +4268,7 @@ loader:SetScript("OnEvent", function(_, event, arg1, arg2)
         refresh()
       end)
     end
-    print("|cff00ff00Fatchy's Paladin Helper v" .. GX.VERSION .. " loaded.|r Type /gearexport or click the minimap button. Lists updated "
-      .. tostring(DATA.updated or "?"))
+    -- (no welcome line in chat at login)
   elseif QUEST_EVENTS[event] then
     -- give the game a moment to flag the quest before redrawing the Quests tab
     delayed(1, function() if viewMode == "quests" and frame and frame:IsShown() then pcall(refresh) end end)

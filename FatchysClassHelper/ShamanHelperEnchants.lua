@@ -2,111 +2,113 @@ if select(2, UnitClass("player")) ~= "SHAMAN" and not FCH_PREVIEW then return en
 -- ShamanHelperEnchants.lua : enchant / armor kit suggestions per slot for Fatchy's Class Helper. Up to 4 are shown per slot.
 -- Stats are read from the game first: "item" = item ID, "spell" = enchant spell ID (used only if its name matches).
 -- "web" = backup values from WoW Forever pages. The addon uses them only when the game gives no number, and labels them "web value". "proc" = triggered effect, never counted as stats.
--- These first lists start from the Paladin / Priest tables (same Forever enchants) with caster or melee-only entries removed; the nightly update replaces them with class guides.
+-- Re-verified 2026-12-20 against Icy Veins, Mobalytics, Method, Timesaver, RankedBoost (item = enchant item, spell = enchant spell id).
 ShamanHelperEnchants = {
-  updated = "2026-12-18",
+  updated = "2026-12-20",
   ele = {
     head = {
-      { name = "Arcanum of Focus", item = 18330, src = "Icy Veins", web = { ["Spell Damage"] = 8 } }, -- Icy Veins 2026-12-18
+      { name = "Arcanum of Focus", item = 18330, src = "Icy Veins, Mobalytics", web = { ["Spell Damage"] = 8 } }, -- Icy Veins, Mobalytics 2026-12-20
     },
     neck = {
-      { name = "Necklace - Spell Power", src = "Icy Veins", spell = 273631, web = { ["Spell Power"] = 6 } }, -- Icy Veins 2026-12-18
+      { name = "Necklace - Spell Power", item = 273631, src = "Icy Veins, Mobalytics", spell = 1249057, web = { ["Spell Power"] = 6 } }, -- Icy Veins, Mobalytics 2026-12-20
     },
     back = {
-      { name = "Cloak - Greater Resistance", src = "Icy Veins", spell = 273551, web = { ["All Resistances"] = 5 } }, -- Icy Veins 2026-12-18
+      { name = "Cloak - Greater Resistance", item = 273551, src = "Mobalytics (Icy Veins: Lesser Shadow Resistance)", spell = 20014, web = { ["All Resistances"] = 5 } }, -- Icy Veins, Mobalytics 2026-12-20
     },
     chest = {
-      { name = "Mystic Rugged Armor Kit", item = 252487, src = "Icy Veins", web = { ["Spell Power"] = 6, ["Bonus Armor"] = 40 } }, -- Icy Veins 2026-12-18
-      { name = "Chest - Greater Stats", src = "Icy Veins", spell = 273558, web = { ["Stamina"] = 4, ["Intellect"] = 4, ["Spirit"] = 4 } }, -- Icy Veins 2026-12-18
+      { name = "Mystic Rugged Armor Kit", item = 252487, src = "Icy Veins, Mobalytics", web = { ["Spell Power"] = 6, ["Bonus Armor"] = 40 } }, -- Icy Veins, Mobalytics 2026-12-20
+      { name = "Chest - Greater Stats", item = 273558, src = "Mobalytics", spell = 20025, web = { ["Stamina"] = 4, ["Intellect"] = 4, ["Spirit"] = 4 } }, -- Icy Veins, Mobalytics 2026-12-20
     },
     wrist = {
-      { name = "Bracer - Greater Spellpower", src = "Icy Veins", spell = 273606, web = { ["Spell Power"] = 16 } }, -- Icy Veins 2026-12-18
+      { name = "Bracer - Greater Spellpower", item = 273606, src = "Icy Veins, Mobalytics", spell = 1220624, web = { ["Spell Power"] = 16 } }, -- Icy Veins, Mobalytics 2026-12-20
     },
     hands = {
-      { name = "Mystic Rugged Armor Kit", item = 252487, src = "Icy Veins", web = { ["Spell Power"] = 6, ["Bonus Armor"] = 40 } }, -- Icy Veins 2026-12-18
-      { name = "Gloves - Minor Haste", src = "Icy Veins", spell = 273544, web = { ["Haste %"] = 1 } }, -- Icy Veins 2026-12-18
+      { name = "Mystic Rugged Armor Kit", item = 252487, src = "Icy Veins", web = { ["Spell Power"] = 6, ["Bonus Armor"] = 40 } }, -- Icy Veins, Mobalytics 2026-12-20
+      { name = "Gloves - Minor Haste", item = 273544, src = "Icy Veins (older); newer guides say Natural Power", spell = 13948, web = { ["Haste %"] = 1 } }, -- Icy Veins, Mobalytics 2026-12-20
     },
     legs = {
-      { name = "Arcanum of Focus", item = 18330, src = "Icy Veins", web = { ["Spell Damage"] = 8 } }, -- Icy Veins 2026-12-18
-      { name = "Mystic Rugged Armor Kit", item = 252487, src = "Icy Veins", web = { ["Spell Power"] = 6, ["Bonus Armor"] = 40 } }, -- Icy Veins 2026-12-18
+      { name = "Arcanum of Focus", item = 18330, src = "Icy Veins, Mobalytics", web = { ["Spell Damage"] = 8 } }, -- Icy Veins, Mobalytics 2026-12-20
+      { name = "Mystic Rugged Armor Kit", item = 252487, src = "Icy Veins", web = { ["Spell Power"] = 6, ["Bonus Armor"] = 40 } }, -- Icy Veins, Mobalytics 2026-12-20
     },
     feet = {
-      { name = "Mystic Rugged Armor Kit", item = 252487, src = "Icy Veins", web = { ["Spell Power"] = 6, ["Bonus Armor"] = 40 } }, -- Icy Veins 2026-12-18
-      { name = "Boots - Speed", src = "Icy Veins", spell = 289559, web = {  } }, -- Icy Veins 2026-12-18
+      { name = "Mystic Rugged Armor Kit", item = 252487, src = "Icy Veins", web = { ["Spell Power"] = 6, ["Bonus Armor"] = 40 } }, -- Icy Veins, Mobalytics 2026-12-20
+      { name = "Boots - Speed", item = 289559, src = "Mobalytics", spell = 1328948, web = {  } }, -- Icy Veins, Mobalytics 2026-12-20
     },
     main = {
-      { name = "Enchant Weapon - Revelation", src = "Icy Veins", spell = 273629, web = {  } }, -- Icy Veins 2026-12-18
+      { name = "Enchant Weapon - Revelation", item = 273629, src = "Icy Veins, Mobalytics", spell = 1248805, web = {  } }, -- Icy Veins, Mobalytics 2026-12-20
     },
   },
   enh = {
     head = {
-      { name = "Arcanum of Rapidity", item = 18329, src = "Icy Veins", web = { ["Haste %"] = 1 } }, -- 2 sources 2026-12-13
-      { name = "Lesser Arcanum of Voracity (Strength)", src = "RankedBoost (melee)", item = 11645, web = { ["Strength"] = 8 } }, -- 2 sources 2026-12-13
+      { name = "Arcanum of Rapidity", item = 18329, src = "Icy Veins, Mobalytics", web = { ["Haste %"] = 1 } }, -- Icy Veins, Mobalytics 2026-12-20
+      { name = "Lesser Arcanum of Voracity (Strength)", src = "RankedBoost (melee)", item = 11645, web = { ["Strength"] = 8 } }, -- Icy Veins, Mobalytics 2026-12-20
     },
     neck = {
-      { name = "Necklace - Spell Power", item = 273631, src = "Icy Veins", spell = 1249057, web = { ["Spell Power"] = 6 } }, -- 2 sources 2026-12-11
-      { name = "Necklace - Strength", src = "Method, RankedBoost (melee)", spell = 1249019, web = { ["Strength"] = 5 } }, -- 2 sources 2026-12-13
-      { name = "Necklace - Agility", src = "Method", spell = 1249059, web = { ["Agility"] = 5 } }, -- 2 sources 2026-12-11
+      { name = "Necklace - Strength", src = "Icy Veins, Mobalytics, Method", spell = 1249019, web = { ["Strength"] = 5 } }, -- Icy Veins, Mobalytics 2026-12-20
+      { name = "Necklace - Spell Power", item = 273631, src = "Icy Veins", spell = 1249057, web = { ["Spell Power"] = 6 } }, -- Icy Veins, Mobalytics 2026-12-20
+      { name = "Necklace - Agility", src = "Method", spell = 1249059, web = { ["Agility"] = 5 } }, -- Icy Veins, Mobalytics 2026-12-20
     },
     back = {
-      { name = "Cloak - Agility", item = 273604, src = "Icy Veins, Timesaver", spell = 1219587, web = { ["Agility"] = 5 } }, -- 2 sources 2026-12-12
+      { name = "Cloak - Agility", item = 273604, src = "Icy Veins, Mobalytics, Timesaver", spell = 1219587, web = { ["Agility"] = 5 } }, -- Icy Veins, Mobalytics 2026-12-20
     },
     chest = {
-      { name = "Chest - Greater Stats", item = 273558, src = "Icy Veins, Timesaver", spell = 20025, web = { ["Stamina"] = 4, ["Strength"] = 4, ["Agility"] = 4, ["Intellect"] = 4, ["Spirit"] = 4 } }, -- 2 sources 2026-12-11
+      { name = "Chest - Greater Stats", item = 273558, src = "Icy Veins, Mobalytics, Timesaver", spell = 20025, web = { ["Stamina"] = 4, ["Strength"] = 4, ["Agility"] = 4, ["Intellect"] = 4, ["Spirit"] = 4 } }, -- Icy Veins, Mobalytics 2026-12-20
     },
     wrist = {
-      { name = "Bracer - Greater Spellpower", item = 273606, src = "Icy Veins, Timesaver", spell = 1220624, web = { ["Spell Power"] = 16 } }, -- 2 sources 2026-12-11
-      { name = "Bracer - Superior Strength", src = "Method, RankedBoost (melee)", spell = 20010, web = { ["Strength"] = 9 } }, -- 2 sources 2026-12-11
+      { name = "Bracer - Greater Spellpower", item = 273606, src = "Icy Veins, Mobalytics, Timesaver", spell = 1220624, web = { ["Spell Power"] = 16 } }, -- Icy Veins, Mobalytics 2026-12-20
+      { name = "Bracer - Superior Strength", src = "Mobalytics, Method, RankedBoost (melee)", spell = 20010, web = { ["Strength"] = 9 } }, -- Icy Veins, Mobalytics 2026-12-20
     },
     hands = {
-      { name = "Gloves - Superior Strength", item = 273623, src = "Icy Veins (Unsealed Wrath), Timesaver", spell = 1248640, web = { ["Strength"] = 15 } }, -- 2 sources 2026-12-11
+      { name = "Gloves - Superior Strength", item = 273623, src = "Icy Veins, Mobalytics, Timesaver", spell = 1248640, web = { ["Strength"] = 15 } }, -- Icy Veins, Mobalytics 2026-12-20
     },
     legs = {
-      { name = "Arcanum of Rapidity", item = 18329, src = "Icy Veins", web = { ["Haste %"] = 1 } }, -- 2 sources 2026-12-13
-      { name = "Lesser Arcanum of Voracity (Strength)", src = "RankedBoost (melee)", item = 11645, web = { ["Strength"] = 8 } }, -- 2 sources 2026-12-13
+      { name = "Arcanum of Rapidity", item = 18329, src = "Icy Veins, Mobalytics", web = { ["Haste %"] = 1 } }, -- Icy Veins, Mobalytics 2026-12-20
+      { name = "Lesser Arcanum of Voracity (Strength)", src = "RankedBoost (melee)", item = 11645, web = { ["Strength"] = 8 } }, -- Icy Veins, Mobalytics 2026-12-20
     },
     feet = {
-      { name = "Mystic Rugged Armor Kit", item = 252487, src = "Icy Veins (armor kit)", web = { ["Spell Power"] = 6, ["Bonus Armor"] = 40 } }, -- 2 sources 2026-12-11
-      { name = "Boots - Greater Agility", src = "Timesaver", spell = 20023, web = { ["Agility"] = 7 } }, -- 2 sources 2026-12-12
+      { name = "Boots - Greater Agility", src = "Mobalytics, Timesaver", spell = 20023, web = { ["Agility"] = 7 } }, -- Icy Veins, Mobalytics 2026-12-20
+      { name = "Mystic Rugged Armor Kit", item = 252487, src = "Icy Veins (armor kit)", web = { ["Spell Power"] = 6, ["Bonus Armor"] = 40 } }, -- Icy Veins, Mobalytics 2026-12-20
     },
     main = {
-      { name = "Weapon - Crusader", item = 273566, src = "Icy Veins (Unsealed Wrath)", spell = 20034, proc = true },
-      { name = "2H Weapon - Spellblasting", item = 273601, src = "Icy Veins (Shockadin), Timesaver", spell = 1219580, web = { ["Spell Power"] = 65 } }, -- 2 sources 2026-12-11
-      { name = "2H Weapon - Strength", src = "Method, RankedBoost", spell = 1248668, web = { ["Strength"] = 25 } }, -- 2 sources 2026-12-13
-      { name = "Iron Counterweight", item = 6043, src = "Icy Veins (cheap Shockadin)", web = { ["Haste %"] = 3 } }, -- 2 sources 2026-12-13
+      { name = "Weapon - Crusader", item = 273566, src = "Icy Veins, Mobalytics", spell = 20034, proc = true }, -- Icy Veins, Mobalytics 2026-12-20
+      { name = "2H Weapon - Spellblasting", item = 273601, src = "Icy Veins, Timesaver", spell = 1219580, web = { ["Spell Power"] = 65 } }, -- Icy Veins, Mobalytics 2026-12-20
+      { name = "2H Weapon - Strength", src = "Method, RankedBoost", spell = 1248668, web = { ["Strength"] = 25 } }, -- Icy Veins, Mobalytics 2026-12-20
+      { name = "Iron Counterweight", item = 6043, src = "Icy Veins (cheap)", web = { ["Haste %"] = 3 } }, -- Icy Veins, Mobalytics 2026-12-20
     },
   },
   resto = {
     head = {
-      { name = "Arcanum of Focus", item = 18330, src = "Icy Veins", web = { ["Spell Damage"] = 8 } }, -- Icy Veins 2026-12-18
+      { name = "Arcanum of Focus", item = 18330, src = "Icy Veins, Mobalytics", web = { ["Spell Damage"] = 8 } }, -- Icy Veins, Mobalytics 2026-12-20
     },
     neck = {
-      { name = "Necklace - Spell Power", src = "Icy Veins", spell = 273631, web = { ["Spell Power"] = 6 } }, -- Icy Veins 2026-12-18
+      { name = "Necklace - Healing Power", item = 273632, src = "Icy Veins, Mobalytics", spell = 1249058, web = { ["Healing Power"] = 6 } }, -- Icy Veins, Mobalytics 2026-12-20
     },
     back = {
-      { name = "Cloak - Greater Resistance", src = "Icy Veins", spell = 273551, web = { ["All Resistances"] = 5 } }, -- Icy Veins 2026-12-18
+      { name = "Cloak - Greater Resistance", item = 273551, src = "Mobalytics (Icy Veins: Lesser Shadow Resistance)", spell = 20014, web = { ["All Resistances"] = 5 } }, -- Icy Veins, Mobalytics 2026-12-20
     },
     chest = {
-      { name = "Mystic Rugged Armor Kit", item = 252487, src = "Icy Veins", web = { ["Spell Power"] = 6, ["Bonus Armor"] = 40 } }, -- Icy Veins 2026-12-18
-      { name = "Chest - Greater Stats", src = "Icy Veins", spell = 273558, web = { ["Stamina"] = 4, ["Intellect"] = 4, ["Spirit"] = 4 } }, -- Icy Veins 2026-12-18
+      { name = "Chest - Major Intellect", item = 273560, src = "Icy Veins, Mobalytics", web = {  } }, -- Icy Veins, Mobalytics 2026-12-20
+      { name = "Chest - Greater Stats", item = 273558, src = "Icy Veins", spell = 20025, web = { ["Stamina"] = 4, ["Intellect"] = 4, ["Spirit"] = 4 } }, -- Icy Veins, Mobalytics 2026-12-20
     },
     wrist = {
-      { name = "Bracer - Greater Spellpower", src = "Icy Veins", spell = 273606, web = { ["Spell Power"] = 16 } }, -- Icy Veins 2026-12-18
+      { name = "Bracer - Healing Power", item = 273575, src = "Icy Veins, Mobalytics", spell = 23802, web = { ["Healing Power"] = 16 } }, -- Icy Veins, Mobalytics 2026-12-20
     },
     hands = {
-      { name = "Mystic Rugged Armor Kit", item = 252487, src = "Icy Veins", web = { ["Spell Power"] = 6, ["Bonus Armor"] = 40 } }, -- Icy Veins 2026-12-18
-      { name = "Gloves - Minor Haste", src = "Icy Veins", spell = 273544, web = { ["Haste %"] = 1 } }, -- Icy Veins 2026-12-18
+      { name = "Mystic Rugged Armor Kit", item = 252487, src = "Icy Veins, Mobalytics (Tier 1)", web = { ["Spell Power"] = 6, ["Bonus Armor"] = 40 } }, -- Icy Veins, Mobalytics 2026-12-20
+      { name = "Gloves - Healing Power", item = 273582, src = "Mobalytics (pre-raid)", web = {  } }, -- Icy Veins, Mobalytics 2026-12-20
     },
     legs = {
-      { name = "Arcanum of Focus", item = 18330, src = "Icy Veins", web = { ["Spell Damage"] = 8 } }, -- Icy Veins 2026-12-18
-      { name = "Mystic Rugged Armor Kit", item = 252487, src = "Icy Veins", web = { ["Spell Power"] = 6, ["Bonus Armor"] = 40 } }, -- Icy Veins 2026-12-18
+      { name = "Arcanum of Focus", item = 18330, src = "Icy Veins, Mobalytics", web = { ["Spell Damage"] = 8 } }, -- Icy Veins, Mobalytics 2026-12-20
+      { name = "Mystic Rugged Armor Kit", item = 252487, src = "Icy Veins", web = { ["Spell Power"] = 6, ["Bonus Armor"] = 40 } }, -- Icy Veins, Mobalytics 2026-12-20
     },
     feet = {
-      { name = "Mystic Rugged Armor Kit", item = 252487, src = "Icy Veins", web = { ["Spell Power"] = 6, ["Bonus Armor"] = 40 } }, -- Icy Veins 2026-12-18
-      { name = "Boots - Speed", src = "Icy Veins", spell = 289559, web = {  } }, -- Icy Veins 2026-12-18
+      { name = "Boots - Speed", item = 289559, src = "Icy Veins, Mobalytics", spell = 1328948, web = {  } }, -- Icy Veins, Mobalytics 2026-12-20
+      { name = "Mystic Rugged Armor Kit", item = 252487, src = "Icy Veins", web = { ["Spell Power"] = 6, ["Bonus Armor"] = 40 } }, -- Icy Veins, Mobalytics 2026-12-20
     },
     main = {
-      { name = "Enchant Weapon - Revelation", src = "Icy Veins", spell = 273629, web = {  } }, -- Icy Veins 2026-12-18
+      { name = "2H Weapon - Mighty Healing Power", item = 273622, src = "Icy Veins, Mobalytics (Tier 1)", web = { ["Healing Power"] = 100, ["Spell Damage"] = 34 } }, -- Icy Veins, Mobalytics 2026-12-20
+      { name = "Weapon - Healing Power", item = 273571, src = "Mobalytics (one-hander)", spell = 22750, web = { ["Healing Power"] = 55, ["Spell Damage"] = 19 } }, -- Icy Veins, Mobalytics 2026-12-20
+      { name = "Enchant Weapon - Insight", item = 273627, src = "Icy Veins", web = {  } }, -- Icy Veins, Mobalytics 2026-12-20
     },
   },
 }

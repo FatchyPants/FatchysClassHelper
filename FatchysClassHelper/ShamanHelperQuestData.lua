@@ -120,7 +120,7 @@ ShamanHelperQuests = {
       { n = "Of Love and Family (part 2)", ids = { 5848 }, pick = { text = "Caer Darrow (follow-up to the last step)" }, todo = "Follow the quest to Stratholme." },
       { n = "Find Myranda", ids = { 5861 }, pick = TIRION, todo = "Find Myranda near Uther's Tomb, Western Plaguelands." },
       { n = "Scarlet Subterfuge", ids = { 5862 }, pick = { text = "Myranda in Western Plaguelands" }, todo = "Do Myranda's task." },
-      { n = "In Dreams", ids = { 5944 }, pick = { text = "Myranda in Western Plaguelands" }, todo = "See Highlord Taelan Fordring in Hearthglen, escort him, then turn in to Tirion.", gives = { 15411 } },
+      { n = "In Dreams", ids = { 5944 }, pick = { text = "Myranda in Western Plaguelands" }, todo = "See Highlord Taelan Fordring in Hearthglen, escort him, then turn in to Tirion. You get ONE reward: Mark of Fordring (Enhancement) or Fordring's Seal (Restoration).", gives = { 15411, 16058 } },
     },
   },
   {
@@ -133,6 +133,8 @@ ShamanHelperQuests = {
       { n = "Catalogue of the Wayward", ids = { 5164 }, pick = { text = "Jeziba in Andorhal, Western Plaguelands (39.4, 66.8)", zone = "Western Plaguelands", x = 39.4, y = 66.8, npc = "Jeziba" }, todo = "Read the Catalogue of the Wayward beside him." },
       { n = "Breastplate of the Chromatic Flight", ids = { 5166 }, pick = { text = "Catalogue of the Wayward, Andorhal (39.4, 66.6)", zone = "Western Plaguelands", x = 39.4, y = 66.6, npc = "Catalogue of the Wayward" },
         todo = "Bring Jeziba 1 Chromatic Carapace (Gyth, UBRS), 10 Brilliant Chromatic Scale, 10 Blood of Heroes, 10 Frayed Abomination Stitching.", gives = { 12895 } },
+      { n = "Legplates of the Chromatic Defier", ids = { 5167 }, pick = { text = "Catalogue of the Wayward, Andorhal (39.4, 66.6)", zone = "Western Plaguelands", x = 39.4, y = 66.6, npc = "Catalogue of the Wayward" },
+        todo = "Also from the Catalogue: bring Jeziba the materials the quest asks for (chromatic drops) to make the Legplates of the Chromatic Defier (Restoration).", gives = { 12945 } },
     },
   },
   {
@@ -159,7 +161,7 @@ ShamanHelperQuests = {
     steps = {
       { n = "Warlord's Command", ids = { 4903 }, pick = { text = "Warlord Goretooth in Kargath, Badlands (5.8, 47.5)", zone = "Badlands", x = 5.8, y = 47.5, npc = "Warlord Goretooth" }, todo = "LBRS: kill Omokk, Voone and Wyrmthalak and get the Important Blackrock Documents." },
       { n = "Eitrigg's Wisdom", ids = { 4941 }, pick = { text = "Warlord Goretooth in Kargath, Badlands (5.8, 47.5)", zone = "Badlands", x = 5.8, y = 47.5, npc = "Warlord Goretooth" }, todo = "Speak with Eitrigg in Orgrimmar." },
-      { n = "For The Horde!", ids = { 4974 }, pick = { text = "Thrall in Orgrimmar (31.7, 37.8)", zone = "Orgrimmar", x = 31.7, y = 37.8, npc = "Thrall" }, todo = "UBRS: kill Warchief Rend Blackhand, take his head to Thrall, choose Blackhand's Breadth.", gives = { 13965 } },
+      { n = "For The Horde!", ids = { 4974 }, pick = { text = "Thrall in Orgrimmar (31.7, 37.8)", zone = "Orgrimmar", x = 31.7, y = 37.8, npc = "Thrall" }, todo = "UBRS: kill Warchief Rend Blackhand, take his head to Thrall, choose Blackhand's Breadth or Eye of the Beast.", gives = { 13965, 13968 } },
     },
   },
   {
@@ -167,7 +169,31 @@ ShamanHelperQuests = {
     again = { text = "No other way found: the quest is a one-time reward." },
     steps = {
       { n = "General Drakkisath's Command", ids = { 5089 }, pick = { text = "Item dropped by Overlord Wyrmthalak (LBRS)" }, todo = "Take it to Marshal Maxwell in Burning Steppes." },
-      { n = "General Drakkisath's Demise", ids = { 5102 }, pick = { text = "Marshal Maxwell, Burning Steppes (84.7, 69.0)", zone = "Burning Steppes", x = 84.7, y = 69.0, npc = "Marshal Maxwell" }, todo = "UBRS: kill General Drakkisath, return, and choose Blackhand's Breadth.", gives = { 13965 } },
+      { n = "General Drakkisath's Demise", ids = { 5102 }, pick = { text = "Marshal Maxwell, Burning Steppes (84.7, 69.0)", zone = "Burning Steppes", x = 84.7, y = 69.0, npc = "Marshal Maxwell" }, todo = "UBRS: kill General Drakkisath, return, and choose Blackhand's Breadth or Eye of the Beast.", gives = { 13965, 13968 } },
+    },
+  },
+  {
+    key = "skyfury", title = "Skyfury Helm / Gauntlets (The Darkreaver Menace)", faction = "Horde", level = 58,
+    note = "Choose ONE reward: Skyfury Helm or Skyfury Gauntlets. Shaman only. You need to kill Death Knight Darkreaver in Scholomance.",
+    again = { text = "No other way found: the quest is a one-time reward choice." },
+    steps = {
+      { n = "Material Assistance", ids = { 7667 }, pick = { text = "Sagorne Creststrider in the Valley of Wisdom, Orgrimmar" }, todo = "Bring Sagorne an Azerothian Diamond and a Pristine Black Diamond." },
+      { n = "The Darkreaver Menace", ids = { 8258 }, pick = { text = "Sagorne Creststrider in the Valley of Wisdom, Orgrimmar" }, todo = "Scholomance: use the Divination Scryer in the Great Ossuary basement, beat the spirits and Death Knight Darkreaver, bring his head to Sagorne.", gives = { 20134, 20133 } },
+    },
+  },
+  {
+    key = "princess", title = "The Princess Saved? (Eye of Orgrimmar)", faction = "Horde", level = 48,
+    note = "Part of the Blackrock Depths Princess Moira Bronzebeard chain (Commander Gor'shak). Choose Eye of Orgrimmar from the rewards.",
+    again = { text = "No other way found: the quest is a one-time reward choice." },
+    steps = {
+      { n = "The Princess Saved?", ids = { 4004 }, pick = { text = "Princess Moira Bronzebeard in Blackrock Depths" }, todo = "Free the Princess in Blackrock Depths, then hand in to Thrall in Orgrimmar and pick Eye of Orgrimmar.", gives = { 12545 } },
+    },
+  },
+  {
+    key = "frostshock", title = "Frost Shock and You (Royal Seal of Eldre'Thalas)", level = 54,
+    again = { text = "No other way found: the quest is a one-time reward." },
+    steps = {
+      { n = "Frost Shock and You", ids = { 7505 }, pick = { text = "The tome Frost Shock and You (Dire Maul)" }, todo = "Take the tome to Lorekeeper Javon in Dire Maul.", gives = { 18471 } },
     },
   },
   {
@@ -214,12 +240,12 @@ ShamanHelperQuests = {
   },
   {
     key = "kirtonos", title = "Kirtonos the Herald (Spectral Essence, Mirah's Song)", level = 55,
-    note = "The last quest gives Spectral Essence plus a choice: take Mirah's Song for Prot. Keep the Essence, the Ras Frostwhisper chain needs it.",
+    note = "The last quest gives Spectral Essence plus a choice: take Penelope's Rose for Restoration (Mirah's Song is the other reward). Keep the Essence, the Ras Frostwhisper chain needs it.",
     again = { text = "No other way found: the quest is a one-time reward." },
     steps = {
       { n = "Doctor Theolen Krastinov, the Butcher", ids = { 5382 }, pick = { text = "Eva Sarkhoff in Caer Darrow, Western Plaguelands (70.2, 73.8)", zone = "Western Plaguelands", x = 70.2, y = 73.8, npc = "Eva Sarkhoff" }, todo = "Scholomance: kill Doctor Theolen Krastinov, then lay the Sarkhoffs' remains to rest." },
       { n = "Krastinov's Bag of Horrors", ids = { 5515 }, pick = { text = "Eva Sarkhoff in Caer Darrow, Western Plaguelands (70.2, 73.8)", zone = "Western Plaguelands", x = 70.2, y = 73.8, npc = "Eva Sarkhoff" }, todo = "Scholomance: defeat Jandice Barov, bring Krastinov's Bag of Horrors back to Eva." },
-      { n = "Kirtonos the Herald", ids = { 5384 }, pick = { text = "Eva Sarkhoff in Caer Darrow, Western Plaguelands (70.2, 73.8)", zone = "Western Plaguelands", x = 70.2, y = 73.8, npc = "Eva Sarkhoff" }, todo = "Scholomance: pour the Blood of Innocents on the brazier on the porch, kill Kirtonos, return to Eva.", gives = { 13544, 15806 } },
+      { n = "Kirtonos the Herald", ids = { 5384 }, pick = { text = "Eva Sarkhoff in Caer Darrow, Western Plaguelands (70.2, 73.8)", zone = "Western Plaguelands", x = 70.2, y = 73.8, npc = "Eva Sarkhoff" }, todo = "Scholomance: pour the Blood of Innocents on the brazier on the porch, kill Kirtonos, return to Eva.", gives = { 13544, 15806, 15805 } },
     },
   },
   {

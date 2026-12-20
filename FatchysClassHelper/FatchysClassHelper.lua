@@ -24,6 +24,8 @@ local mod = MODULES[class]
 FatchysClassHelper = { class = class, modules = MODULES }
 -- shared "app changes" shown at the top of every class's List changes view (newest 4 days are kept)
 FatchysClassHelper.appChanges = {
+  "2026-12-20: Shaman gear, enchants and quest lists fully refreshed; raid loot tables updated for all classes.",
+  "2026-12-20: Removed the welcome line in chat at login (it still named the old /gearexport command).",
   "2026-12-19: Removed the chat messages at login that listed gear and talents changed since last session. Changes are still kept in the report.",
   "2026-12-19: Fixed the counts line at the top of the Gear tab (on your BiS list, upgrades waiting, need enchants, need armor kits) wrapping onto the next line and overlapping it.",
   "2026-12-19: Fixed the Settings panel so it sits above the gear list and its buttons can be clicked. The sound lines now describe when each one plays. \"Boss drops gear you need\" has two sounds to pick from and \"Boss drops nothing you need\" has three. \"BiS item picked up\" has four.",
