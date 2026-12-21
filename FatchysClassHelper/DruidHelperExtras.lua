@@ -1407,7 +1407,7 @@ ev:SetScript("OnEvent", function(self, event, isLogin, isReload)
         if db.chgSeen == nil then G.markChangesSeen() return end
         local n = newChangeCount()
         if n > 0 and isLogin and select(2, UnitClass("player")) == "DRUID" then -- only your own class (the preview build loads all nine)
-          print("|cffffd100Fatchy's Druid Helper:|r " .. n .. " new change" .. (n == 1 and "" or "s") .. " to your gear lists. Open the window and click List changes.")
+          print("|cffffd100Fatchy's Class Helper:|r " .. n .. " new change" .. (n == 1 and "" or "s") .. " to your gear lists. Open the window and click List changes.")
         end
         if G.recordProgress then G.recordProgress() end
         pcall(saveSpecSnap)
@@ -1572,7 +1572,7 @@ local function checkQuest(tries)
   for _, it in ipairs(items) do if it.id and set[it.id] then anyBis = true end end
   if anyBis and (dialogOpen or frameShown(_G.QuestInfoRewardsFrame)) and (not okm or (marked or 0) == 0) and not G.questMarkWarned then
     G.questMarkWarned = true
-    print("|cffffd100Fatchy's Druid Helper:|r could not find the reward buttons in this quest window to mark them. Type /druidquest and tell Claude what it prints.")
+    print("|cffffd100Fatchy's Class Helper:|r could not find the reward buttons in this quest window to mark them. Type /druidquest and tell Claude what it prints.")
   end
   local title = try(GetTitleText) or (C_QuestLog and C_QuestLog.GetSelectedQuest and tostring(try(C_QuestLog.GetSelectedQuest))) or "quest"
   if title == "" or title == "nil" then title = "quest" end
@@ -1819,7 +1819,7 @@ end)()
         icon = "Interface\\Icons\\INV_Misc_Coin_01", hold = 3, silent = true }) end
       return
     end
-    print("|cffffd100Fatchy's Druid Helper:|r Undermine Real pop-up is " .. (DB().realPopupOff and "OFF" or "ON") .. "  (/druidreal on | off | test)")
+    print("|cffffd100Fatchy's Class Helper:|r Undermine Real pop-up is " .. (DB().realPopupOff and "OFF" or "ON") .. "  (/druidreal on | off | test)")
   end
 end)()
 
@@ -1986,7 +1986,7 @@ end)()
     elseif arg == "on" then DB().chainPopupOff = nil
     elseif arg == "debug" then
       DB().chainDebug = not DB().chainDebug
-      print("|cffffd100Fatchy's Druid Helper:|r quest pop-up debug " .. (DB().chainDebug and "ON: talk to a quest NPC and read the line it prints" or "OFF"))
+      print("|cffffd100Fatchy's Class Helper:|r quest pop-up debug " .. (DB().chainDebug and "ON: talk to a quest NPC and read the line it prints" or "OFF"))
       return
     elseif arg == "test" then
       for _, chain in ipairs(DruidHelperQuests or {}) do
@@ -1996,10 +1996,10 @@ end)()
           end
         end
       end
-      print("|cffffd100Fatchy's Druid Helper:|r no quest chain with an item you still need was found to test with.")
+      print("|cffffd100Fatchy's Class Helper:|r no quest chain with an item you still need was found to test with.")
       return
     end
-    print("|cffffd100Fatchy's Druid Helper:|r quest pop-up is " .. (DB().chainPopupOff and "OFF" or "ON") .. "  (/druidchain on | off | test | debug)")
+    print("|cffffd100Fatchy's Class Helper:|r quest pop-up is " .. (DB().chainPopupOff and "OFF" or "ON") .. "  (/druidchain on | off | test | debug)")
   end
 end)()
 
@@ -2216,7 +2216,7 @@ SlashCmdList["DRUIDRUNS"] = function(arg)
   if arg == "side live" or arg == "side undead" then
     local sk = arg == "side live" and "stratl" or "stratu"
     local did = G.runsAssignSide and G.runsAssignSide(sk)
-    print("|cffffd100Fatchy's Druid Helper:|r " .. (did and ("this Stratholme run counted as the " .. (arg == "side live" and "Live" or "Undead") .. " side.") or "no unassigned Stratholme run right now."))
+    print("|cffffd100Fatchy's Class Helper:|r " .. (did and ("this Stratholme run counted as the " .. (arg == "side live" and "Live" or "Undead") .. " side.") or "no unassigned Stratholme run right now."))
     return
   end
   local setKey, setN = arg:match("^set%s+(%S+)%s+(%d+)$")
@@ -2229,11 +2229,11 @@ SlashCmdList["DRUIDRUNS"] = function(arg)
     end
     if found then
       runsDB().counts[setKey] = tonumber(setN)
-      print("|cffffd100Fatchy's Druid Helper:|r " .. found.name .. " set to " .. setN .. " runs.")
+      print("|cffffd100Fatchy's Class Helper:|r " .. found.name .. " set to " .. setN .. " runs.")
     else
       local ks = {}
       for _, list in ipairs({ G.RUN_DUNGEONS, G.RUN_RAIDS }) do for _, d in ipairs(list) do ks[#ks + 1] = d.key end end
-      print("|cffffd100Fatchy's Druid Helper:|r unknown name. Use one of: " .. table.concat(ks, ", "))
+      print("|cffffd100Fatchy's Class Helper:|r unknown name. Use one of: " .. table.concat(ks, ", "))
     end
     return
   end
@@ -2247,5 +2247,5 @@ SlashCmdList["DRUIDRUNS"] = function(arg)
     local px, py = UnitPosition and UnitPosition("player")
     inst = "  Instance: " .. tostring(a) .. " id " .. tostring(iid) .. "  pos " .. tostring(px and math.floor(px)) .. ", " .. tostring(py and math.floor(py))
   end)
-  print("|cffffd100Fatchy's Druid Helper:|r run counting is " .. (DB().runsOff and "OFF" or "ON") .. "  (/druidruns on | off | set <name> <number> | side live | side undead).  Area here: " .. z .. "  Last Stratholme entry area: " .. tostring(G.lastStratZone) .. inst)
+  print("|cffffd100Fatchy's Class Helper:|r run counting is " .. (DB().runsOff and "OFF" or "ON") .. "  (/druidruns on | off | set <name> <number> | side live | side undead).  Area here: " .. z .. "  Last Stratholme entry area: " .. tostring(G.lastStratZone) .. inst)
 end

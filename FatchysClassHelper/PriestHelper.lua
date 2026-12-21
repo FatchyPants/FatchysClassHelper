@@ -1,5 +1,5 @@
 if select(2, UnitClass("player")) ~= "PRIEST" and not FCH_PREVIEW then return end
--- Fatchy's Priest Helper v1.0
+-- Fatchy's Class Helper v1.0
 -- /priest : Holy / Discipline / Shadow comparison window. Lists come from PriestHelperData.lua
 -- /priestdebug           : list which API functions exist in this client
 
@@ -11,7 +11,7 @@ local SLOTS = {
 }
 
 local GX = {}
-GX.VERSION = "1.0"
+GX.VERSION = "1.2"
 local DATA = PriestHelperData or { lists = {}, updated = "unknown", changes = {}, talentPlan = {} }
 local SPECS = { holy = "Holy", disc = "Discipline", shadow = "Shadow" }
 local spec = "shadow"
@@ -754,7 +754,7 @@ end
 local function chooseTarget(label, id)
   local partner = PARTNER_OF[label]
   if id and partner and getTargets()[partner] == id then
-    print("|cffffa500Fatchy's Priest Helper:|r that item is already your " .. partner .. " target. You can only wear one, so pick a different item.")
+    print("|cffffa500Fatchy's Class Helper:|r that item is already your " .. partner .. " target. You can only wear one, so pick a different item.")
     closeMenu()
     return
   end
@@ -2198,7 +2198,7 @@ saveSetNamed = function(nm, kind)
   local n = 0
   for _ in pairs(store) do n = n + 1 end
   if not store[nm] and n >= MAX_SETS then
-    print("|cffff4040Fatchy's Priest Helper:|r you already have " .. MAX_SETS .. " " .. SPECS[spec] .. " sets. Delete one first.")
+    print("|cffff4040Fatchy's Class Helper:|r you already have " .. MAX_SETS .. " " .. SPECS[spec] .. " sets. Delete one first.")
     return
   end
   local set = {}
@@ -2212,7 +2212,7 @@ saveSetNamed = function(nm, kind)
     for k, v in pairs(getTargets()) do set[k] = v end
   end
   store[nm] = set
-  print("|cff00ff00Fatchy's Priest Helper:|r saved " .. SPECS[spec] .. " set '" .. nm .. "'.")
+  print("|cff00ff00Fatchy's Class Helper:|r saved " .. SPECS[spec] .. " set '" .. nm .. "'.")
 end
 
 local setsMenu, setsCatcher
@@ -2410,7 +2410,7 @@ local function createFrame()
   logo:SetPoint("TOPLEFT", 14, -10)
   logo:SetTexture("Interface\\Icons\\Spell_Holy_PowerWordShield")
   local title = text(frame, "GameFontNormalLarge", "TOPLEFT", 70, -15)
-  title:SetText("Fatchy's Priest Helper  |cff8b90a0v" .. GX.VERSION .. "|r")
+  title:SetText("Fatchy's Class Helper  |cff8b90a0v" .. GX.VERSION .. "|r")
   updatedText = text(frame, "GameFontHighlightSmall", "TOPLEFT", 70, -37)
 
   local close = CreateFrame("Button", nil, frame, "UIPanelCloseButton")
@@ -2501,11 +2501,11 @@ local function createFrame()
       refresh()
     else
       local ok, result = pcall(buildReport)
-      showReportText(ok and result or ("Fatchy's Priest Helper error:\n" .. tostring(result)))
+      showReportText(ok and result or ("Fatchy's Class Helper error:\n" .. tostring(result)))
     end
   end)
   foot(60, "Debug", "LEFT", copyBtn, "RIGHT", 4, 0, function()
-    local out = { "Fatchy's Priest Helper debug report (copy this with Ctrl+C and send it to Claude)", "Spec: " .. spec .. "  View: " .. viewMode,
+    local out = { "Fatchy's Class Helper debug report (copy this with Ctrl+C and send it to Claude)", "Spec: " .. spec .. "  View: " .. viewMode,
       "Level: " .. tostring(num(try(UnitLevel, "player"))), "Raid filter: " .. tostring(DB().raidFilter or "all"), "", "-- stats panel --" }
     local okP, lines = pcall(GX.projectionLines)
     if okP then for _, l in ipairs(lines) do out[#out + 1] = l end else out[#out + 1] = "stat panel error: " .. tostring(lines) end
@@ -3224,7 +3224,7 @@ refresh = function()
     if panel then panel:Hide() end
     if GX.renderExtra then
       local okE, extraH = pcall(GX.renderExtra, viewMode, content, content:GetWidth())
-      if okE and tonumber(extraH) then content:SetHeight(extraH) else print("|cffff4040Fatchy's Priest Helper " .. viewMode .. " tab error:|r " .. tostring(extraH)) end
+      if okE and tonumber(extraH) then content:SetHeight(extraH) else print("|cffff4040Fatchy's Class Helper " .. viewMode .. " tab error:|r " .. tostring(extraH)) end
     end
   elseif viewMode == "quests" then
     if panel then panel:Hide() end
@@ -3233,7 +3233,7 @@ refresh = function()
       if okQ then
         content:SetHeight(questH)
       else
-        print("|cffff4040Fatchy's Priest Helper quest tab error:|r " .. tostring(questH))
+        print("|cffff4040Fatchy's Class Helper quest tab error:|r " .. tostring(questH))
       end
     end
   else
@@ -3241,7 +3241,7 @@ refresh = function()
     if okPanel then
       content:SetHeight(panelH + 12)
     else
-      print("|cffff4040Fatchy's Priest Helper stat panel error:|r " .. tostring(panelH))
+      print("|cffff4040Fatchy's Class Helper stat panel error:|r " .. tostring(panelH))
     end
   end
 
@@ -3329,7 +3329,7 @@ end
 
 local function guarded(fn)
   local ok, err = pcall(fn)
-  if not ok then print("|cffff4040Fatchy's Priest Helper error:|r " .. tostring(err)) end
+  if not ok then print("|cffff4040Fatchy's Class Helper error:|r " .. tostring(err)) end
 end
 
 SLASH_PRIESTHELPER1 = "/priest"
@@ -3353,7 +3353,7 @@ SlashCmdList["PRIESTDEBUG"] = function()
     if not frame then createFrame() end
     local ok, result = pcall(buildDebug)
     frame:Show()
-    showReportText(ok and result or ("Fatchy's Priest Helper error:\n" .. tostring(result)))
+    showReportText(ok and result or ("Fatchy's Class Helper error:\n" .. tostring(result)))
   end)
 end
 
@@ -3364,35 +3364,35 @@ SlashCmdList["PRIESTSET"] = function(msg)
     msg = msg or ""
     local a, rest = msg:match("^(%S+)%s*(.-)%s*$")
     if not a then
-      print("|cff00ff00Fatchy's Priest Helper:|r /priestset <slot> [shift-click item or item ID]   |   /priestset clear <slot>   |   /priestset clearall")
+      print("|cff00ff00Fatchy's Class Helper:|r /priestset <slot> [shift-click item or item ID]   |   /priestset clear <slot>   |   /priestset clearall")
       return
     end
     a = a:lower()
     if a == "clearall" then
       DB().specTargets = DB().specTargets or {}
       DB().specTargets[spec] = {}
-      print("|cff00ff00Fatchy's Priest Helper:|r all " .. SPECS[spec] .. " targets cleared.")
+      print("|cff00ff00Fatchy's Class Helper:|r all " .. SPECS[spec] .. " targets cleared.")
     elseif a == "clear" then
       local k = (rest or ""):lower():match("^(%S+)")
       local slot = k and SLOT_BY_KEY[k]
-      if not slot then print("|cffff4040Fatchy's Priest Helper:|r unknown slot.") return end
+      if not slot then print("|cffff4040Fatchy's Class Helper:|r unknown slot.") return end
       getTargets()[slot[1]] = nil
-      print("|cff00ff00Fatchy's Priest Helper:|r cleared " .. slot[1] .. ".")
+      print("|cff00ff00Fatchy's Class Helper:|r cleared " .. slot[1] .. ".")
     else
       local slot = SLOT_BY_KEY[a]
       if not slot then
-        print("|cffff4040Fatchy's Priest Helper:|r unknown slot '" .. a .. "'. Slots: head neck shoulder back chest wrist hands waist legs feet ring1 ring2 trinket1 trinket2 main off ranged")
+        print("|cffff4040Fatchy's Class Helper:|r unknown slot '" .. a .. "'. Slots: head neck shoulder back chest wrist hands waist legs feet ring1 ring2 trinket1 trinket2 main off ranged")
         return
       end
       local id = (rest or ""):match("item:(%d+)") or (rest or ""):match("^(%d+)$")
       if not id then
-        print("|cffff4040Fatchy's Priest Helper:|r shift-click an item after the slot name, or give an item ID.")
+        print("|cffff4040Fatchy's Class Helper:|r shift-click an item after the slot name, or give an item ID.")
         return
       end
       id = tonumber(id)
       getTargets()[slot[1]] = id
       requestLoad(id)
-      print("|cff00ff00Fatchy's Priest Helper:|r target for " .. slot[1] .. " set to item " .. id .. ".")
+      print("|cff00ff00Fatchy's Class Helper:|r target for " .. slot[1] .. " set to item " .. id .. ".")
     end
     if frame and frame:IsShown() then refresh() end
   end)
@@ -3406,15 +3406,15 @@ SlashCmdList["PRIESTDEF"] = function(msg)
     msg = msg or ""
     if msg:lower():find("clear") then
       PriestHelperCharDB.defExtra = nil
-      print("|cff00ff00Fatchy's Priest Helper:|r Defense calibration cleared.")
+      print("|cff00ff00Fatchy's Class Helper:|r Defense calibration cleared.")
     else
       local n = tonumber(msg:match("(%d+)"))
       if not n then
-        print("|cff00ff00Fatchy's Priest Helper:|r /priestdef <Defense number from your character sheet>   or   /priestdef clear")
+        print("|cff00ff00Fatchy's Class Helper:|r /priestdef <Defense number from your character sheet>   or   /priestdef clear")
         return
       end
       PriestHelperCharDB.defExtra = n - defenseBase()
-      print("|cff00ff00Fatchy's Priest Helper:|r Defense calibrated to " .. n .. ".")
+      print("|cff00ff00Fatchy's Class Helper:|r Defense calibrated to " .. n .. ".")
     end
     if frame and frame:IsShown() then refresh() end
   end)
@@ -3531,7 +3531,7 @@ local function createMinimapButton()
   mmButton:SetScript("OnClick", function() guarded(openCompare) end)
   mmButton:SetScript("OnEnter", function(self)
     GameTooltip:SetOwner(self, "ANCHOR_LEFT")
-    GameTooltip:SetText("Fatchy's Priest Helper")
+    GameTooltip:SetText("Fatchy's Class Helper")
     GameTooltip:AddLine("Click: open / close. Drag: move this button.", 1, 1, 1)
     GameTooltip:Show()
   end)
@@ -3736,7 +3736,7 @@ local function showNextAlert()
         local ok, will = pcall(PlaySoundFile, a.sound, ch)
         if (not ok or will == false) and not ui.soundWarned then
           ui.soundWarned = true
-          print("|cffff4040Fatchy's Priest Helper:|r the game would not play " .. tostring(a.sound) .. " - restart the game fully so it finds the new sound files")
+          print("|cffff4040Fatchy's Class Helper:|r the game would not play " .. tostring(a.sound) .. " - restart the game fully so it finds the new sound files")
         end
       end
     end
@@ -3784,7 +3784,7 @@ local function queueAlert(id, hits)
   local nm = "|cff" .. qhex(quality or 1) .. tostring(name or ("item " .. id)) .. "|r"
   local detail = "|cffbbbbbbFits:|r " .. table.concat(parts, "; ")
   alertQueue[#alertQueue + 1] = { title = hits[#hits].title, name = nm, detail = detail, icon = instantIcon(id) }
-  print("|cffffd100Fatchy's Priest Helper:|r " .. (hits[#hits].title and "Tier 0.5 quest piece picked up: " or "BiS item picked up: ") .. (link or nm) .. " - " .. table.concat(parts, "; "))
+  print("|cffffd100Fatchy's Class Helper:|r " .. (hits[#hits].title and "Tier 0.5 quest piece picked up: " or "BiS item picked up: ") .. (link or nm) .. " - " .. table.concat(parts, "; "))
   showNextAlert()
 end
 local function checkBisPickups()
@@ -3806,8 +3806,8 @@ end
 SLASH_PRIESTALERT1 = "/priestalert"
 SlashCmdList["PRIESTALERT"] = function(msg)
   msg = (msg or ""):lower():match("^%s*(%S*)")
-  if msg == "off" then DB().alertOff = true; print("Fatchy's Priest Helper: BiS pickup alerts OFF")
-  elseif msg == "on" then DB().alertOff = false; seenBag = nil; checkBisPickups(); print("Fatchy's Priest Helper: BiS pickup alerts ON")
+  if msg == "off" then DB().alertOff = true; print("Fatchy's Class Helper: BiS pickup alerts OFF")
+  elseif msg == "on" then DB().alertOff = false; seenBag = nil; checkBisPickups(); print("Fatchy's Class Helper: BiS pickup alerts ON")
   elseif msg == "move" then
     alertQueue[#alertQueue + 1] = { title = "|cffffd100Drag me where you want alerts to appear|r", name = "|cffffffffThis banner stays for 30 seconds|r",
       detail = "|cffbbbbbbHold the left mouse button on it and move it. It closes when you let go.|r", hold = 30, move = true }
@@ -3823,7 +3823,7 @@ SlashCmdList["PRIESTALERT"] = function(msg)
     id = id or 12640
     queueAlert(id, { { label = "Test slot", spec = "Test", why = "this is only a test" } })
   else
-    print("Fatchy's Priest Helper: /priestalert on | off | test   (pickup and loot roll alerts are " .. (DB().alertOff and "OFF" or "ON") .. ")")
+    print("Fatchy's Class Helper: /priestalert on | off | test   (pickup and loot roll alerts are " .. (DB().alertOff and "OFF" or "ON") .. ")")
   end
   if ui.updateToggles then ui.updateToggles() end
 end
@@ -3956,7 +3956,7 @@ end
       else ttl = "|cff66ccffNeeded for your quest chain|r" end
     end
     table.insert(alertQueue, 1, { title = ttl, name = nm, detail = detail, icon = instantIcon(id), silent = own and true or nil })
-    print("|cffffd100Fatchy's Priest Helper:|r |cffff4040" .. (why or "Item up for a roll") .. ":|r " .. (link or nm) .. " - " .. table.concat(lines, "; "))
+    print("|cffffd100Fatchy's Class Helper:|r |cffff4040" .. (why or "Item up for a roll") .. ":|r " .. (link or nm) .. " - " .. table.concat(lines, "; "))
     showNextAlert()
   end
 
@@ -4016,7 +4016,7 @@ end
   SlashCmdList["PRIESTTIP"] = function(msg)
     msg = (msg or ""):lower():match("^%s*(%S*)")
     if msg == "off" then DB().tipOff = true elseif msg == "on" then DB().tipOff = false end
-    print("Fatchy's Priest Helper: BiS line on tooltips is " .. (DB().tipOff and "OFF" or "ON") .. " (/priesttip on | off)")
+    print("Fatchy's Class Helper: BiS line on tooltips is " .. (DB().tipOff and "OFF" or "ON") .. " (/priesttip on | off)")
     if ui.updateToggles then ui.updateToggles() end
   end
 end)()
@@ -4141,7 +4141,7 @@ end)()
       detail = "|cffbbbbbb" .. (#need > 0 and "Check the loot - these are on your BiS lists." or "You already have these.") .. more .. "|r",
       icon = (all[1].id and instantIcon(all[1].id)) or nil, silent = true,
       sound = "Interface\\AddOns\\FatchysClassHelper\\yay.mp3" })
-    print("|cffffd100Fatchy's Priest Helper:|r " .. (e and e.name or bossName) .. " can drop: " .. table.concat(names, ", ") .. more)
+    print("|cffffd100Fatchy's Class Helper:|r " .. (e and e.name or bossName) .. " can drop: " .. table.concat(names, ", ") .. more)
     showNextAlert()
   end
   local dbg = false
@@ -4162,7 +4162,7 @@ end)()
     local ok, err = pcall(check, nm, cls == "worldboss" or lvl == -1)
     if not ok and (dbg or not ui.bossErrShown) then
       ui.bossErrShown = true
-      print("|cffff4040Fatchy's Priest Helper boss pop-up error:|r " .. tostring(err) .. "  (tell Claude this text)")
+      print("|cffff4040Fatchy's Class Helper boss pop-up error:|r " .. tostring(err) .. "  (tell Claude this text)")
     end
   end
   local f = CreateFrame("Frame")
@@ -4197,9 +4197,9 @@ end)()
     msg = (msg or ""):lower():match("^%s*(%S*)")
     if msg == "off" then DB().bossOff = true elseif msg == "on" then DB().bossOff = false
     elseif msg == "test" then last = {}; check("Darkmaster Gandling")
-    elseif msg == "debug" then dbg = not dbg; last = {}; print("Fatchy's Priest Helper: boss debug " .. (dbg and "ON" or "OFF") .. " - target a mob to see what the addon sees")
-    elseif msg == "reset" then last = {}; print("Fatchy's Priest Helper: boss cooldowns cleared") end
-    print("Fatchy's Priest Helper: boss gear pop-up is " .. (DB().bossOff and "OFF" or "ON") .. " (/priestboss on | off | test)")
+    elseif msg == "debug" then dbg = not dbg; last = {}; print("Fatchy's Class Helper: boss debug " .. (dbg and "ON" or "OFF") .. " - target a mob to see what the addon sees")
+    elseif msg == "reset" then last = {}; print("Fatchy's Class Helper: boss cooldowns cleared") end
+    print("Fatchy's Class Helper: boss gear pop-up is " .. (DB().bossOff and "OFF" or "ON") .. " (/priestboss on | off | test)")
   end
 end)()
 

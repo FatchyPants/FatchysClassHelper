@@ -1,5 +1,5 @@
 if select(2, UnitClass("player")) ~= "PRIEST" and not FCH_PREVIEW then return end -- other classes skip this file (faster login, less memory)
--- PriestHelperData.lua : best-in-slot lists for Fatchy's Priest Helper
+-- PriestHelperData.lua : best-in-slot lists for Fatchy's Class Helper
 -- Player is HORDE: only keep items Horde can use.
 -- This file is rewritten automatically each night by a scheduled task. Edit by hand only if you like;
 -- the addon just reads it. Order inside each slot = best first. Max 10 are shown per slot. scholo = true: a Scholomance piece; keep every one of these in the list (they may sit lower than the best raid gear).
@@ -364,7 +364,7 @@ PriestHelperData = {
     },
   },
   changes = {
-    "2026-12-18: Fatchy's Priest Helper lists created for Holy, Discipline and Shadow.",
+    "2026-12-18: Fatchy's Class Helper lists created for Holy, Discipline and Shadow.",
     "2026-12-19: Raid boss names unified (Kathris the Haunted, Nythus the Dreambound, Khalith the Dreadspinner).",
     "2026-12-19: Holy: Off Hand: added Premier High Warlord's Tome of Mending, Lei of the Lifegiver (Icy Veins). Main Hand: added Premier High Warlord's Battle Mace. Neck: added Whisperchain Amulet, Orb of the Darkmoon",
     "2026-12-19: Disc: Off Hand: added Premier High Warlord's Tome of Mending, Lei of the Lifegiver (Icy Veins). Main Hand: added Premier High Warlord's Battle Mace. Neck: added Whisperchain Amulet, Orb of the Darkmoon",

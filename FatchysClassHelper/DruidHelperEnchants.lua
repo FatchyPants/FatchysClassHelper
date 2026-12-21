@@ -1,5 +1,5 @@
 if select(2, UnitClass("player")) ~= "DRUID" and not FCH_PREVIEW then return end -- other classes skip this file (faster login, less memory)
--- DruidHelperEnchants.lua : enchant / armor kit suggestions per slot for Fatchy's Druid Helper. Up to 4 are shown per slot.
+-- DruidHelperEnchants.lua : enchant / armor kit suggestions per slot for Fatchy's Class Helper. Up to 4 are shown per slot.
 -- Stats are read from the game first: "item" = item ID, "spell" = enchant spell ID (used only if its name matches).
 -- "web" = backup values from WoW Forever pages. The addon uses them only when the game gives no number, and labels them "web value". "proc" = triggered effect, never counted as stats.
 -- First lists start from the Mage, Priest and Rogue tables (same Forever enchants); the weekly full update replaces them with class guides.

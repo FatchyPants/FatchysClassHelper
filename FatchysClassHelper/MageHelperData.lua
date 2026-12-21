@@ -1,5 +1,5 @@
 if select(2, UnitClass("player")) ~= "MAGE" and not FCH_PREVIEW then return end -- other classes skip this file (faster login, less memory)
--- MageHelperData.lua : best-in-slot lists for Fatchy's Mage Helper
+-- MageHelperData.lua : best-in-slot lists for Fatchy's Class Helper
 -- Player is HORDE: only keep items Horde can use.
 -- This file is rewritten automatically each night by a scheduled task. Edit by hand only if you like;
 -- the addon just reads it. Order inside each slot = best first. Max 10 are shown per slot. scholo = true: a Scholomance piece; keep every one of these in the list (they may sit lower than the best raid gear).
@@ -559,7 +559,7 @@ MageHelperData = {
     },
   },
   changes = {
-    "2026-12-14: Fatchy's Mage Helper lists created for Fire, Frost and Arcane.",
+    "2026-12-14: Fatchy's Class Helper lists created for Fire, Frost and Arcane.",
     "2026-12-15: Fire/Frost/Arcane Chest: added Necropile Robe (#10). Shoulder: added Necropile Mantle (#9), Burial Shawl (#10); dropped Elder Wizard's Mantle, Thuzadin Mantle (no room). Ring: added Amalgam's Band (#10); dropped Band of the Bound Wyrm (no room). Main: added Blade of Necromancy (#9), Dancing Sliver (#10); dropped Flarethorn, Lord Valthalak's Staff of Command (no room).",
     "2026-12-16: Fire/Frost/Arcane Shoulder: added Deadwalker Mantle (#10, Scholomance, Rattlegore); dropped Darkspear Shoulderpads (no room).",
     "2026-12-19: Raid boss names unified (Kathris the Haunted, Nythus the Dreambound, Khalith the Dreadspinner).",

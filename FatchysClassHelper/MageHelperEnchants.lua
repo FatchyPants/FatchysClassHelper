@@ -1,5 +1,5 @@
 if select(2, UnitClass("player")) ~= "MAGE" and not FCH_PREVIEW then return end -- other classes skip this file (faster login, less memory)
--- MageHelperEnchants.lua : enchant / armor kit suggestions per slot for Fatchy's Mage Helper. Up to 4 are shown per slot.
+-- MageHelperEnchants.lua : enchant / armor kit suggestions per slot for Fatchy's Class Helper. Up to 4 are shown per slot.
 -- Stats are read from the game first: "item" = item ID, "spell" = enchant spell ID (used only if its name matches).
 -- "web" = backup values from WoW Forever pages. The addon uses them only when the game gives no number, and labels them "web value". "proc" = triggered effect, never counted as stats.
 MageHelperEnchants = {

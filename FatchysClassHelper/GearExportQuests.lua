@@ -169,9 +169,9 @@ local function waypoint(w)
   local text = string.format("%s %.1f %.1f %s", w.zone, w.x, w.y, w.npc or "")
   local tomtom = SlashCmdList and (SlashCmdList["TOMTOM_WAY"] or SlashCmdList["WAY"])
   if tomtom and pcall(tomtom, text) then
-    print("|cff00ff00Fatchy's Paladin Helper:|r waypoint set: " .. text)
+    print("|cff00ff00Fatchy's Class Helper:|r waypoint set: " .. text)
   else
-    print("|cff00ff00Fatchy's Paladin Helper:|r go to " .. (w.npc or "") .. " in " .. w.zone .. " at " .. w.x .. ", " .. w.y
+    print("|cff00ff00Fatchy's Class Helper:|r go to " .. (w.npc or "") .. " in " .. w.zone .. " at " .. w.x .. ", " .. w.y
       .. " (install TomTom to get an arrow).")
   end
 end
