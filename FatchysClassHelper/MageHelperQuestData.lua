@@ -1,7 +1,7 @@
 if select(2, UnitClass("player")) ~= "MAGE" and not FCH_PREVIEW then return end -- other classes skip this file (faster login, less memory)
 -- MageHelperQuestData.lua : quest chains that reward items in the BiS dropdowns.
 -- A chain only shows if one of its reward items is in MageHelperData.lua.
--- Quest IDs and order were collected from public WoW Forever / Classic databases on 2026-12-11 and 2026-12-12.
+-- Quest IDs and order were collected from public WoW Forever / Classic databases on 2026-12-11 and 2026-12-12 (more chains added 2026-12-21).
 -- Step fields: n=name, ids (or a / h for faction-specific ids), pick=where to get it, todo=what to do,
 --   zone/x/y/npc=waypoint to the pickup, gives=reward item ids, par=steps with the same par can be done in any order,
 --   opt=may not be offered (never blocks progress).
@@ -86,7 +86,7 @@ MageHelperQuests = {
     steps = {
       { n = "Doctor Theolen Krastinov, the Butcher", ids = { 5382 }, pick = { text = "Eva Sarkhoff in Caer Darrow, Western Plaguelands (70.2, 73.8)", zone = "Western Plaguelands", x = 70.2, y = 73.8, npc = "Eva Sarkhoff" }, todo = "Scholomance: kill Doctor Theolen Krastinov, then lay the Sarkhoffs' remains to rest." },
       { n = "Krastinov's Bag of Horrors", ids = { 5515 }, pick = { text = "Eva Sarkhoff in Caer Darrow, Western Plaguelands (70.2, 73.8)", zone = "Western Plaguelands", x = 70.2, y = 73.8, npc = "Eva Sarkhoff" }, todo = "Scholomance: defeat Jandice Barov, bring Krastinov's Bag of Horrors back to Eva." },
-      { n = "Kirtonos the Herald", ids = { 5384 }, pick = { text = "Eva Sarkhoff in Caer Darrow, Western Plaguelands (70.2, 73.8)", zone = "Western Plaguelands", x = 70.2, y = 73.8, npc = "Eva Sarkhoff" }, todo = "Scholomance: pour the Blood of Innocents on the brazier on the porch, kill Kirtonos, return to Eva.", gives = { 13544, 15806 } },
+      { n = "Kirtonos the Herald", ids = { 5384 }, pick = { text = "Eva Sarkhoff in Caer Darrow, Western Plaguelands (70.2, 73.8)", zone = "Western Plaguelands", x = 70.2, y = 73.8, npc = "Eva Sarkhoff" }, todo = "Scholomance: pour the Blood of Innocents on the brazier on the porch, kill Kirtonos, return to Eva.", gives = { 13544, 15806, 15805 } },
     },
   },
 
@@ -99,5 +99,52 @@ MageHelperQuests = {
       { n = "For The Horde!", ids = { 4974 }, pick = { text = "Thrall in Orgrimmar (31.7, 37.8)", zone = "Orgrimmar", x = 31.7, y = 37.8, npc = "Thrall" }, todo = "UBRS: kill Warchief Rend Blackhand, take his head to Thrall, choose Eye of the Beast.", gives = { 13968 } },
     },
   },
-
+  {
+    key = "lich_ras", title = "The Lich, Ras Frostwhisper (Crown of Caer Darrow)", level = 57,
+    note = "Last quest of the Caer Darrow line that starts with Magistrate Marduke. Keep the Spectral Essence from the Kirtonos quest, you need it for this line. Choose Crown of Caer Darrow.",
+    again = { text = "No other way found: the quest is a one-time reward." },
+    steps = {
+      { n = "The Lich, Ras Frostwhisper", ids = { 5466 }, pick = { text = "Magistrate Marduke in Caer Darrow, Western Plaguelands" }, todo = "Scholomance: use the keepsake on Ras Frostwhisper, kill him and return.", gives = { 13986 } },
+    },
+  },
+  {
+    key = "morphaz", title = "Destroy Morphaz (mage class quest)", level = 50,
+    note = "Mage class quest line. It starts at a mage trainer and leads to Archmage Xylem in Azshara. You pick ONE reward.",
+    again = { text = "No other way found: the quest is a one-time reward." },
+    steps = {
+      { n = "Destroy Morphaz", ids = { 8253 }, pick = { text = "Archmage Xylem in Azshara" }, todo = "Sunken Temple: kill Morphaz, take the Arcane Shard back to Xylem.", gives = { 20037, 20036 } },
+    },
+  },
+  {
+    key = "cookbook", title = "The Arcanist's Cookbook (Royal Seal of Eldre'Thalas)", level = 54,
+    note = "The book is a drop in Dire Maul. Hand it in to the librarians there.",
+    again = { text = "No other way found: the quest is a one-time reward." },
+    steps = {
+      { n = "The Arcanist's Cookbook", ids = { 7500 }, pick = { text = "The Arcanist's Cookbook drops inside Dire Maul" }, todo = "Return the book to Lorekeeper Kildrath in the Dire Maul library.", gives = { 18468 } },
+    },
+  },
+  {
+    key = "linken", title = "It's Dangerous to Go Alone (Spirit of Aquementas)", level = 47,
+    note = "End of Linken's long quest line in Un'Goro Crater; do the earlier Linken quests first.",
+    again = { text = "No other way found: the quest is a one-time reward." },
+    steps = {
+      { n = "It's Dangerous to Go Alone", ids = { 3962 }, pick = { text = "Linken in Un'Goro Crater" }, todo = "Defeat Blazerunner and return to Linken.", gives = { 11904 } },
+    },
+  },
+  {
+    key = "literacy", title = "A Lesson in Literacy (Personal Spellbook)", faction = "Horde", level = 50,
+    note = "Guides place the Horde quest giver in the Undercity Magic Quarter.",
+    again = { text = "No other way found: the quest is a one-time reward." },
+    steps = {
+      { n = "A Lesson in Literacy", ids = { 82084 }, pick = { text = "Owen Thadd in the Undercity Magic Quarter (74, 33)" }, todo = "Bring the Pristine Owlbeast Quill (Hinterlands), Zukk'ash Resin (Feralas) and Farraki Papyrus (Zul'Farrak).", gives = { 221344 } },
+    },
+  },
+  {
+    key = "korrak_h", title = "The Legend of Korrak (Wand of Biting Cold)", faction = "Horde", level = 51,
+    note = "Alterac Valley quest; pick the Wand of Biting Cold.",
+    again = { text = "No other way found: the quest is a one-time reward." },
+    steps = {
+      { n = "The Legend of Korrak", ids = { 7181 }, pick = { text = "Warmaster Laggrond in the Alterac Mountains" }, todo = "Alterac Valley: kill Korrak the Bloodrager and return.", gives = { 19108 } },
+    },
+  },
 }

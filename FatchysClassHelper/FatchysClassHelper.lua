@@ -22,8 +22,10 @@ local MODULES = {
 }
 local mod = MODULES[class]
 FatchysClassHelper = { class = class, modules = MODULES }
--- shared "app changes" shown at the top of every class's List changes view (newest 4 days are kept)
+-- shared "app changes" shown at the top of every class's List changes view (newest 5 update days are kept)
 FatchysClassHelper.appChanges = {
+  "2026-12-21: List changes now keeps only the 5 newest updates. A check with nothing new shows as one line with the check date and no longer pushes older updates off the list.",
+  "2026-12-21: Mage gear, enchants and quest lists fully refreshed.",
   "2026-12-20: Shaman gear, enchants and quest lists fully refreshed; raid loot tables updated for all classes.",
   "2026-12-20: Removed the welcome line in chat at login (it still named the old /gearexport command).",
   "2026-12-19: Removed the chat messages at login that listed gear and talents changed since last session. Changes are still kept in the report.",

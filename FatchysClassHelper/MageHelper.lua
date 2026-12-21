@@ -2067,6 +2067,18 @@ function CV.layout()
     y = y + LH
   end
   plain("Latest changes to the gear lists  (lists updated " .. tostring(DATA.updated or "?") .. ")", CV.C.date)
+  -- a check with nothing new shows as ONE line that just moves to the newest check date; it never pushes older updates off
+  do
+    local newest = ""
+    for _, c in ipairs(DATA.changes or {}) do
+      local d = tostring(c):match("^(%d%d%d%d%-%d%d%-%d%d):")
+      if d and d > newest then newest = d end
+    end
+    local chk = tostring(DATA.updated or "")
+    if chk:match("^%d%d%d%d%-%d%d%-%d%d$") and chk > newest then
+      plain(chk .. ": checked, no new changes to the gear lists.", CV.C.dim)
+    end
+  end
   plain("Hover an item name to see its stats. Shift-click an item to link it in chat.", CV.C.dim)
   y = y + 8
   local function renderList(list, heading)
@@ -2087,12 +2099,12 @@ function CV.layout()
     if a.r ~= b.r then return a.r < b.r end
     return a.i < b.i
   end)
-  -- keep only the 4 newest update days; older ones drop off
+  -- keep only the 5 newest update days; older ones drop off
   do
     local keep, nDays, lastD = {}, 0, nil
     for _, o in ipairs(ordered) do
       if o.d ~= lastD then nDays = nDays + 1; lastD = o.d end
-      if nDays <= 4 then keep[#keep + 1] = o end
+      if nDays <= 5 then keep[#keep + 1] = o end
     end
     ordered = keep
   end
