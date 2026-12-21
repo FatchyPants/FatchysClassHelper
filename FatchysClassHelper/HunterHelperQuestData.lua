@@ -45,7 +45,7 @@ HunterHelperQuests = {
     steps = {
       { n = "An Earnest Proposition", a = ids({ 8905, 8912 }), h = ids({ 8913, 8920 }, 97411), pick = QG,
         todo = { Alliance = "Bring your Beaststalker's Bindings, 15 Winterspring blood samples and 20g.", Horde = "Bring your Beaststalker's Bindings, 15 Silithus venom samples and 20g." },
-        gives = { 22011 } },
+        gives = { 226885, 22011 } },
       { n = "A Supernatural Device", a = { 8922 }, h = { 8923 }, pick = QG, todo = "Take the sealed container to Mux Manascrambler in Tanaris." },
       { n = "The Ectoplasmic Distiller", ids = { 8921 }, pick = MUX, todo = "1 Delicate Arcanite Converter, 4 Greater Eternal Essence, 10 Stonescale Oil, 25 Volcanic Ash, plus 40g." },
       { n = "Hunting for Ectoplasm", ids = { 8924 }, pick = MUX, todo = "12 Scorched (Silithus), 12 Frozen (Winterspring), 12 Stable (Eastern Plaguelands) ectoplasm." },
@@ -53,7 +53,7 @@ HunterHelperQuests = {
       { n = "A Shifty Merchant", ids = { 8928 }, pick = MUX, todo = "Buy the Fel Elemental Rod from Vi'el in Winterspring (58.9, 78.4), 40g." },
       { n = "Return to the quest giver", a = { 8977 }, h = { 8978 }, pick = MUX, todo = "Bring the Extra-Dimensional Ghost Revealer back to Deliana / Mokvar." },
       { n = "Just Compensation", a = ids({ 8926, 8926 }, { 8931, 8937 }, { 84163, 84170 }, 97448), h = ids(8927, { 8938, 8944 }, { 84171, 84178 }, 97412), pick = QG,
-        todo = "Bring your Beaststalker's Belt and Beaststalker's Gloves.", gives = { 22010, 226883 } },
+        todo = "Bring your Beaststalker's Belt and Beaststalker's Gloves.", gives = { 226888, 22010, 226883 } },
       { n = "In Search of Anthion", a = { 8929 }, h = { 8930 }, pick = QG, todo = "Use the Ghost Revealer at the Stratholme main gate and talk to Anthion." },
       { n = "Dead Man's Plea", ids = { 8945 }, pick = ANTHION, todo = "Stratholme: reach Baron Rivendare within 45 minutes and talk to Ysida Harmon." },
       { n = "Proof of Life", ids = { 8946 }, pick = { text = "Ysida Harmon inside Stratholme" }, todo = "Take Ysida's Locket to Anthion Harmon." },
@@ -63,7 +63,7 @@ HunterHelperQuests = {
       { n = "The Instigator's Enchantment", ids = { 8950 }, pick = FALRIN, todo = "Jeering Spectre's Essence (Dire Maul), 4 Dark Rune (Scholomance), 8 Large Brilliant Shard." },
       { n = "The Challenge", ids = { 9015 }, pick = ANTHION, todo = "Blackrock Depths: use the Banner of Provocation in the Ring of Law and beat Theldren." },
       { n = "Anthion's Parting Words", ids = ids({ 8951, 8959 }, { 9016, 9022 }, { 84179, 84194 }, 97413, 97449), pick = ANTHION,
-        todo = "Bring your Beaststalker's Boots, Pants and Mantle to Deliana / Mokvar.", gives = { 226881, 22017, 22016 } },
+        todo = "Bring your Beaststalker's Boots, Pants and Mantle to Deliana / Mokvar.", gives = { 226881, 226882, 22017, 226884, 22016 } },
       { n = "Bodley's Unfortunate Fate", ids = { 8960, 9032 }, pick = QG, todo = "Find Bodley in Burning Steppes with the Ghost Revealer." },
       { n = "Three Kings of Flame", ids = { 8961 }, pick = BODLEY, todo = "Embers from Incendius (BRD), Pyroguard Emberseer and the third flame, plus a Hallowed Brazier (120g from an Argent Dawn quartermaster, needs Honored)." },
       { n = "Components of Importance", ids = ids({ 8962, 8965 }), pick = BODLEY, todo = "Get the Brilliant Sword of Zealotry from the Scarlet Praetorians at Tyr's Hand, Eastern Plaguelands." },
@@ -76,7 +76,7 @@ HunterHelperQuests = {
       { n = "Return to Bodley", ids = { 8996 }, pick = { text = "Lord Valthalak's encounter in Upper Blackrock Spire" }, todo = "Go back to Bodley in Burning Steppes." },
       { n = "Back to the Beginning", a = { 8997 }, h = { 8998 }, pick = BODLEY, todo = "Return to Deliana / Mokvar." },
       { n = "Saving the Best for Last", ids = ids({ 8999, 9014 }, { 84195, 84210 }, 97414, 97450), pick = QG,
-        todo = "Bring your Beaststalker's Cap and Beaststalker's Tunic.", gives = { 22013, 22060 } },
+        todo = "Bring your Beaststalker's Cap and Beaststalker's Tunic.", gives = { 226887, 22013, 226886, 22060 } },
     },
   },
   {
@@ -133,6 +133,7 @@ HunterHelperQuests = {
       { n = "Catalogue of the Wayward", ids = { 5164 }, pick = { text = "Jeziba in Andorhal, Western Plaguelands (39.4, 66.8)", zone = "Western Plaguelands", x = 39.4, y = 66.8, npc = "Jeziba" }, todo = "Read the Catalogue of the Wayward beside him." },
       { n = "Breastplate of the Chromatic Flight", ids = { 5166 }, pick = { text = "Catalogue of the Wayward, Andorhal (39.4, 66.6)", zone = "Western Plaguelands", x = 39.4, y = 66.6, npc = "Catalogue of the Wayward" },
         todo = "Bring Jeziba 1 Chromatic Carapace (Gyth, UBRS), 10 Brilliant Chromatic Scale, 10 Blood of Heroes, 10 Frayed Abomination Stitching.", gives = { 12895 } },
+      { n = "Legplates of the Chromatic Defier", ids = { 5167 }, pick = { text = "Catalogue of the Wayward, Andorhal (39.4, 66.6)", zone = "Western Plaguelands", x = 39.4, y = 66.6, npc = "Catalogue of the Wayward" }, todo = "Optional second turn-in from the same catalogue for the legs; follow the quest text for materials.", gives = { 12903 } },
     },
   },
   {
@@ -157,7 +158,7 @@ HunterHelperQuests = {
     key = "breadth_h", title = "Blackhand's Breadth (For The Horde!)", faction = "Horde", level = 55,
     again = { text = "No other way found: the quest is a one-time reward." },
     steps = {
-      { n = "Warlord's Command", ids = { 4903 }, pick = { text = "Warlord Goretooth in Kargath, Badlands (5.8, 47.5)", zone = "Badlands", x = 5.8, y = 47.5, npc = "Warlord Goretooth" }, todo = "LBRS: kill Omokk, Voone and Wyrmthalak and get the Important Blackrock Documents." },
+      { n = "Warlord's Command", ids = { 4903 }, pick = { text = "Warlord Goretooth in Kargath, Badlands (5.8, 47.5)", zone = "Badlands", x = 5.8, y = 47.5, npc = "Warlord Goretooth" }, todo = "LBRS: kill Omokk, Voone and Wyrmthalak and get the Important Blackrock Documents.", gives = { 13963 } },
       { n = "Eitrigg's Wisdom", ids = { 4941 }, pick = { text = "Warlord Goretooth in Kargath, Badlands (5.8, 47.5)", zone = "Badlands", x = 5.8, y = 47.5, npc = "Warlord Goretooth" }, todo = "Speak with Eitrigg in Orgrimmar." },
       { n = "For The Horde!", ids = { 4974 }, pick = { text = "Thrall in Orgrimmar (31.7, 37.8)", zone = "Orgrimmar", x = 31.7, y = 37.8, npc = "Thrall" }, todo = "UBRS: kill Warchief Rend Blackhand, take his head to Thrall, choose Blackhand's Breadth.", gives = { 13965 } },
     },
@@ -174,7 +175,7 @@ HunterHelperQuests = {
     key = "gordok", title = "Gordok's Gauntlets", level = 56,
     again = { text = "No other way found: the quest is a one-time reward." },
     steps = {
-      { n = "Unfinished Gordok Business", ids = { 7703 }, pick = { text = "Captain Kromcrush in Dire Maul North, during a tribute run (be the Gordok king or wear the Ogre Suit)" }, todo = "Get the Gauntlet of Gordok Might from Prince Tortheldrin (Dire Maul West), bring it to Kromcrush.", gives = { 18367 } },
+      { n = "Unfinished Gordok Business", ids = { 7703 }, pick = { text = "Captain Kromcrush in Dire Maul North, during a tribute run (be the Gordok king or wear the Ogre Suit)" }, todo = "Get the Gauntlet of Gordok Might from Prince Tortheldrin (Dire Maul West), bring it to Kromcrush.", gives = { 18367, 18368 } },
     },
   },
   {
@@ -214,7 +215,7 @@ HunterHelperQuests = {
   },
   {
     key = "kirtonos", title = "Kirtonos the Herald (Spectral Essence, Mirah's Song)", level = 55,
-    note = "The last quest gives Spectral Essence plus a choice: take Mirah's Song for Prot. Keep the Essence, the Ras Frostwhisper chain needs it.",
+    note = "The last quest gives Spectral Essence plus a choice: Mirah's Song is one choice. Keep the Essence, the Ras Frostwhisper chain needs it.",
     again = { text = "No other way found: the quest is a one-time reward." },
     steps = {
       { n = "Doctor Theolen Krastinov, the Butcher", ids = { 5382 }, pick = { text = "Eva Sarkhoff in Caer Darrow, Western Plaguelands (70.2, 73.8)", zone = "Western Plaguelands", x = 70.2, y = 73.8, npc = "Eva Sarkhoff" }, todo = "Scholomance: kill Doctor Theolen Krastinov, then lay the Sarkhoffs' remains to rest." },
@@ -224,7 +225,7 @@ HunterHelperQuests = {
   },
   {
     key = "ras", title = "The Lich, Ras Frostwhisper (Strongguard, Warblade)", level = 57,
-    note = "Needs Spectral Essence (Kirtonos chain) equipped to see Magistrate Marduke. The last quest gives Darrowshire Strongguard plus a choice: take the Warblade of Caer Darrow for Ret.",
+    note = "Needs Spectral Essence (Kirtonos chain) equipped to see Magistrate Marduke. The last quest gives Darrowshire Strongguard plus a choice: the Warblade of Caer Darrow is one choice.",
     again = { text = "No other way found: the quest is a one-time reward." },
     steps = {
       { n = "The Human, Ras Frostwhisper", ids = { 5461 }, pick = { text = "Magistrate Marduke in Caer Darrow, Western Plaguelands (70.4, 74.0)", zone = "Western Plaguelands", x = 70.4, y = 74.0, npc = "Magistrate Marduke" }, todo = "Find the Keepsake of Remembrance in Stromgarde, Arathi Highlands, and bring it to Marduke." },
@@ -242,6 +243,58 @@ HunterHelperQuests = {
       { n = "Scarlet Diversions", ids = { 5096 }, pick = { text = "High Executor Derrington at the Bulwark, Tirisfal Glades (83, 69)", zone = "Tirisfal Glades", x = 83.0, y = 69.0, npc = "High Executor Derrington" }, todo = "Destroy the Scarlet command tent between Felstone Field and Dalson's Tears (Flame in a Bottle from the box at the Bulwark), plant the Scourge Banner. If not offered, do A Call to Arms: The Plaguelands! first." },
       { n = "All Along the Watchtowers", ids = { 5098 }, pick = { text = "High Executor Derrington at the Bulwark, Tirisfal Glades (83, 69)", zone = "Tirisfal Glades", x = 83.0, y = 69.0, npc = "High Executor Derrington" }, todo = "Mark the four Andorhal towers with the Beacon Torch, then return." },
       { n = "Alas, Andorhal", ids = { 105 }, pick = { text = "High Executor Derrington at the Bulwark, Tirisfal Glades (83, 69)", zone = "Tirisfal Glades", x = 83.0, y = 69.0, npc = "High Executor Derrington" }, todo = "Kill Araj the Summoner in Andorhal and bring Araj's Phylactery Shard back.", gives = { 17759 } },
+    },
+  },
+  {
+    key = "dark_crystal", title = "The Dark Crystal (Beastslayer's Trident)", faction = "Horde", level = 55,
+    again = { text = "No other way found: the quest is a one-time reward." },
+    steps = {
+      { n = "The Dark Crystal", ids = { 95926 }, pick = { text = "Master Apothecary Faranell in Undercity (49.3, 69.9)" }, todo = "Gather the Drained Crystal Fragment near the Achromatic Crystal in Shaper's Terrace.", gives = { 279910 } },
+    },
+  },
+  {
+    key = "korrak", title = "The Legend of Korrak (Bloodseeker)", faction = "Horde", level = 51,
+    again = { text = "No other way found: the quest is a one-time reward." },
+    steps = {
+      { n = "The Legend of Korrak", ids = { 7181 }, pick = { text = "Warmaster Laggrond in the Alterac Mountains" }, todo = "Alterac Valley: kill Korrak the Bloodrager and return.", gives = { 19107 } },
+    },
+  },
+  {
+    key = "royal_seal", title = "The Greatest Race of Hunters (Royal Seal)", level = 54,
+    again = { text = "No other way found: the quest is a one-time reward." },
+    steps = {
+      { n = "The Greatest Race of Hunters", ids = { 7503 }, pick = { text = "Starts from a book that drops in Dire Maul; turn in to Lorekeeper Mykos" }, todo = "Turn the book in at the Dire Maul library.", gives = { 18473 } },
+    },
+  },
+  {
+    key = "blackmaw", title = "Blackmaw Reclamation (Eagle's Head Signet)", level = 55,
+    again = { text = "No other way found: the quest is a one-time reward." },
+    steps = {
+      { n = "Timbermaw Reinforcements", ids = { 86798 }, pick = { text = "Start of the Blackmaw chain in Azshara" }, todo = "Follow the lead-in steps." },
+      { n = "Chieftain Bloodmaw", ids = { 87346 }, pick = { text = "Follow-up in Azshara" }, todo = "Do the quest." },
+      { n = "Blackmaw Counter-Offensive", ids = { 86814 }, pick = { text = "Follow-up in Azshara" }, todo = "Do the quest." },
+      { n = "Blackmaw Reclamation", ids = { 92065 }, pick = { text = "Gatekeeper Rageroar, Azshara (42.2, 20.2)" }, todo = "Finish the chain and take the signet.", gives = { 260217 } },
+    },
+  },
+  {
+    key = "shendralar", title = "The Treasure of the Shen'dralar (Backwood Helm)", level = 56,
+    again = { text = "No other way found: the quest is a one-time reward." },
+    steps = {
+      { n = "The Treasure of the Shen'dralar", ids = { 7462 }, pick = { text = "Shen'dralar Ancient in the Dire Maul library (after The Madness Within)" }, todo = "Choose Backwood Helm as the reward.", gives = { 18421 } },
+    },
+  },
+  {
+    key = "lethtendris", title = "Lethtendris's Web (Satyrhide Armbands)", faction = "Horde", level = 54,
+    again = { text = "No other way found: the quest is a one-time reward." },
+    steps = {
+      { n = "Lethtendris's Web", ids = { 7489 }, pick = { text = "Talo Thornhoof at Camp Mojache, Feralas" }, todo = "Dire Maul East: take Lethtendris's Web back to Talo. Choose Satyrhide Armbands.", gives = { 270125 } },
+    },
+  },
+  {
+    key = "dmf_maelstrom", title = "Darkmoon Elementals Deck (Maelstrom)", level = 55,
+    again = { text = "No other way found: the quest is a one-time reward." },
+    steps = {
+      { n = "Darkmoon Elementals Deck", ids = { 7929 }, pick = { text = "Professor Thaddeus Paleo at the Darkmoon Faire" }, todo = "Combine the eight Elementals cards into the deck and turn it in.", gives = { 19289 } },
     },
   },
 }

@@ -4,7 +4,7 @@ if select(2, UnitClass("player")) ~= "WARRIOR" and not FCH_PREVIEW then return e
 -- "web" = backup values from WoW Forever pages. The addon uses them only when the game gives no number, and labels them "web value". "proc" = triggered effect, never counted as stats.
 -- These first lists start from the Paladin / Priest tables (same Forever enchants) with caster or melee-only entries removed; the nightly update replaces them with class guides.
 WarriorHelperEnchants = {
-  updated = "2026-12-19",
+  updated = "2026-12-21",
   arms = {
     head = {
       { name = "Arcanum of Rapidity", item = 18329, src = "Icy Veins", web = { ["Haste %"] = 1 } }, -- 2 sources 2026-12-13
@@ -36,6 +36,7 @@ WarriorHelperEnchants = {
     },
     feet = {
       { name = "Boots - Greater Agility", src = "Timesaver", spell = 20023, web = { ["Agility"] = 7 } }, -- 2 sources 2026-12-12
+      { name = "Boots - Speed", src = "Icy Veins, Conquest Capped", item = 289559, spell = 1328948 }, -- 2 sources 2026-12-21
     },
     main = {
       { name = "Weapon - Crusader", item = 273566, src = "Icy Veins (Unsealed Wrath)", spell = 20034, proc = true },
@@ -74,6 +75,7 @@ WarriorHelperEnchants = {
     },
     feet = {
       { name = "Boots - Greater Agility", src = "Timesaver", spell = 20023, web = { ["Agility"] = 7 } }, -- 2 sources 2026-12-12
+      { name = "Boots - Speed", src = "Icy Veins, Conquest Capped", item = 289559, spell = 1328948 }, -- 2 sources 2026-12-21
     },
     main = {
       { name = "Weapon - Crusader", item = 273566, src = "Icy Veins (Unsealed Wrath)", spell = 20034, proc = true },
@@ -127,6 +129,7 @@ WarriorHelperEnchants = {
     main = {
       { name = "Weapon - Crusader", item = 273566, src = "Icy Veins, Method", spell = 20034, proc = true },
       { name = "Weapon - Fiery", src = "Method (cheaper)", spell = 13898, spellName = "Enchant Weapon - Fiery Weapon", proc = true },
+      { name = "Weapon - Strength", src = "Conquest Capped", spell = 23799, web = { ["Strength"] = 15 } },
       { name = "Weapon - Agility", src = "Wowhead", spell = 23800 },
     },
     off = {

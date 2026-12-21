@@ -4,7 +4,7 @@ if select(2, UnitClass("player")) ~= "DRUID" and not FCH_PREVIEW then return end
 -- "web" = backup values from WoW Forever pages. The addon uses them only when the game gives no number, and labels them "web value". "proc" = triggered effect, never counted as stats.
 -- First lists start from the Mage, Priest and Rogue tables (same Forever enchants); the weekly full update replaces them with class guides.
 DruidHelperEnchants = {
-  updated = "2026-12-19",
+  updated = "2026-12-21",
   balance = {
     head = {
       { name = "Arcanum of Focus", item = 18330, src = "Conquest Capped, Method", web = { ["Spell Damage"] = 8 } }, -- 2 sources 2026-12-14
@@ -19,10 +19,12 @@ DruidHelperEnchants = {
     back = {
       { name = "Cloak - Subtlety", src = "Conquest Capped, Method", spell = 25084, web = {  } }, -- 2 sources 2026-12-14
       { name = "Cloak - Greater Resistance", src = "Conquest Capped, Method", spell = 20014, web = { ["All Resistances"] = 5 } }, -- 2 sources 2026-12-14
+      { name = "Cloak - Superior Defense", spell = 20015, src = "Timesaver", web = { ["Bonus Armor"] = 70 } },
     },
     chest = {
       { name = "Mystic Rugged Armor Kit", item = 252487, src = "Conquest Capped, Method", web = { ["Spell Power"] = 6, ["Bonus Armor"] = 40 } }, -- 2 sources 2026-12-14
       { name = "Chest - Greater Stats", src = "Conquest Capped, Method", spell = 20025, web = { ["Stamina"] = 4, ["Strength"] = 4, ["Agility"] = 4, ["Intellect"] = 4, ["Spirit"] = 4 } }, -- 2 sources 2026-12-14
+      { name = "Chest - Major Intellect", item = 273560, src = "Timesaver", web = { ["Intellect"] = 10 } },
     },
     wrist = {
       { name = "Bracer - Greater Spellpower", src = "Conquest Capped, Method", spell = 1220624, web = { ["Spell Power"] = 16 } }, -- 2 sources 2026-12-14
@@ -56,6 +58,7 @@ DruidHelperEnchants = {
   feral = {
     head = {
       { name = "Arcanum of Rapidity", item = 18329, src = "Icy Veins", web = { ["Haste %"] = 1 } }, -- 2 sources 2026-12-13
+      { name = "Lesser Arcanum of Voracity (Strength)", src = "Mobalytics", item = 11645, web = { ["Strength"] = 8 } },
     },
     neck = {
       { name = "Necklace - Agility", src = "Method", spell = 1249059, web = { ["Agility"] = 5 } }, -- 2 sources 2026-12-11
@@ -65,6 +68,7 @@ DruidHelperEnchants = {
     },
     legs = {
       { name = "Arcanum of Rapidity", item = 18329, src = "Icy Veins", web = { ["Haste %"] = 1 } }, -- 2 sources 2026-12-13
+      { name = "Lesser Arcanum of Voracity (Strength)", src = "Mobalytics", item = 11645, web = { ["Strength"] = 8 } },
     },
     feet = {
       { name = "Boots - Greater Agility", src = "Timesaver", spell = 20023, web = { ["Agility"] = 7 } }, -- 2 sources 2026-12-12
@@ -73,6 +77,19 @@ DruidHelperEnchants = {
       { name = "Weapon - Crusader", item = 273566, src = "Icy Veins (Unsealed Wrath)", spell = 20034, proc = true },
       { name = "2H Weapon - Strength", src = "Method, RankedBoost", spell = 1248668, web = { ["Strength"] = 25 } }, -- 2 sources 2026-12-13
       { name = "2H Weapon - Agility", src = "Timesaver", web = { ["Agility"] = 25 } },
+      { name = "2H Weapon - Superior Impact", src = "Icy Veins" },
+    },
+    chest = {
+      { name = "Chest - Greater Stats", item = 273558, src = "Icy Veins, Timesaver", spell = 20025, web = { ["Stamina"] = 4, ["Strength"] = 4, ["Agility"] = 4, ["Intellect"] = 4, ["Spirit"] = 4 } },
+    },
+    wrist = {
+      { name = "Bracer - Superior Agility", src = "Icy Veins, Timesaver" },
+      { name = "Bracer - Superior Strength", src = "LootGuard", spell = 20010, web = { ["Strength"] = 9 } },
+    },
+    hands = {
+      { name = "Gloves - Superior Strength", item = 273623, src = "Icy Veins", spell = 1248640, web = { ["Strength"] = 15 } },
+      { name = "Gloves - Superior Agility", spell = 25080, src = "Timesaver", web = { ["Agility"] = 15 } },
+      { name = "Gloves - Greater Agility", src = "LootGuard", spell = 20012, web = { ["Agility"] = 7 } },
     },
   },
   resto = {
@@ -94,11 +111,13 @@ DruidHelperEnchants = {
     chest = {
       { name = "Chest - Greater Stats", src = "Icy Veins", item = 273558, spell = 20025, web = { ["Stamina"] = 4, ["Intellect"] = 4, ["Spirit"] = 4 } }, -- Icy Veins 2026-12-18
       { name = "Mystic Rugged Armor Kit", item = 252487, src = "Icy Veins", web = { ["Spell Power"] = 6, ["Bonus Armor"] = 40 } }, -- Icy Veins 2026-12-18
+      { name = "Chest - Major Intellect", item = 273560, src = "Mobalytics", web = { ["Intellect"] = 10 } },
     },
     wrist = {
       { name = "Bracer - Healing Power", src = "Icy Veins", item = 273575, spell = 23802, web = { ["Healing Power"] = 16 } }, -- Icy Veins 2026-12-18
     },
     hands = {
+      { name = "Gloves - Healing Power", item = 273582, spell = 25079, src = "Icy Veins, Timesaver, Mobalytics", web = { ["Healing Power"] = 35, ["Spell Damage"] = 12 } },
       { name = "Gloves - Minor Haste", src = "Icy Veins", item = 273544, spell = 13948, web = { ["Haste %"] = 1 } }, -- Icy Veins 2026-12-18
       { name = "Mystic Rugged Armor Kit", item = 252487, src = "Icy Veins", web = { ["Spell Power"] = 6, ["Bonus Armor"] = 40 } }, -- Icy Veins 2026-12-18
     },
@@ -110,6 +129,7 @@ DruidHelperEnchants = {
     feet = {
       { name = "Boots - Speed", src = "Icy Veins", spell = 1328948, web = {  } }, -- Icy Veins 2026-12-18
       { name = "Mystic Rugged Armor Kit", item = 252487, src = "Icy Veins", web = { ["Spell Power"] = 6, ["Bonus Armor"] = 40 } }, -- Icy Veins 2026-12-18
+      { name = "Boots - Spirit", spell = 20024, src = "Timesaver", web = { ["Spirit"] = 5 } },
     },
     main = {
       { name = "Enchant 2H Weapon - Mighty Healing Power", src = "Icy Veins", item = 273622, web = { ["Healing Power"] = 100, ["Spell Damage"] = 34 } }, -- Icy Veins, RankedBoost 2026-12-19

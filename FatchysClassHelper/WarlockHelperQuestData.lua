@@ -66,18 +66,107 @@ WarlockHelperQuests = {
       { n = "Anthion's Parting Words", ids = ids({ 8951, 8959 }, { 9016, 9022 }, { 84179, 84194 }, 97413, 97449), pick = ANTHION,
         todo = "Bring Dreadmist Sandals, Dreadmist Leggings and Dreadmist Mantle to Deliana / Mokvar.", gives = { 226908, 226910, 226912 } },
       { n = "Bodley's Unfortunate Fate", ids = { 8960, 9032 }, pick = QG, todo = "Find Bodley in Burning Steppes with the Ghost Revealer." },
-      { n = "Three Kings of Flame", ids = { 8961 }, pick = BODLEY, todo = "Embers from Incendius (BRD), Pyroguard Emberseer and the third flame, plus a Hallowed Brazier (120g from an Argent Dawn quartermaster, needs Honored)." },
-      { n = "Components of Importance", ids = ids({ 8962, 8965 }), pick = BODLEY, todo = "Get Soul Ashes of the Banished from the ghosts on Purgation Isle (Hillsbrad)." },
-      { n = "Left Piece of Lord Valthalak's Amulet", ids = ids({ 8966, 8969 }), pick = BODLEY, todo = "Scholomance: summon Kormok with the Brazier of Beckoning and loot the Left Piece." },
+      { n = "Three Kings of Flame", ids = { 8961 }, pick = BODLEY, todo = "Incendicite of Incendius (Lord Incendius, BRD), Ember of Emberseer (Pyroguard Emberseer, UBRS), Ash of Asharell (summon Executor Asharell at the Forgotten Brazier, Burning Steppes about 72.6, 68.8), plus a Hallowed Brazier (about 120g from an Argent Dawn quartermaster, needs Honored)." },
+      { n = "Components of Importance", ids = ids({ 8962, 8965 }), pick = BODLEY, todo = "Warlock component: get the Starbreeze Village Relic from Frostmaul Giants or Preservers at Frostwhisper Gorge (south Winterspring)." },
+      { n = "Left Piece of Lord Valthalak's Amulet", ids = ids({ 8966, 8969 }), pick = BODLEY, todo = "Dire Maul East: use the Brazier of Beckoning near Alzzin to summon Isalien and loot the Left Piece." },
       { n = "I See Alcaz Island In Your Future...", ids = { 8970 }, pick = BODLEY, todo = "Follow the quest log to Alcaz Island business." },
-      { n = "More Components of Importance", ids = ids({ 8985, 8988 }), pick = BODLEY, todo = "Gather the next set of components in the quest log." },
-      { n = "Right Piece of Lord Valthalak's Amulet", ids = ids({ 8989, 8992 }), pick = BODLEY, todo = "Lower Blackrock Spire: summon Mor Grayhoof and loot the Right Piece." },
+      { n = "More Components of Importance", ids = ids({ 8985, 8988 }), pick = BODLEY, todo = "Get Soul Ashes of the Banished from the ghosts on Purgation Isle (Hillsbrad)." },
+      { n = "Right Piece of Lord Valthalak's Amulet", ids = ids({ 8989, 8992 }), pick = BODLEY, todo = "Scholomance: use the Brazier in the Ras Frostwhisper room to summon Kormok and loot the Right Piece." },
       { n = "Final Preparations", ids = { 8994 }, pick = BODLEY, todo = "40 Blackrock Bracers and a Flask of Supreme Power." },
       { n = "Mea Culpa, Lord Valthalak", ids = { 8995 }, pick = BODLEY, todo = "Upper Blackrock Spire: summon and defeat Lord Valthalak." },
       { n = "Return to Bodley", ids = { 8996 }, pick = { text = "Lord Valthalak's encounter in Upper Blackrock Spire" }, todo = "Go back to Bodley in Burning Steppes." },
       { n = "Back to the Beginning", a = { 8997 }, h = { 8998 }, pick = BODLEY, todo = "Return to Deliana / Mokvar." },
       { n = "Saving the Best for Last", ids = ids({ 8999, 9014 }, { 84195, 84210 }, 97414, 97450), pick = QG,
         todo = "Bring your Dreadmist Mask and Dreadmist Robe.", gives = { 226909, 226906 } },
+    },
+  },
+  {
+    key = "dmf_orb", title = "Darkmoon Faire: Orb", level = 55, tickets = true,
+    shortcut = "you can buy the ticket turn-in items (such as Rugged Armor Kits, Thorium Widgets or Dense Grinding Stones) on the Auction House.",
+    again = { buy = true, text = "The turn-in is repeatable: hand in another 1200 Prize Tickets while the Darkmoon Faire is up." },
+    steps = {
+      { n = "1200 Tickets - Orb of the Darkmoon", ids = { 7940 }, pick = { text = "Gelvas Grimegate at the Darkmoon Faire (Mulgore or Elwynn Forest)" }, todo = "Turn in 1200 Darkmoon Faire Prize Tickets.", gives = { 19426 } },
+    },
+  },
+  {
+    key = "fordring", title = "In Dreams (Shroud of the Exile)", level = 52,
+    again = { text = "No other way found: the quest is a one-time reward." },
+    steps = {
+      { n = "Demon Dogs", ids = { 5542 }, par = 1, pick = TIRION, todo = "First of three quests from Tirion; do all three." },
+      { n = "Blood Tinged Skies", ids = { 5543 }, par = 1, pick = TIRION, todo = "Second of Tirion's three quests." },
+      { n = "Carrion Grubbage", ids = { 5544 }, par = 1, pick = TIRION, todo = "Third of Tirion's three quests." },
+      { n = "Redemption", ids = { 5742 }, pick = TIRION, todo = "Listen to Tirion's story." },
+      { n = "Of Forgotten Memories", ids = { 5781 }, pick = TIRION, todo = "Recover Taelan's Hammer at the Undercroft." },
+      { n = "Of Lost Honor", ids = { 5845 }, pick = TIRION, todo = "Get the Symbol of Lost Honor from Northdale." },
+      { n = "Of Love and Family", ids = { 5846 }, pick = TIRION, todo = "Follow the quest to Caer Darrow." },
+      { n = "Of Love and Family (part 2)", ids = { 5848 }, pick = { text = "Caer Darrow (follow-up to the last step)" }, todo = "Follow the quest to Stratholme." },
+      { n = "Find Myranda", ids = { 5861 }, pick = TIRION, todo = "Find Myranda near Uther's Tomb, Western Plaguelands." },
+      { n = "Scarlet Subterfuge", ids = { 5862 }, pick = { text = "Myranda in Western Plaguelands" }, todo = "Do Myranda's task." },
+      { n = "In Dreams", ids = { 5944 }, pick = { text = "Myranda in Western Plaguelands" }, todo = "See Highlord Taelan Fordring in Hearthglen, escort him, then turn in to Tirion.", gives = { 15421 } },
+    },
+  },
+  {
+    key = "breadth_h", title = "Eye of the Beast (For The Horde!)", faction = "Horde", level = 55,
+    again = { text = "No other way found: the quest is a one-time reward." },
+    steps = {
+      { n = "Warlord's Command", ids = { 4903 }, pick = { text = "Warlord Goretooth in Kargath, Badlands (5.8, 47.5)", zone = "Badlands", x = 5.8, y = 47.5, npc = "Warlord Goretooth" }, todo = "LBRS: kill Omokk, Voone and Wyrmthalak and get the Important Blackrock Documents." },
+      { n = "Eitrigg's Wisdom", ids = { 4941 }, pick = { text = "Warlord Goretooth in Kargath, Badlands (5.8, 47.5)", zone = "Badlands", x = 5.8, y = 47.5, npc = "Warlord Goretooth" }, todo = "Speak with Eitrigg in Orgrimmar." },
+      { n = "For The Horde!", ids = { 4974 }, pick = { text = "Thrall in Orgrimmar (31.7, 37.8)", zone = "Orgrimmar", x = 31.7, y = 37.8, npc = "Thrall" }, todo = "UBRS: kill Warchief Rend Blackhand, take his head to Thrall, choose Eye of the Beast.", gives = { 13968 } },
+    },
+  },
+  {
+    key = "princess_h", title = "The Princess Saved? (Eye of Orgrimmar)", faction = "Horde", level = 48,
+    again = { text = "No other way found: the quest is a one-time reward." },
+    steps = {
+      { n = "The Royal Rescue", ids = { 4003 }, pick = { text = "Thrall in Orgrimmar" }, todo = "Blackrock Depths rescue quest line." },
+      { n = "The Princess Saved?", ids = { 4004 }, pick = { text = "Princess Moira Bronzebeard in Blackrock Depths" }, todo = "Kill Emperor Thaurissan, leave Moira alive, report to Thrall. Choose Eye of Orgrimmar.", gives = { 12545 } },
+    },
+  },
+  {
+    key = "linken", title = "It's Dangerous to Go Alone (Spirit of Aquementas)", level = 47,
+    note = "End of Linken's long quest line in Un'Goro Crater; do the earlier Linken quests first.",
+    again = { text = "No other way found: the quest is a one-time reward." },
+    steps = {
+      { n = "It's Dangerous to Go Alone", ids = { 3962 }, pick = { text = "Linken in Un'Goro Crater" }, todo = "Defeat Blazerunner and return to Linken.", gives = { 11904 } },
+    },
+  },
+  {
+    key = "guard_captain", title = "Guard Captain of Revantusk (Jewel)", faction = "Horde", level = 46,
+    again = { text = "No other way found: the quest is a one-time reward." },
+    steps = {
+      { n = "Job Opening: Guard Captain of Revantusk Village", ids = { 7862 }, pick = { text = "Call to Arms! board in The Hinterlands, turn in to Primal Torntusk" }, todo = "Kill the Vilebranch trolls listed in the quest.", gives = { 270225 } },
+    },
+  },
+  {
+    key = "onyxia_h", title = "Head of Onyxia", faction = "Horde", level = 60,
+    note = "Choose ONE reward: Dragonslayer's Signet for a Warlock. You need Onyxia attunement (Drakefire Amulet) to get into the raid.",
+    again = { text = "No other way found: the Head of Onyxia reward is a one-time choice." },
+    steps = {
+      { n = "Victory for the Horde", ids = { 7490 }, pick = { text = "Right-click the Head of Onyxia after killing her" }, todo = "Take the head to Thrall in Orgrimmar." },
+      { n = "For All To See", ids = { 7491 }, pick = { text = "Thrall in Orgrimmar" }, todo = "See Overlord Runthak at the Orgrimmar gate and choose your reward.", gives = { 18403 } },
+    },
+  },
+  {
+    key = "shadows", title = "Harnessing Shadows (Royal Seal of Eldre'Thalas)", level = 54,
+    note = "Warlock class book quest.",
+    again = { text = "No other way found: the quest is a one-time reward." },
+    steps = {
+      { n = "Harnessing Shadows", ids = { 7502 }, pick = { text = "The book Harnessing Shadows drops in Dire Maul" }, todo = "Hand the book to Lorekeeper Mykos in the Dire Maul library.", gives = { 18467 } },
+    },
+  },
+  {
+    key = "trolls", title = "Trolls of a Feather (Abyss Shard)", level = 50,
+    note = "Warlock class quest.",
+    again = { text = "No other way found: the quest is a one-time reward." },
+    steps = {
+      { n = "Trolls of a Feather", ids = { 8422 }, pick = { text = "Impsy (warlock quest line, Felwood)" }, todo = "Do the earlier Impsy quests, then collect the troll feathers in the Sunken Temple. Pick ONE reward.", gives = { 20534 } },
+    },
+  },
+  {
+    key = "hexx", title = "Vile Priestess Hexx (Deep Woodlands Cloak)", faction = "Horde", level = 48,
+    again = { text = "No other way found: the quest is a one-time reward." },
+    steps = {
+      { n = "WANTED: Vile Priestess Hexx and Her Minions", ids = { 7861 }, pick = { text = "Wanted board in Revantusk Village, The Hinterlands" }, todo = "Kill Vile Priestess Hexx and the trolls listed.", gives = { 19121 } },
     },
   },
 }

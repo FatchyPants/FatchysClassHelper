@@ -63,7 +63,7 @@ DruidHelperQuests = {
       { n = "The Instigator's Enchantment", ids = { 8950 }, pick = FALRIN, todo = "Jeering Spectre's Essence (Dire Maul), 4 Dark Rune (Scholomance), 8 Large Brilliant Shard." },
       { n = "The Challenge", ids = { 9015 }, pick = ANTHION, todo = "Blackrock Depths: use the Banner of Provocation in the Ring of Law and beat Theldren." },
       { n = "Anthion's Parting Words", ids = ids({ 8951, 8959 }, { 9016, 9022 }, { 84179, 84194 }, 97413, 97449), pick = ANTHION,
-        todo = "Bring your Wildheart Boots, Kilt and Spaulders to Deliana / Mokvar.", gives = { 226774, 22111, 22112, 226794, 226791, 226790, 226781, 226787, 226785 } },
+        todo = "Bring your Wildheart Boots, Kilt and Spaulders to Deliana / Mokvar.", gives = { 226774, 22111, 22112, 226778, 226779, 226794, 226791, 226790, 226781, 226787, 226785 } },
       { n = "Bodley's Unfortunate Fate", ids = { 8960, 9032 }, pick = QG, todo = "Find Bodley in Burning Steppes with the Ghost Revealer." },
       { n = "Three Kings of Flame", ids = { 8961 }, pick = BODLEY, todo = "Embers from Incendius (BRD), Pyroguard Emberseer and the third flame, plus a Hallowed Brazier (120g from an Argent Dawn quartermaster, needs Honored)." },
       { n = "Components of Importance", ids = ids({ 8962, 8965 }), pick = BODLEY, todo = "Get the Starbreeze Village Relic from the Frostmaul Giants at Frostwhisper Gorge, Winterspring." },
@@ -76,7 +76,7 @@ DruidHelperQuests = {
       { n = "Return to Bodley", ids = { 8996 }, pick = { text = "Lord Valthalak's encounter in Upper Blackrock Spire" }, todo = "Go back to Bodley in Burning Steppes." },
       { n = "Back to the Beginning", a = { 8997 }, h = { 8998 }, pick = BODLEY, todo = "Return to Deliana / Mokvar." },
       { n = "Saving the Best for Last", ids = ids({ 8999, 9014 }, { 84195, 84210 }, 97414, 97450), pick = QG,
-        todo = "Bring your Wildheart Cowl and Wildheart Vest.", gives = { 22109, 22113, 226792, 226795, 226786, 226783 } },
+        todo = "Bring your Wildheart Cowl and Wildheart Vest.", gives = { 22109, 22113, 226773, 226776, 226792, 226795, 226786, 226783 } },
     },
   },
   {
@@ -103,7 +103,7 @@ DruidHelperQuests = {
       { n = "The Staff of the Mountain", ids = { 90647 }, par = 1, pick = hy("Ketharas", 73.3, 81.9), todo = "See Tiala Whitemane (68.8, 50.6)." },
       { n = "Paying Back the Pact", ids = { 92169 }, pick = hy("Tiala Whitemane", 68.8, 50.6), todo = "Do the quest log objective for Tiala." },
       { n = "Ve'han's Fall", ids = { 92833 }, pick = hy("Tiala Whitemane", 68.8, 50.6), todo = "Kill Ve'han Talongrasp at the Nordrassil Lodge." },
-      { n = "Work Well Done", ids = { 93848 }, pick = hy("Tiala Whitemane", 68.8, 50.6), todo = "Hand in to Ketharas and choose Horn of Ve'han.", gives = { 275736 } },
+      { n = "Work Well Done", ids = { 93848 }, pick = hy("Tiala Whitemane", 68.8, 50.6), todo = "Hand in to Ketharas and choose Horn of Ve'han.", gives = { 275736, 275740 } },
     },
   },
   {
@@ -120,7 +120,7 @@ DruidHelperQuests = {
       { n = "Of Love and Family (part 2)", ids = { 5848 }, pick = { text = "Caer Darrow (follow-up to the last step)" }, todo = "Follow the quest to Stratholme." },
       { n = "Find Myranda", ids = { 5861 }, pick = TIRION, todo = "Find Myranda near Uther's Tomb, Western Plaguelands." },
       { n = "Scarlet Subterfuge", ids = { 5862 }, pick = { text = "Myranda in Western Plaguelands" }, todo = "Do Myranda's task." },
-      { n = "In Dreams", ids = { 5944 }, pick = { text = "Myranda in Western Plaguelands" }, todo = "See Highlord Taelan Fordring in Hearthglen, escort him, then turn in to Tirion.", gives = { 15411 } },
+      { n = "In Dreams", ids = { 5944 }, pick = { text = "Myranda in Western Plaguelands" }, todo = "See Highlord Taelan Fordring in Hearthglen, escort him, then turn in to Tirion.", gives = { 15411, 16058, 15421 } },
     },
   },
   {
@@ -157,9 +157,9 @@ DruidHelperQuests = {
     key = "breadth_h", title = "Blackhand's Breadth (For The Horde!)", faction = "Horde", level = 55,
     again = { text = "No other way found: the quest is a one-time reward." },
     steps = {
-      { n = "Warlord's Command", ids = { 4903 }, pick = { text = "Warlord Goretooth in Kargath, Badlands (5.8, 47.5)", zone = "Badlands", x = 5.8, y = 47.5, npc = "Warlord Goretooth" }, todo = "LBRS: kill Omokk, Voone and Wyrmthalak and get the Important Blackrock Documents." },
+      { n = "Warlord's Command", ids = { 4903 }, pick = { text = "Warlord Goretooth in Kargath, Badlands (5.8, 47.5)", zone = "Badlands", x = 5.8, y = 47.5, npc = "Warlord Goretooth" }, todo = "LBRS: kill Omokk, Voone and Wyrmthalak and get the Important Blackrock Documents.", gives = { 13958 } },
       { n = "Eitrigg's Wisdom", ids = { 4941 }, pick = { text = "Warlord Goretooth in Kargath, Badlands (5.8, 47.5)", zone = "Badlands", x = 5.8, y = 47.5, npc = "Warlord Goretooth" }, todo = "Speak with Eitrigg in Orgrimmar." },
-      { n = "For The Horde!", ids = { 4974 }, pick = { text = "Thrall in Orgrimmar (31.7, 37.8)", zone = "Orgrimmar", x = 31.7, y = 37.8, npc = "Thrall" }, todo = "UBRS: kill Warchief Rend Blackhand, take his head to Thrall, choose Blackhand's Breadth.", gives = { 13965 } },
+      { n = "For The Horde!", ids = { 4974 }, pick = { text = "Thrall in Orgrimmar (31.7, 37.8)", zone = "Orgrimmar", x = 31.7, y = 37.8, npc = "Thrall" }, todo = "UBRS: kill Warchief Rend Blackhand, take his head to Thrall, choose Blackhand's Breadth.", gives = { 13965, 13968 } },
     },
   },
   {
@@ -195,13 +195,13 @@ DruidHelperQuests = {
   },
   {
     key = "library", title = "Greater Friend of the Library (Museum Keeper's Chain)", faction = "Horde",
-    note = "Library books are handed in one at a time. The last quest gives a choice of 1 of 3 rewards: pick Museum Keeper's Chain.",
+    note = "Library books are handed in one at a time. The last quest gives a choice of 1 of 3 rewards: Museum Keeper's Chain, or Artifact Seeker's Pendant (on the Feral neck list).",
     again = { text = "No other way found: the quest is a one-time reward." },
     steps = {
       { n = "Friend of the Library", ids = { 78150 }, pick = { text = "Owen Thadd in Undercity (74.0, 33.0)", zone = "Undercity", x = 74.0, y = 33.0, npc = "Owen Thadd" }, todo = "Hand in library books found around the world (10 books)." },
       { n = "Greater Friend of the Library (20 books)", ids = { 79536 }, pick = { text = "Owen Thadd in Undercity (74.0, 33.0)", zone = "Undercity", x = 74.0, y = 33.0, npc = "Owen Thadd" }, todo = "Keep handing in library books (20 books, level 20)." },
       { n = "Greater Friend of the Library (25 books)", ids = { 82208 }, pick = { text = "Owen Thadd in Undercity (74.0, 33.0)", zone = "Undercity", x = 74.0, y = 33.0, npc = "Owen Thadd" }, todo = "Keep handing in library books (25 books, level 35)." },
-      { n = "Greater Friend of the Library (35 books)", ids = { 84394 }, pick = { text = "Oran Snakewrithe in Undercity (73.4, 32.6)", zone = "Undercity", x = 73.4, y = 32.6, npc = "Oran Snakewrithe" }, todo = "Hand in library books (35 books, level 50) and choose Museum Keeper's Chain.", gives = { 281636 } },
+      { n = "Greater Friend of the Library (35 books)", ids = { 84394 }, pick = { text = "Oran Snakewrithe in Undercity (73.4, 32.6)", zone = "Undercity", x = 73.4, y = 32.6, npc = "Oran Snakewrithe" }, todo = "Hand in library books (35 books) and choose your neck reward.", gives = { 281636, 277202 } },
     },
   },
   {
@@ -219,7 +219,7 @@ DruidHelperQuests = {
     steps = {
       { n = "Doctor Theolen Krastinov, the Butcher", ids = { 5382 }, pick = { text = "Eva Sarkhoff in Caer Darrow, Western Plaguelands (70.2, 73.8)", zone = "Western Plaguelands", x = 70.2, y = 73.8, npc = "Eva Sarkhoff" }, todo = "Scholomance: kill Doctor Theolen Krastinov, then lay the Sarkhoffs' remains to rest." },
       { n = "Krastinov's Bag of Horrors", ids = { 5515 }, pick = { text = "Eva Sarkhoff in Caer Darrow, Western Plaguelands (70.2, 73.8)", zone = "Western Plaguelands", x = 70.2, y = 73.8, npc = "Eva Sarkhoff" }, todo = "Scholomance: defeat Jandice Barov, bring Krastinov's Bag of Horrors back to Eva." },
-      { n = "Kirtonos the Herald", ids = { 5384 }, pick = { text = "Eva Sarkhoff in Caer Darrow, Western Plaguelands (70.2, 73.8)", zone = "Western Plaguelands", x = 70.2, y = 73.8, npc = "Eva Sarkhoff" }, todo = "Scholomance: pour the Blood of Innocents on the brazier on the porch, kill Kirtonos, return to Eva.", gives = { 13544, 15806 } },
+      { n = "Kirtonos the Herald", ids = { 5384 }, pick = { text = "Eva Sarkhoff in Caer Darrow, Western Plaguelands (70.2, 73.8)", zone = "Western Plaguelands", x = 70.2, y = 73.8, npc = "Eva Sarkhoff" }, todo = "Scholomance: pour the Blood of Innocents on the brazier on the porch, kill Kirtonos, return to Eva.", gives = { 13544, 15806, 15805 } },
     },
   },
   {
@@ -242,6 +242,98 @@ DruidHelperQuests = {
       { n = "Scarlet Diversions", ids = { 5096 }, pick = { text = "High Executor Derrington at the Bulwark, Tirisfal Glades (83, 69)", zone = "Tirisfal Glades", x = 83.0, y = 69.0, npc = "High Executor Derrington" }, todo = "Destroy the Scarlet command tent between Felstone Field and Dalson's Tears (Flame in a Bottle from the box at the Bulwark), plant the Scourge Banner. If not offered, do A Call to Arms: The Plaguelands! first." },
       { n = "All Along the Watchtowers", ids = { 5098 }, pick = { text = "High Executor Derrington at the Bulwark, Tirisfal Glades (83, 69)", zone = "Tirisfal Glades", x = 83.0, y = 69.0, npc = "High Executor Derrington" }, todo = "Mark the four Andorhal towers with the Beacon Torch, then return." },
       { n = "Alas, Andorhal", ids = { 105 }, pick = { text = "High Executor Derrington at the Bulwark, Tirisfal Glades (83, 69)", zone = "Tirisfal Glades", x = 83.0, y = 69.0, npc = "High Executor Derrington" }, todo = "Kill Araj the Summoner in Andorhal and bring Araj's Phylactery Shard back.", gives = { 17759 } },
+    },
+  },
+  {
+    key = "lethtendris_h", title = "Lethtendris's Web", faction = "Horde", level = 54,
+    again = { text = "No other way found: the quest is a one-time reward." },
+    steps = {
+      { n = "Lethtendris's Web", ids = { 7489 }, pick = { text = "Talo Thornhoof at Camp Mojache, Feralas" }, todo = "Dire Maul East: take Lethtendris's Web back to Talo.", gives = { 18491, 270124 } },
+    },
+  },
+  {
+    key = "hexx", title = "WANTED: Vile Priestess Hexx (Deep Woodlands Cloak)", faction = "Horde", level = 46,
+    again = { text = "No other way found: the quest is a one-time reward." },
+    steps = {
+      { n = "WANTED: Vile Priestess Hexx and Her Minions", ids = { 7861 }, pick = { text = "Call to Arms! board at Revantusk Village, The Hinterlands" }, todo = "Kill Vile Priestess Hexx and 20 Vilebranch Aman'zasi Guards atop Jintha'alor, turn in to Primal Torntusk.", gives = { 19121 } },
+    },
+  },
+  {
+    key = "guard_captain", title = "Guard Captain of Revantusk (Jewel)", faction = "Horde", level = 46,
+    again = { text = "No other way found: the quest is a one-time reward." },
+    steps = {
+      { n = "Job Opening: Guard Captain of Revantusk Village", ids = { 7862 }, pick = { text = "Call to Arms! board in The Hinterlands, turn in to Primal Torntusk" }, todo = "Kill the Vilebranch trolls listed in the quest.", gives = { 270225 } },
+    },
+  },
+  {
+    key = "taste_flame", title = "A Taste of Flame (Wyrmhide Spaulders)", level = 52,
+    again = { text = "No other way found: the quest is a one-time reward." },
+    steps = {
+      { n = "A Taste of Flame", ids = { 4024 }, pick = { text = "Cyrus Therepentous in Burning Steppes (follows his earlier quests)" }, todo = "Blackrock Depths: kill Bael'Gar, use the Altered Black Dragonflight Molt on his body and return the Encased Fiery Essence.", gives = { 12082 } },
+    },
+  },
+  {
+    key = "better_ingredient", title = "A Better Ingredient (druid class quest)", level = 50,
+    again = { text = "No other way found: the quest is a one-time reward." },
+    steps = {
+      { n = "A Better Ingredient", ids = { 9053 }, pick = { text = "Torwa Pathfinder in Un'Goro Crater" }, todo = "Get a Putrid Vine from the guardian at the bottom of the Sunken Temple and return to Torwa.", gives = { 22274 } },
+    },
+  },
+  {
+    key = "deadliest", title = "Deadliest Catch", faction = "Horde", level = 50,
+    again = { text = "No other way found: the quest is a one-time reward." },
+    steps = {
+      { n = "Winter Frontier Fishery", ids = { 91610 }, pick = { text = "Kurll at Valormok in Azshara" }, todo = "Do the first fishery quest." },
+      { n = "Deadliest Catch", ids = { 91611 }, pick = { text = "Kurll at Valormok in Azshara" }, todo = "Bring a Mammoth Shark Steak (group recommended). Pick ONE reward: Bad Hat (Resto) or Panic Hands (Feral).", gives = { 260212, 260211 } },
+    },
+  },
+  {
+    key = "dmf_beast", title = "Darkmoon Beast Deck (Blue Dragon)", level = 55,
+    again = { text = "No other way found: the quest is a one-time reward." },
+    steps = {
+      { n = "Darkmoon Beast Deck", ids = { 7907 }, pick = { text = "Darkmoon Faire" }, todo = "Combine the eight Beast cards into the deck and turn it in at the Faire.", gives = { 19288 } },
+    },
+  },
+  {
+    key = "dmf_elem", title = "Darkmoon Elementals Deck (Maelstrom)", level = 55,
+    again = { text = "No other way found: the quest is a one-time reward." },
+    steps = {
+      { n = "Darkmoon Elementals Deck", ids = { 7929 }, pick = { text = "Use the completed Elementals Deck to start; turn in to Professor Thaddeus Paleo at the Darkmoon Faire" }, todo = "Combine the eight Elementals cards and turn the deck in at the Faire.", gives = { 19289 } },
+    },
+  },
+  {
+    key = "divino", title = "Divino-matic Rod (Engineer's Guild Headpiece)", level = 40,
+    again = { text = "No other way found: the quest is a one-time reward." },
+    steps = {
+      { n = "Divino-matic Rod", ids = { 2768 }, pick = { text = "Chief Engineer Bilgewhizzle in Gadgetzan, Tanaris" }, todo = "Bring the Divino-matic Rod from Zul'Farrak.", gives = { 9534 } },
+    },
+  },
+  {
+    key = "arcana", title = "Leggings of Arcana", level = 57,
+    again = { buy = true, text = "The quest is repeatable." },
+    steps = {
+      { n = "Leggings of Arcana", ids = { 5067 }, pick = { text = "Malyfous's Catalogue (turn in to Malyfous Darkhammer)" }, todo = "Bring 1 Pristine Hide of the Beast, 5 Frayed Abomination Stitching, 5 Arcanite Bar, 5 Frostwhisper's Embalming Fluid and 50g.", gives = { 12756 } },
+    },
+  },
+  {
+    key = "emerald_dream", title = "The Emerald Dream (Royal Seal of Eldre'Thalas)", level = 54,
+    again = { text = "No other way found: the quest is a one-time reward." },
+    steps = {
+      { n = "The Emerald Dream...", ids = { 7506 }, pick = { text = "Druid book 'The Emerald Dream' dropped in Dire Maul" }, todo = "Return the book to Lorekeeper Javon in the Dire Maul library.", gives = { 18470 } },
+    },
+  },
+  {
+    key = "dark_crystal", title = "The Dark Crystal (Beastslayer's Trident)", faction = "Horde", level = 55,
+    again = { text = "No other way found: the quest is a one-time reward." },
+    steps = {
+      { n = "The Dark Crystal", ids = { 95926 }, pick = { text = "Master Apothecary Faranell in Undercity" }, todo = "Shaper's Terrace: get a Drained Crystal Fragment by the Achromatic Crystal, return to Faranell and pick the Trident.", gives = { 279910 } },
+    },
+  },
+  {
+    key = "princess", title = "The Princess Saved? (Eye of Orgrimmar)", faction = "Horde", level = 48,
+    again = { text = "No other way found: the quest is a one-time reward." },
+    steps = {
+      { n = "The Princess Saved?", ids = { 4004 }, pick = { text = "Princess Moira Bronzebeard in Blackrock Depths" }, todo = "Free the Princess, hand in to Thrall in Orgrimmar and pick Eye of Orgrimmar.", gives = { 12545 } },
     },
   },
 }

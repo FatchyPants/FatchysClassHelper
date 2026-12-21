@@ -104,7 +104,7 @@ WarriorHelperQuests = {
       { n = "The Staff of the Mountain", ids = { 90647 }, par = 1, pick = hy("Ketharas", 73.3, 81.9), todo = "See Tiala Whitemane (68.8, 50.6)." },
       { n = "Paying Back the Pact", ids = { 92169 }, pick = hy("Tiala Whitemane", 68.8, 50.6), todo = "Do the quest log objective for Tiala." },
       { n = "Ve'han's Fall", ids = { 92833 }, pick = hy("Tiala Whitemane", 68.8, 50.6), todo = "Kill Ve'han Talongrasp at the Nordrassil Lodge." },
-      { n = "Work Well Done", ids = { 93848 }, pick = hy("Tiala Whitemane", 68.8, 50.6), todo = "Hand in to Ketharas and choose Horn of Ve'han.", gives = { 275736 } },
+      { n = "Work Well Done", ids = { 93848 }, pick = hy("Tiala Whitemane", 68.8, 50.6), todo = "Hand in to Ketharas. The reward is a choice of 5: Horn of Ve'han (trinket) or Hermit's Pauldron (shoulder).", gives = { 275736, 275737 } },
     },
   },
 
@@ -143,6 +143,27 @@ WarriorHelperQuests = {
       { n = "Warlord's Command", ids = { 4903 }, pick = { text = "Warlord Goretooth in Kargath, Badlands (5.8, 47.5)", zone = "Badlands", x = 5.8, y = 47.5, npc = "Warlord Goretooth" }, todo = "LBRS: kill Omokk, Voone and Wyrmthalak and get the Important Blackrock Documents." },
       { n = "Eitrigg's Wisdom", ids = { 4941 }, pick = { text = "Warlord Goretooth in Kargath, Badlands (5.8, 47.5)", zone = "Badlands", x = 5.8, y = 47.5, npc = "Warlord Goretooth" }, todo = "Speak with Eitrigg in Orgrimmar." },
       { n = "For The Horde!", ids = { 4974 }, pick = { text = "Thrall in Orgrimmar (31.7, 37.8)", zone = "Orgrimmar", x = 31.7, y = 37.8, npc = "Thrall" }, todo = "UBRS: kill Warchief Rend Blackhand, take his head to Thrall, choose Blackhand's Breadth.", gives = { 13965 } },
+    },
+  },
+
+  {
+    key = "voodoo", title = "Voodoo Feathers (Fury Visor)", level = 52,
+    note = "Warrior class quest. You need the feathers from the trolls in the Sunken Temple (Temple of Atal'Hakkar) for the last step.",
+    again = { text = "No other way found: the quest is a one-time reward." },
+    steps = {
+      { n = "A Troubled Spirit", ids = { 8417 }, pick = { text = "Fallen Hero of the Horde at the entrance to the Blasted Lands" }, todo = "Speak with the Fallen Hero of the Horde, then do Warrior Kinship." },
+      { n = "Warrior Kinship", ids = { 8423 }, pick = { text = "Fallen Hero of the Horde, Blasted Lands" }, todo = "Kill 7 Helboar in the Blasted Lands and return." },
+      { n = "War on the Shadowsworn", ids = { 8424 }, pick = { text = "Fallen Hero of the Horde, Blasted Lands" }, todo = "Slaughter the Shadowsworn in the Blasted Lands and return." },
+      { n = "Voodoo Feathers", ids = { 8425 }, pick = { text = "Fallen Hero of the Horde, Blasted Lands" }, todo = "Bring the Voodoo Feathers from the Sunken Temple trolls and choose Fury Visor.", gives = { 20521 } },
+    },
+  },
+
+  {
+    key = "codex", title = "Codex of Defense (Royal Seal of Eldre'Thalas)", level = 58,
+    note = "The quest starts from the Codex of Defense item, a drop in Dire Maul.",
+    again = { text = "No other way found: the quest is a one-time reward." },
+    steps = {
+      { n = "Codex of Defense", ids = { 7499 }, pick = { text = "Use the Codex of Defense (Dire Maul drop)" }, todo = "Hand in at the Shen'dralar in Dire Maul for the Royal Seal of Eldre'Thalas.", gives = { 18466 } },
     },
   },
 
