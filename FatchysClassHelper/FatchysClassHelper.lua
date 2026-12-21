@@ -25,6 +25,7 @@ FatchysClassHelper = { class = class, modules = MODULES }
 -- shared "app changes" shown at the top of every class's List changes view (newest 5 update days are kept)
 FatchysClassHelper.appChanges = {
   "2026-12-21: List changes now keeps only the 5 newest updates. A check with nothing new shows as one line with the check date and no longer pushes older updates off the list.",
+  "2026-12-21: Talents tab: talents you have that are not in the recommended build now say \"not in build\" instead of looking blank.",
   "2026-12-21: Mage gear, enchants and quest lists fully refreshed.",
   "2026-12-21: Priest gear, enchants and quest lists fully refreshed.",
   "2026-12-21: Druid gear, enchants and quest lists fully refreshed.",

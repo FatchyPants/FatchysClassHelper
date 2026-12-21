@@ -661,6 +661,7 @@ local function renderTalents(parent, width)
           put(parent, X0 + cB[bi] + math.floor(W * 0.11), y + 1, statusText(mine, r.name, r.want[bi]))
         else
           put(parent, X0 + cB[bi], y + 1, MUTED .. "-|r")
+          if r.rank then put(parent, X0 + cB[bi] + math.floor(W * 0.11), y + 1, MUTED .. "not in build|r") end
         end
       end
       y = y + ROW
