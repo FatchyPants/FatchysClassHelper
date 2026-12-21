@@ -111,10 +111,78 @@ PriestHelperQuests = {
     key = "breadth_h", title = "Eye of the Beast (For The Horde!)", faction = "Horde", level = 55,
     again = { text = "No other way found: the quest is a one-time reward." },
     steps = {
-      { n = "Warlord's Command", ids = { 4903 }, pick = { text = "Warlord Goretooth in Kargath, Badlands (5.8, 47.5)", zone = "Badlands", x = 5.8, y = 47.5, npc = "Warlord Goretooth" }, todo = "LBRS: kill Omokk, Voone and Wyrmthalak and get the Important Blackrock Documents." },
+      { n = "Warlord's Command", ids = { 4903 }, pick = { text = "Warlord Goretooth in Kargath, Badlands (5.8, 47.5)", zone = "Badlands", x = 5.8, y = 47.5, npc = "Warlord Goretooth" }, todo = "LBRS: kill Omokk, Voone and Wyrmthalak and get the Important Blackrock Documents. Choose Wyrmthalak's Shackles.", gives = { 13958 } },
       { n = "Eitrigg's Wisdom", ids = { 4941 }, pick = { text = "Warlord Goretooth in Kargath, Badlands (5.8, 47.5)", zone = "Badlands", x = 5.8, y = 47.5, npc = "Warlord Goretooth" }, todo = "Speak with Eitrigg in Orgrimmar." },
       { n = "For The Horde!", ids = { 4974 }, pick = { text = "Thrall in Orgrimmar (31.7, 37.8)", zone = "Orgrimmar", x = 31.7, y = 37.8, npc = "Thrall" }, todo = "UBRS: kill Warchief Rend Blackhand, take his head to Thrall, choose Eye of the Beast.", gives = { 13968 } },
     },
   },
-
+  {
+    key = "kirtonos", title = "Kirtonos the Herald (Penelope's Rose)", level = 55,
+    again = { text = "No other way found: the quest is a one-time reward." },
+    steps = {
+      { n = "Doctor Theolen Krastinov, the Butcher", ids = { 5382 }, pick = { text = "Eva Sarkhoff in Caer Darrow, Western Plaguelands (70.2, 73.8)", zone = "Western Plaguelands", x = 70.2, y = 73.8, npc = "Eva Sarkhoff" }, todo = "Scholomance: kill Doctor Theolen Krastinov, then lay the Sarkhoffs' remains to rest." },
+      { n = "Krastinov's Bag of Horrors", ids = { 5515 }, pick = { text = "Eva Sarkhoff in Caer Darrow, Western Plaguelands (70.2, 73.8)", zone = "Western Plaguelands", x = 70.2, y = 73.8, npc = "Eva Sarkhoff" }, todo = "Scholomance: defeat Jandice Barov, bring Krastinov's Bag of Horrors back to Eva." },
+      { n = "Kirtonos the Herald", ids = { 5384 }, pick = { text = "Eva Sarkhoff in Caer Darrow, Western Plaguelands (70.2, 73.8)", zone = "Western Plaguelands", x = 70.2, y = 73.8, npc = "Eva Sarkhoff" }, todo = "Scholomance: use the Blood of Innocents on the porch brazier, kill Kirtonos, return to Eva. Choose Penelope's Rose.", gives = { 15805 } },
+    },
+  },
+  {
+    key = "bologna", title = "Holy Bologna (Royal Seal of Eldre'Thalas)", level = 54,
+    note = "Priest class book quest.",
+    again = { text = "No other way found: the quest is a one-time reward." },
+    steps = {
+      { n = "Holy Bologna: What the Light Won't Tell You", ids = { 7504 }, pick = { text = "The book drops from bosses in Dire Maul" }, todo = "Hand the book to Lorekeeper Javon in the Dire Maul library.", gives = { 18469 } },
+    },
+  },
+  {
+    key = "deadliest", title = "Deadliest Catch (Bad Hat)", faction = "Horde", level = 50,
+    again = { text = "No other way found: the quest is a one-time reward." },
+    steps = {
+      { n = "Winter Frontier Fishery", ids = { 91610 }, pick = { text = "Kurll at Valormok in Azshara" }, todo = "Do the first fishery quest." },
+      { n = "Deadliest Catch", ids = { 91611 }, pick = { text = "Kurll at Valormok in Azshara" }, todo = "Bring a Mammoth Shark Steak (group recommended). Choose Bad Hat.", gives = { 260212 } },
+    },
+  },
+  {
+    key = "princess_h", title = "The Princess Saved? (Eye of Orgrimmar)", faction = "Horde", level = 48,
+    again = { text = "No other way found: the quest is a one-time reward." },
+    steps = {
+      { n = "The Royal Rescue", ids = { 4003 }, pick = { text = "Thrall in Orgrimmar" }, todo = "Blackrock Depths rescue quest line." },
+      { n = "The Princess Saved?", ids = { 4004 }, pick = { text = "Princess Moira Bronzebeard in Blackrock Depths" }, todo = "Kill Emperor Thaurissan, leave Moira alive, report to Thrall. Choose Eye of Orgrimmar.", gives = { 12545 } },
+    },
+  },
+  {
+    key = "morphaz", title = "Blood of Morphaz (priest class quest)", level = 50,
+    again = { text = "No other way found: the quest is a one-time reward." },
+    steps = {
+      { n = "The Ichor of Undeath", ids = { 8256 }, pick = { text = "Priest class quest line, Azshara" }, todo = "Do the earlier priest quest parts first." },
+      { n = "Blood of Morphaz", ids = { 8257 }, pick = { text = "Ogtinc in Azshara" }, todo = "Sunken Temple: kill Morphaz, take the blood to Greta Mosshoof in Felwood. Pick ONE reward.", gives = { 19990, 20082 } },
+    },
+  },
+  {
+    key = "argent_hold", title = "The Argent Hold (Argent Crusader)", level = 55,
+    again = { text = "No other way found: the quest is a one-time reward." },
+    steps = {
+      { n = "The Argent Hold", ids = { 5265 }, pick = { text = "Lord Maxwell Tyrosus, Eastern Plaguelands" }, todo = "Open the Argent Hold and choose Argent Crusader.", gives = { 13249 } },
+    },
+  },
+  {
+    key = "guard_captain", title = "Guard Captain of Revantusk (Jewel)", faction = "Horde", level = 46,
+    again = { text = "No other way found: the quest is a one-time reward." },
+    steps = {
+      { n = "Job Opening: Guard Captain of Revantusk Village", ids = { 7862 }, pick = { text = "Call to Arms! board in The Hinterlands, turn in to Primal Torntusk" }, todo = "Kill the Vilebranch trolls listed in the quest.", gives = { 270225 } },
+    },
+  },
+  {
+    key = "lethtendris_h", title = "Lethtendris's Web (Lorespinner)", faction = "Horde", level = 54,
+    again = { text = "No other way found: the quest is a one-time reward." },
+    steps = {
+      { n = "Lethtendris's Web", ids = { 7489 }, pick = { text = "Talo Thornhoof at Camp Mojache, Feralas" }, todo = "Dire Maul East: take Lethtendris's Web back to Talo.", gives = { 18491 } },
+    },
+  },
+  {
+    key = "dmf_beast", title = "Darkmoon Beast Deck (Blue Dragon)", level = 55,
+    again = { text = "No other way found: the quest is a one-time reward." },
+    steps = {
+      { n = "Darkmoon Beast Deck", ids = { 7907 }, pick = { text = "Darkmoon Faire" }, todo = "Combine the eight Beast cards into the deck and turn it in at the Faire.", gives = { 19288 } },
+    },
+  },
 }

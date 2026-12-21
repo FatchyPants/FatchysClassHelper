@@ -3,7 +3,7 @@ if select(2, UnitClass("player")) ~= "PRIEST" and not FCH_PREVIEW then return en
 -- Stats are read from the game first: "item" = item ID, "spell" = enchant spell ID (used only if its name matches).
 -- "web" = backup values from WoW Forever pages. The addon uses them only when the game gives no number, and labels them "web value". "proc" = triggered effect, never counted as stats.
 PriestHelperEnchants = {
-  updated = "2026-12-19",
+  updated = "2026-12-21",
   holy = {
     head = {
       { name = "Arcanum of Focus", item = 18330, src = "Icy Veins", web = { ["Spell Damage"] = 8 } }, -- Icy Veins 2026-12-18
@@ -23,6 +23,7 @@ PriestHelperEnchants = {
     chest = {
       { name = "Chest - Greater Stats", src = "Icy Veins", item = 273558, spell = 20025, web = { ["Stamina"] = 4, ["Intellect"] = 4, ["Spirit"] = 4 } }, -- Icy Veins 2026-12-18
       { name = "Mystic Rugged Armor Kit", item = 252487, src = "Icy Veins", web = { ["Spell Power"] = 6, ["Bonus Armor"] = 40 } }, -- Icy Veins 2026-12-18
+      { name = "Chest - Major Intellect", src = "Icy Veins (raid), Timesaver", web = { ["Intellect"] = 10 } },
     },
     wrist = {
       { name = "Bracer - Healing Power", src = "Icy Veins", item = 273575, spell = 23802, web = { ["Healing Power"] = 16 } }, -- Icy Veins 2026-12-18
@@ -30,15 +31,17 @@ PriestHelperEnchants = {
     hands = {
       { name = "Gloves - Minor Haste", src = "Icy Veins", item = 273544, spell = 13948, web = { ["Haste %"] = 1 } }, -- Icy Veins 2026-12-18
       { name = "Mystic Rugged Armor Kit", item = 252487, src = "Icy Veins", web = { ["Spell Power"] = 6, ["Bonus Armor"] = 40 } }, -- Icy Veins 2026-12-18
+      { name = "Gloves - Healing Power", spell = 25079, src = "Timesaver", web = { ["Healing Power"] = 35, ["Spell Damage"] = 12 } },
     },
     legs = {
       { name = "Arcanum of Focus", item = 18330, src = "Icy Veins", web = { ["Spell Damage"] = 8 } }, -- Icy Veins 2026-12-18
-      { name = "Lesser Arcanum of Voracity", item = 11649, src = "Icy Veins", web = {  } }, -- Icy Veins 2026-12-18
+      { name = "Lesser Arcanum of Voracity", item = 11649, src = "Icy Veins", web = { ["Spirit"] = 8 } }, -- Icy Veins 2026-12-18
       { name = "Mystic Rugged Armor Kit", item = 252487, src = "Icy Veins", web = { ["Spell Power"] = 6, ["Bonus Armor"] = 40 } }, -- Icy Veins 2026-12-18
     },
     feet = {
       { name = "Boots - Speed", src = "Icy Veins", spell = 1328948, web = {  } }, -- Icy Veins 2026-12-18
       { name = "Mystic Rugged Armor Kit", item = 252487, src = "Icy Veins", web = { ["Spell Power"] = 6, ["Bonus Armor"] = 40 } }, -- Icy Veins 2026-12-18
+      { name = "Boots - Spirit", spell = 20024, src = "Timesaver", web = { ["Spirit"] = 5 } },
     },
     main = {
       { name = "Enchant 2H Weapon - Mighty Healing Power", src = "Icy Veins", item = 273622, web = { ["Healing Power"] = 100, ["Spell Damage"] = 34 } }, -- Icy Veins, RankedBoost 2026-12-19
@@ -71,6 +74,7 @@ PriestHelperEnchants = {
     chest = {
       { name = "Chest - Greater Stats", src = "Icy Veins", item = 273558, spell = 20025, web = { ["Stamina"] = 4, ["Intellect"] = 4, ["Spirit"] = 4 } }, -- Icy Veins 2026-12-18
       { name = "Mystic Rugged Armor Kit", item = 252487, src = "Icy Veins", web = { ["Spell Power"] = 6, ["Bonus Armor"] = 40 } }, -- Icy Veins 2026-12-18
+      { name = "Chest - Major Intellect", src = "Icy Veins (raid), Timesaver", web = { ["Intellect"] = 10 } },
     },
     wrist = {
       { name = "Bracer - Healing Power", src = "Icy Veins", item = 273575, spell = 23802, web = { ["Healing Power"] = 16 } }, -- Icy Veins 2026-12-18
@@ -78,15 +82,17 @@ PriestHelperEnchants = {
     hands = {
       { name = "Gloves - Minor Haste", src = "Icy Veins", item = 273544, spell = 13948, web = { ["Haste %"] = 1 } }, -- Icy Veins 2026-12-18
       { name = "Mystic Rugged Armor Kit", item = 252487, src = "Icy Veins", web = { ["Spell Power"] = 6, ["Bonus Armor"] = 40 } }, -- Icy Veins 2026-12-18
+      { name = "Gloves - Healing Power", spell = 25079, src = "Timesaver", web = { ["Healing Power"] = 35, ["Spell Damage"] = 12 } },
     },
     legs = {
       { name = "Arcanum of Focus", item = 18330, src = "Icy Veins", web = { ["Spell Damage"] = 8 } }, -- Icy Veins 2026-12-18
-      { name = "Lesser Arcanum of Voracity", item = 11649, src = "Icy Veins", web = {  } }, -- Icy Veins 2026-12-18
+      { name = "Lesser Arcanum of Voracity", item = 11649, src = "Icy Veins", web = { ["Spirit"] = 8 } }, -- Icy Veins 2026-12-18
       { name = "Mystic Rugged Armor Kit", item = 252487, src = "Icy Veins", web = { ["Spell Power"] = 6, ["Bonus Armor"] = 40 } }, -- Icy Veins 2026-12-18
     },
     feet = {
       { name = "Boots - Speed", src = "Icy Veins", spell = 1328948, web = {  } }, -- Icy Veins 2026-12-18
       { name = "Mystic Rugged Armor Kit", item = 252487, src = "Icy Veins", web = { ["Spell Power"] = 6, ["Bonus Armor"] = 40 } }, -- Icy Veins 2026-12-18
+      { name = "Boots - Spirit", spell = 20024, src = "Timesaver", web = { ["Spirit"] = 5 } },
     },
     main = {
       { name = "Enchant 2H Weapon - Mighty Healing Power", src = "Icy Veins", item = 273622, web = { ["Healing Power"] = 100, ["Spell Damage"] = 34 } }, -- Icy Veins, RankedBoost 2026-12-19
@@ -110,9 +116,11 @@ PriestHelperEnchants = {
     shoulder = {
       { name = "Zandalar Signet of Mojo", item = 20076, src = "RankedBoost", web = { ["Spell Power"] = 18 } },
       { name = "Power of the Scourge", item = 23545, src = "RankedBoost (Sapphiron)", web = { ["Spell Power"] = 15 } },
+      { name = "Shadow Mantle of the Dawn", item = 18173, src = "Icy Veins (raid), LepreStore", web = { ["Shadow Resistance"] = 5 } },
     },
     back = {
       { name = "Cloak - Greater Resistance", src = "Icy Veins", item = 273551, spell = 20014, web = { ["All Resistances"] = 5 } }, -- Icy Veins 2026-12-18
+      { name = "Cloak - Lesser Shadow Resistance", spell = 13522, src = "Icy Veins (raid), LepreStore", web = { ["Shadow Resistance"] = 10 } },
     },
     chest = {
       { name = "Mystic Rugged Armor Kit", item = 252487, src = "Icy Veins", web = { ["Spell Power"] = 6, ["Bonus Armor"] = 40 } }, -- Icy Veins 2026-12-18
@@ -133,10 +141,12 @@ PriestHelperEnchants = {
     feet = {
       { name = "Mystic Rugged Armor Kit", item = 252487, src = "Icy Veins", web = { ["Spell Power"] = 6, ["Bonus Armor"] = 40 } }, -- Icy Veins 2026-12-18
       { name = "Boots - Speed", src = "Icy Veins", spell = 1328948, web = {  } }, -- Icy Veins 2026-12-18
+      { name = "Boots - Spirit", spell = 20024, src = "Timesaver", web = { ["Spirit"] = 5 } },
     },
     main = {
       { name = "Enchant Weapon - Revelation", src = "Icy Veins", item = 273629, spell = 1248805, web = {  } }, -- Icy Veins 2026-12-18
       { name = "Enchant Weapon - Spell Power", spell = 22749, src = "Timesaver", web = { ["Spell Power"] = 30 } },
+      { name = "Enchant 2H Weapon - Spellblasting", item = 273601, src = "Icy Veins, Mobalytics", web = { ["Spell Power"] = 65 } },
     },
     off = {
       { name = "Off-Hand - Superior Intellect", spell = 1219577, spellName = "Enchant Off-Hand - Superior Intellect", src = "Method, RankedBoost", web = { ["Intellect"] = 9 } },
