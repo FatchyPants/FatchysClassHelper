@@ -4,7 +4,7 @@ if select(2, UnitClass("player")) ~= "HUNTER" and not FCH_PREVIEW then return en
 -- "web" = backup values from WoW Forever pages. The addon uses them only when the game gives no number, and labels them "web value". "proc" = triggered effect, never counted as stats.
 -- First lists start from the Mage, Priest and Rogue tables (same Forever enchants); the weekly full update replaces them with class guides.
 HunterHelperEnchants = {
-  updated = "2026-12-21",
+  updated = "2026-12-22",
   bm = {
     head = {
       { name = "Lesser Arcanum of Voracity (Agility)", item = 11647, src = "Mobalytics, Conquest Capped, Icy Veins", web = { ["Agility"] = 8 } }, -- 4 sources 2026-12-21

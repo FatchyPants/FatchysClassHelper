@@ -2441,6 +2441,8 @@ local function createFrame()
 
   local close = CreateFrame("Button", nil, frame, "UIPanelCloseButton")
   close:SetPoint("TOPRIGHT", -4, -4)
+  -- hide the window directly (same as Esc), so the X also works in combat
+  close:SetScript("OnClick", function() frame:Hide() end)
 
   specBtns, viewBtns = {}, {}
   local function tab(point, x, y, w, key, tbl, onclick)

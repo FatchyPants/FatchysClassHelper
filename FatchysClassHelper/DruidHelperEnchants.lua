@@ -4,7 +4,7 @@ if select(2, UnitClass("player")) ~= "DRUID" and not FCH_PREVIEW then return end
 -- "web" = backup values from WoW Forever pages. The addon uses them only when the game gives no number, and labels them "web value". "proc" = triggered effect, never counted as stats.
 -- First lists start from the Mage, Priest and Rogue tables (same Forever enchants); the weekly full update replaces them with class guides.
 DruidHelperEnchants = {
-  updated = "2026-12-21",
+  updated = "2026-12-22",
   balance = {
     head = {
       { name = "Arcanum of Focus", item = 18330, src = "Conquest Capped, Method", web = { ["Spell Damage"] = 8 } }, -- 2 sources 2026-12-14
@@ -17,23 +17,21 @@ DruidHelperEnchants = {
       { name = "Power of the Scourge", item = 23545, src = "RankedBoost (Sapphiron)", web = { ["Spell Power"] = 15 } },
     },
     back = {
-      { name = "Cloak - Subtlety", src = "Conquest Capped, Method", spell = 25084, web = {  } }, -- 2 sources 2026-12-14
+      { name = "Cloak - Subtlety", src = "Conquest Capped, Method", spell = 25084, web = {  } }, -- 2 sources; spell id confirmed 2026-12-22
       { name = "Cloak - Greater Resistance", src = "Conquest Capped, Method", spell = 20014, web = { ["All Resistances"] = 5 } }, -- 2 sources 2026-12-14
-      { name = "Cloak - Superior Defense", spell = 20015, src = "Timesaver", web = { ["Bonus Armor"] = 70 } },
     },
     chest = {
       { name = "Mystic Rugged Armor Kit", item = 252487, src = "Conquest Capped, Method", web = { ["Spell Power"] = 6, ["Bonus Armor"] = 40 } }, -- 2 sources 2026-12-14
       { name = "Chest - Greater Stats", src = "Conquest Capped, Method", spell = 20025, web = { ["Stamina"] = 4, ["Strength"] = 4, ["Agility"] = 4, ["Intellect"] = 4, ["Spirit"] = 4 } }, -- 2 sources 2026-12-14
-      { name = "Chest - Major Intellect", item = 273560, src = "Timesaver", web = { ["Intellect"] = 10 } },
     },
     wrist = {
       { name = "Bracer - Greater Spellpower", src = "Conquest Capped, Method", spell = 1220624, web = { ["Spell Power"] = 16 } }, -- 2 sources 2026-12-14
       { name = "Bracer - Superior Intellect", src = "Conquest Capped, Method", spell = 1248661, web = { ["Intellect"] = 9 } }, -- 2 sources 2026-12-14
     },
     hands = {
+      { name = "Gloves - Arcane Power", src = "Conquest Capped, Method, Warcraft Tavern", spell = 1213626 }, -- 3 sources 2026-12-22
+      { name = "Gloves - Natural Power", src = "Warcraft Tavern (4+ targets)", spell = 1248645 }, -- spell verified on Wowhead 2026-12-20
       { name = "Mystic Rugged Armor Kit", item = 252487, src = "Conquest Capped, Method", web = { ["Spell Power"] = 6, ["Bonus Armor"] = 40 } }, -- 2 sources 2026-12-14
-      { name = "Gloves - Minor Haste", src = "Conquest Capped, Method", spell = 13948, web = { ["Haste %"] = 1 } }, -- 2 sources 2026-12-14
-      { name = "Gloves - Arcane Power", src = "Timesaver" },
     },
     legs = {
       { name = "Arcanum of Focus", item = 18330, src = "Conquest Capped, Method", web = { ["Spell Damage"] = 8 } }, -- 2 sources 2026-12-14
@@ -44,52 +42,54 @@ DruidHelperEnchants = {
       { name = "Boots - Speed", src = "Conquest Capped, Method", spell = 1328948, web = {  } }, -- 2 sources 2026-12-14
     },
     main = {
-      { name = "Enchant 2H Weapon - Spellblasting", src = "Conquest Capped, Method", spell = 1219580, web = { ["Spell Power"] = 65 } }, -- 2 sources 2026-12-14
-      { name = "Enchant Weapon - Revelation", src = "Conquest Capped, Method", spell = 1248805, web = {  } }, -- 2 sources 2026-12-14
-      { name = "Enchant Weapon - Mighty Intellect", src = "Conquest Capped, Method", spell = 23804, web = { ["Intellect"] = 22 } }, -- 2 sources 2026-12-14
-      { name = "Enchant 2H Weapon - Mighty Spell Power", src = "Conquest Capped", spell = 1248607, web = { ["Spell Power"] = 30 } }, -- 2 sources 2026-12-14
-      { name = "Enchant Weapon - Spell Power", spell = 22749, src = "Timesaver", web = { ["Spell Power"] = 30 } },
+      { name = "Enchant 2H Weapon - Spellblasting", src = "Conquest Capped, Method", spell = 1219580, web = { ["Spell Power"] = 65 } }, -- 2 sources 2026-12-22
+      { name = "Enchant 2H Weapon - Mighty Spell Power", src = "Conquest Capped, Method", spell = 1248607, web = { ["Spell Power"] = 55 } }, -- 2 sources 2026-12-22
+      { name = "Enchant Weapon - Spell Power", spell = 22749, src = "Conquest Capped, Method (one-hand)", web = { ["Spell Power"] = 30 } },
+      { name = "Enchant Weapon - Revelation", src = "Conquest Capped, Warcraft Tavern (one-hand)", spell = 1248805, web = {  } },
+      { name = "Enchant Weapon - Mighty Intellect", src = "Conquest Capped", spell = 23804, web = { ["Intellect"] = 22 } },
     },
     off = {
-      { name = "Off-Hand - Superior Intellect", spell = 1219577, spellName = "Enchant Off-Hand - Superior Intellect", src = "Method, RankedBoost", web = { ["Intellect"] = 9 } },
-      { name = "Off-Hand - Wisdom", src = "Timesaver" },
+      { name = "Off-Hand - Superior Intellect", spell = 1219577, spellName = "Enchant Off-Hand - Superior Intellect", src = "Conquest Capped, Method, RankedBoost", web = { ["Intellect"] = 9 } },
+      { name = "Off-Hand - Wisdom", src = "Conquest Capped, Warcraft Tavern", spell = 1219579 },
     },
   },
   feral = {
     head = {
-      { name = "Arcanum of Rapidity", item = 18329, src = "Icy Veins", web = { ["Haste %"] = 1 } }, -- 2 sources 2026-12-13
-      { name = "Lesser Arcanum of Voracity (Strength)", src = "Mobalytics", item = 11645, web = { ["Strength"] = 8 } },
+      { name = "Lesser Arcanum of Voracity (Strength)", src = "Conquest Capped, Method, Mobalytics", item = 11645, web = { ["Strength"] = 8 } },
+      { name = "Arcanum of Rapidity", item = 18329, src = "Icy Veins (not re-found 2026-12-22)", web = { ["Haste %"] = 1 } },
     },
     neck = {
-      { name = "Necklace - Agility", src = "Method", spell = 1249059, web = { ["Agility"] = 5 } }, -- 2 sources 2026-12-11
+      { name = "Necklace - Agility", src = "Method, Conquest Capped", spell = 1249059, web = { ["Agility"] = 5 } }, -- 2 sources 2026-12-22
+      { name = "Necklace - Strength", src = "Conquest Capped", spell = 1249019 },
     },
     back = {
       { name = "Cloak - Agility", item = 273604, src = "Icy Veins, Timesaver", spell = 1219587, web = { ["Agility"] = 5 } }, -- 2 sources 2026-12-12
     },
     legs = {
-      { name = "Arcanum of Rapidity", item = 18329, src = "Icy Veins", web = { ["Haste %"] = 1 } }, -- 2 sources 2026-12-13
-      { name = "Lesser Arcanum of Voracity (Strength)", src = "Mobalytics", item = 11645, web = { ["Strength"] = 8 } },
+      { name = "Lesser Arcanum of Voracity (Strength)", src = "Conquest Capped, Method, Mobalytics", item = 11645, web = { ["Strength"] = 8 } },
+      { name = "Arcanum of Rapidity", item = 18329, src = "Icy Veins (not re-found 2026-12-22)", web = { ["Haste %"] = 1 } },
     },
     feet = {
-      { name = "Boots - Greater Agility", src = "Timesaver", spell = 20023, web = { ["Agility"] = 7 } }, -- 2 sources 2026-12-12
+      { name = "Boots - Greater Agility", src = "Timesaver, Conquest Capped", spell = 20023, web = { ["Agility"] = 7 } },
+      { name = "Forceful Rugged Armor Kit", item = 252488, src = "Conquest Capped" },
     },
     main = {
-      { name = "Weapon - Crusader", item = 273566, src = "Icy Veins (Unsealed Wrath)", spell = 20034, proc = true },
-      { name = "2H Weapon - Strength", src = "Method, RankedBoost", spell = 1248668, web = { ["Strength"] = 25 } }, -- 2 sources 2026-12-13
-      { name = "2H Weapon - Agility", src = "Timesaver", web = { ["Agility"] = 25 } },
-      { name = "2H Weapon - Superior Impact", src = "Icy Veins" },
+      { name = "Weapon - Crusader", item = 273566, src = "Icy Veins (Unsealed Wrath), Conquest Capped", spell = 20034, proc = true },
+      { name = "2H Weapon - Strength", src = "Method, RankedBoost, Conquest Capped", spell = 1248668, web = { ["Strength"] = 25 } },
+      { name = "2H Weapon - Agility", src = "Timesaver, Conquest Capped", spell = 27837, web = { ["Agility"] = 25 } },
     },
     chest = {
-      { name = "Chest - Greater Stats", item = 273558, src = "Icy Veins, Timesaver", spell = 20025, web = { ["Stamina"] = 4, ["Strength"] = 4, ["Agility"] = 4, ["Intellect"] = 4, ["Spirit"] = 4 } },
+      { name = "Chest - Greater Stats", item = 273558, src = "Conquest Capped, Method, Icy Veins, Timesaver", spell = 20025, web = { ["Stamina"] = 4, ["Strength"] = 4, ["Agility"] = 4, ["Intellect"] = 4, ["Spirit"] = 4 } },
+      { name = "Forceful Rugged Armor Kit", item = 252488, src = "Conquest Capped" },
     },
     wrist = {
-      { name = "Bracer - Superior Agility", src = "Icy Veins, Timesaver" },
-      { name = "Bracer - Superior Strength", src = "LootGuard", spell = 20010, web = { ["Strength"] = 9 } },
+      { name = "Bracer - Superior Agility", src = "Icy Veins, Timesaver, Conquest Capped", spell = 1248599, web = { ["Agility"] = 9 } },
+      { name = "Bracer - Superior Strength", src = "Conquest Capped, LootGuard", spell = 20010, web = { ["Strength"] = 9 } },
+      { name = "Bracer - Greater Agility", src = "Conquest Capped", spell = 1248500, web = { ["Agility"] = 7 } },
     },
     hands = {
-      { name = "Gloves - Superior Strength", item = 273623, src = "Icy Veins", spell = 1248640, web = { ["Strength"] = 15 } },
-      { name = "Gloves - Superior Agility", spell = 25080, src = "Timesaver", web = { ["Agility"] = 15 } },
-      { name = "Gloves - Greater Agility", src = "LootGuard", spell = 20012, web = { ["Agility"] = 7 } },
+      { name = "Gloves - Superior Strength", item = 273623, src = "Icy Veins, Conquest Capped, Method", spell = 1248640, web = { ["Strength"] = 15 } },
+      { name = "Gloves - Superior Agility", spell = 25080, src = "Timesaver, Conquest Capped", web = { ["Agility"] = 15 } },
     },
   },
   resto = {
@@ -97,7 +97,8 @@ DruidHelperEnchants = {
       { name = "Arcanum of Focus", item = 18330, src = "Icy Veins", web = { ["Spell Damage"] = 8 } }, -- Icy Veins 2026-12-18
     },
     neck = {
-      { name = "Enchant Necklace - Healing Power", src = "Icy Veins", item = 273632, spell = 1249058, web = { ["Healing Power"] = 6 } }, -- Icy Veins 2026-12-18
+      { name = "Enchant Necklace - Healing Power", src = "Icy Veins, Conquest Capped, Method", item = 273632, spell = 1249058, web = { ["Healing Power"] = 6 } },
+      { name = "Necklace - Spell Power", src = "Conquest Capped", spell = 1249057, web = { ["Spell Power"] = 6 } },
     },
     shoulder = {
       { name = "Zandalar Signet of Serenity", item = 20078, src = "RankedBoost", web = { ["Healing Power"] = 33 } },
@@ -105,16 +106,19 @@ DruidHelperEnchants = {
       { name = "Chromatic Mantle of the Dawn", item = 18182, src = "Method", web = { ["All Resistances"] = 5 } },
     },
     back = {
-      { name = "Cloak - Superior Defense", src = "Icy Veins", item = 273552, spell = 20015, web = { ["Armor"] = 70 } }, -- Icy Veins 2026-12-18
-      { name = "Cloak - Greater Resistance", src = "Icy Veins", item = 273551, spell = 20014, web = { ["All Resistances"] = 5 } }, -- Icy Veins 2026-12-18
+      { name = "Cloak - Greater Resistance", src = "Conquest Capped, Method, Icy Veins", item = 273551, spell = 20014, web = { ["All Resistances"] = 5 } },
+      { name = "Cloak - Subtlety", src = "Conquest Capped, Method", spell = 25084, web = {  } },
+      { name = "Cloak - Superior Defense", src = "Icy Veins (not re-found 2026-12-22)", item = 273552, spell = 20015, web = { ["Armor"] = 70 } },
     },
     chest = {
-      { name = "Chest - Greater Stats", src = "Icy Veins", item = 273558, spell = 20025, web = { ["Stamina"] = 4, ["Intellect"] = 4, ["Spirit"] = 4 } }, -- Icy Veins 2026-12-18
-      { name = "Mystic Rugged Armor Kit", item = 252487, src = "Icy Veins", web = { ["Spell Power"] = 6, ["Bonus Armor"] = 40 } }, -- Icy Veins 2026-12-18
-      { name = "Chest - Major Intellect", item = 273560, src = "Mobalytics", web = { ["Intellect"] = 10 } },
+      { name = "Chest - Major Intellect", item = 273560, src = "Conquest Capped, Method, Mobalytics", spell = 20028, web = { ["Intellect"] = 10 } },
+      { name = "Chest - Greater Stats", src = "Conquest Capped, Method, Icy Veins", item = 273558, spell = 20025, web = { ["Stamina"] = 4, ["Intellect"] = 4, ["Spirit"] = 4 } },
+      { name = "Mystic Rugged Armor Kit", item = 252487, src = "Icy Veins", web = { ["Spell Power"] = 6, ["Bonus Armor"] = 40 } },
     },
     wrist = {
-      { name = "Bracer - Healing Power", src = "Icy Veins", item = 273575, spell = 23802, web = { ["Healing Power"] = 16 } }, -- Icy Veins 2026-12-18
+      { name = "Bracer - Healing Power", src = "Icy Veins, Conquest Capped, Method", item = 273575, spell = 23802, web = { ["Healing Power"] = 24, ["Spell Damage"] = 8 } },
+      { name = "Bracer - Lesser Healing Power", src = "Conquest Capped", spell = 1248498, web = { ["Healing Power"] = 16 } },
+      { name = "Bracer - Superior Intellect", src = "Method, Conquest Capped", spell = 1248661, web = { ["Intellect"] = 9 } },
     },
     hands = {
       { name = "Gloves - Healing Power", item = 273582, spell = 25079, src = "Icy Veins, Timesaver, Mobalytics", web = { ["Healing Power"] = 35, ["Spell Damage"] = 12 } },
@@ -127,20 +131,21 @@ DruidHelperEnchants = {
       { name = "Mystic Rugged Armor Kit", item = 252487, src = "Icy Veins", web = { ["Spell Power"] = 6, ["Bonus Armor"] = 40 } }, -- Icy Veins 2026-12-18
     },
     feet = {
-      { name = "Boots - Speed", src = "Icy Veins", spell = 1328948, web = {  } }, -- Icy Veins 2026-12-18
-      { name = "Mystic Rugged Armor Kit", item = 252487, src = "Icy Veins", web = { ["Spell Power"] = 6, ["Bonus Armor"] = 40 } }, -- Icy Veins 2026-12-18
-      { name = "Boots - Spirit", spell = 20024, src = "Timesaver", web = { ["Spirit"] = 5 } },
+      { name = "Boots - Spirit", spell = 20024, src = "Conquest Capped, Method, Timesaver", web = { ["Spirit"] = 5 } },
+      { name = "Boots - Speed", src = "Icy Veins, Conquest Capped, Method", spell = 1328948, web = {  } },
+      { name = "Boots - Greater Stamina", spell = 20020, src = "Method" },
+      { name = "Mystic Rugged Armor Kit", item = 252487, src = "Icy Veins", web = { ["Spell Power"] = 6, ["Bonus Armor"] = 40 } },
     },
     main = {
-      { name = "Enchant 2H Weapon - Mighty Healing Power", src = "Icy Veins", item = 273622, web = { ["Healing Power"] = 100, ["Spell Damage"] = 34 } }, -- Icy Veins, RankedBoost 2026-12-19
-      { name = "Enchant Weapon - Insight", src = "Icy Veins", item = 273627, web = {  } }, -- Icy Veins 2026-12-18
-      { name = "Enchant Weapon - Mighty Spirit", src = "Icy Veins", item = 273576, spell = 23803, web = { ["Spirit"] = 20 } }, -- Icy Veins 2026-12-18
+      { name = "Enchant 2H Weapon - Mighty Healing Power", src = "Icy Veins, Conquest Capped, Method", item = 273622, spell = 1248636, web = { ["Healing Power"] = 100, ["Spell Damage"] = 34 } },
+      { name = "Enchant Weapon - Insight", src = "Icy Veins, Conquest Capped, Method", item = 273627, spell = 1248757, web = {  } },
+      { name = "Enchant Weapon - Mighty Spirit", src = "Icy Veins, Conquest Capped", item = 273576, spell = 23803, web = { ["Spirit"] = 22 } },
       { name = "Enchant Weapon - Healing Power", spell = 22750, src = "RankedBoost (one-hand)", web = { ["Healing Power"] = 55, ["Spell Damage"] = 19 } },
     },
     off = {
-      { name = "Off-Hand - Excellent Spirit", spell = 1219578, spellName = "Enchant Off-Hand - Excellent Spirit", src = "Method" },
-      { name = "Off-Hand - Superior Intellect", spell = 1219577, spellName = "Enchant Off-Hand - Superior Intellect", src = "Method, RankedBoost", web = { ["Intellect"] = 9 } },
-      { name = "Off-Hand - Wisdom", src = "Timesaver" },
+      { name = "Off-Hand - Excellent Spirit", spell = 1219578, spellName = "Enchant Off-Hand - Excellent Spirit", src = "Method, Conquest Capped" },
+      { name = "Off-Hand - Wisdom", src = "Conquest Capped, Timesaver", spell = 1219579 },
+      { name = "Off-Hand - Superior Intellect", spell = 1219577, spellName = "Enchant Off-Hand - Superior Intellect", src = "RankedBoost (not on Method/CC resto lists)", web = { ["Intellect"] = 9 } },
     },
   },
 }
