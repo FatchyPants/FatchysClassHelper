@@ -214,12 +214,12 @@ GearExportQuests = {
   },
   {
     key = "kirtonos", title = "Kirtonos the Herald (Spectral Essence, Mirah's Song)", level = 55,
-    note = "The last quest gives Spectral Essence plus a choice: take Mirah's Song for Prot. Keep the Essence, the Ras Frostwhisper chain needs it.",
+    note = "The last quest gives Spectral Essence plus a choice: Mirah's Song (Prot weapon) or Penelope's Rose (Holy off hand). Keep the Essence, the Ras Frostwhisper chain needs it.",
     again = { text = "No other way found: the quest is a one-time reward." },
     steps = {
       { n = "Doctor Theolen Krastinov, the Butcher", ids = { 5382 }, pick = { text = "Eva Sarkhoff in Caer Darrow, Western Plaguelands (70.2, 73.8)", zone = "Western Plaguelands", x = 70.2, y = 73.8, npc = "Eva Sarkhoff" }, todo = "Scholomance: kill Doctor Theolen Krastinov, then lay the Sarkhoffs' remains to rest." },
       { n = "Krastinov's Bag of Horrors", ids = { 5515 }, pick = { text = "Eva Sarkhoff in Caer Darrow, Western Plaguelands (70.2, 73.8)", zone = "Western Plaguelands", x = 70.2, y = 73.8, npc = "Eva Sarkhoff" }, todo = "Scholomance: defeat Jandice Barov, bring Krastinov's Bag of Horrors back to Eva." },
-      { n = "Kirtonos the Herald", ids = { 5384 }, pick = { text = "Eva Sarkhoff in Caer Darrow, Western Plaguelands (70.2, 73.8)", zone = "Western Plaguelands", x = 70.2, y = 73.8, npc = "Eva Sarkhoff" }, todo = "Scholomance: pour the Blood of Innocents on the brazier on the porch, kill Kirtonos, return to Eva.", gives = { 13544, 15806 } },
+      { n = "Kirtonos the Herald", ids = { 5384 }, pick = { text = "Eva Sarkhoff in Caer Darrow, Western Plaguelands (70.2, 73.8)", zone = "Western Plaguelands", x = 70.2, y = 73.8, npc = "Eva Sarkhoff" }, todo = "Scholomance: pour the Blood of Innocents on the brazier on the porch, kill Kirtonos, return to Eva.", gives = { 13544, 15806, 15805 } },
     },
   },
   {
@@ -242,6 +242,21 @@ GearExportQuests = {
       { n = "Scarlet Diversions", ids = { 5096 }, pick = { text = "High Executor Derrington at the Bulwark, Tirisfal Glades (83, 69)", zone = "Tirisfal Glades", x = 83.0, y = 69.0, npc = "High Executor Derrington" }, todo = "Destroy the Scarlet command tent between Felstone Field and Dalson's Tears (Flame in a Bottle from the box at the Bulwark), plant the Scourge Banner. If not offered, do A Call to Arms: The Plaguelands! first." },
       { n = "All Along the Watchtowers", ids = { 5098 }, pick = { text = "High Executor Derrington at the Bulwark, Tirisfal Glades (83, 69)", zone = "Tirisfal Glades", x = 83.0, y = 69.0, npc = "High Executor Derrington" }, todo = "Mark the four Andorhal towers with the Beacon Torch, then return." },
       { n = "Alas, Andorhal", ids = { 105 }, pick = { text = "High Executor Derrington at the Bulwark, Tirisfal Glades (83, 69)", zone = "Tirisfal Glades", x = 83.0, y = 69.0, npc = "High Executor Derrington" }, todo = "Kill Araj the Summoner in Andorhal and bring Araj's Phylactery Shard back.", gives = { 17759 } },
+    },
+  },
+  {
+    key = "guardcaptain", title = "Job Opening: Guard Captain of Revantusk Village", faction = "Horde",
+    note = "Pick ONE reward: Rune of the Guard Captain (melee and tank lists) or Jewel of the Guard Captain (Holy list).",
+    again = { text = "No other way found: the quest is a one-time reward." },
+    steps = {
+      { n = "Job Opening: Guard Captain of Revantusk Village", ids = { 7862 }, pick = { text = "Revantusk Village, The Hinterlands (Horde)" }, todo = "Complete the quest at Revantusk Village and choose your reward.", gives = { 19120, 270225 } },
+    },
+  },
+  {
+    key = "deadliest", title = "Deadliest Catch (Bad Hat)",
+    again = { text = "No other way found: the quest is a one-time reward." },
+    steps = {
+      { n = "Deadliest Catch", ids = { 89015, 91611 }, pick = { text = "Azshara" }, todo = "Do the Deadliest Catch quest in Azshara and choose Bad Hat.", gives = { 260212 } },
     },
   },
 }

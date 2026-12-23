@@ -24,6 +24,8 @@ local mod = MODULES[class]
 FatchysClassHelper = { class = class, modules = MODULES }
 -- shared "app changes" shown at the top of every class's List changes view (newest 5 update days are kept)
 FatchysClassHelper.appChanges = {
+  "2026-12-23: Paladin gear, enchants and quest lists fully refreshed.",
+  "2026-12-23: Protection feet: Soulforge Sabatons now rank #4 (the Warboots are the Retribution boots).",
   "2026-12-22: The X button on the window now closes it in combat too (it used to need Esc).",
   "2026-12-22: Druid gear, enchants and talent builds refreshed.",
   "2026-12-22: Hunter gear, enchants and talent builds refreshed.",

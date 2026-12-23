@@ -4,13 +4,14 @@ if select(2, UnitClass("player")) ~= "PALADIN" and not FCH_PREVIEW then return e
 -- "web" = backup values looked up 2026-12-11 on WoW Forever pages (mostly Wowhead Forever). The addon uses them only
 -- when the game gives no number, and labels them "web value". "proc" = triggered effect, never counted as stats.
 GearExportEnchants = {
-  updated = "2026-12-19",
+  updated = "2026-12-23",
   prot = {
     head = {
       { name = "Arcanum of Protection", item = 18331, src = "Dire Maul (Conquest Capped)", web = { ["Dodge %"] = 1 } }, -- 2 sources 2026-12-13
       { name = "Arcanum of Focus", item = 18330, src = "Icy Veins", web = { ["Healing Power"] = 8, ["Spell Damage"] = 8 } }, -- 2 sources 2026-12-13
       { name = "Arcanum of Rapidity", item = 18329, src = "Method", web = { ["Haste %"] = 1 } }, -- 2 sources 2026-12-13
       { name = "Lesser Arcanum of Tenacity", src = "RankedBoost (tank option)", item = 11643, web = { ["Bonus Armor"] = 125 } }, -- 2 sources 2026-12-13
+      { name = "Lesser Arcanum of Voracity", item = 11646, src = "Icy Veins" }, -- 1 source 2026-12-23
     },
     neck = {
       { name = "Necklace - Deflection", item = 273634, src = "Icy Veins, Method", spell = 1249060, web = { ["Defense"] = 5 } }, -- 2 sources 2026-12-11
@@ -29,6 +30,7 @@ GearExportEnchants = {
       { name = "Chest - Greater Stats", item = 273558, src = "Icy Veins, Method", spell = 20025, web = { ["Stamina"] = 4, ["Strength"] = 4, ["Agility"] = 4, ["Intellect"] = 4, ["Spirit"] = 4 } }, -- 2 sources 2026-12-11
       { name = "Chest - Major Stamina", src = "Conquest Capped", spell = 20026, web = { ["Stamina"] = 10 } }, -- 2 sources 2026-12-12
       { name = "Mystic Rugged Armor Kit", item = 252487, src = "Icy Veins, Method (armor kit)", web = { ["Spell Power"] = 6, ["Bonus Armor"] = 40 } }, -- 2 sources 2026-12-11
+      { name = "Wild Leather Armor Kit", item = 279258, src = "Icy Veins (armor kit)" },
     },
     wrist = {
       { name = "Bracer - Superior Deflection", item = 273626, src = "Icy Veins, Method", spell = 1248665, web = { ["Defense"] = 9 } }, -- 2 sources 2026-12-11
@@ -39,15 +41,18 @@ GearExportEnchants = {
     hands = {
       { name = "Gloves - Holy Power", item = 273594, src = "Icy Veins, Method", spell = 1213622, web = { ["Holy Damage"] = 20 } }, -- 2 sources 2026-12-12
       { name = "Mystic Rugged Armor Kit", item = 252487, src = "Icy Veins, Method (armor kit)", web = { ["Spell Power"] = 6, ["Bonus Armor"] = 40 } }, -- 2 sources 2026-12-11
+      { name = "Wild Leather Armor Kit", item = 279258, src = "Icy Veins (armor kit)" },
     },
     legs = {
       { name = "Mystic Rugged Armor Kit", item = 252487, src = "Method (armor kit)", web = { ["Spell Power"] = 6, ["Bonus Armor"] = 40 } }, -- 2 sources 2026-12-11
+      { name = "Wild Leather Armor Kit", item = 279258, src = "Icy Veins (armor kit)" },
       { name = "Arcanum of Protection", item = 18331, src = "Conquest Capped", web = { ["Dodge %"] = 1 } }, -- 2 sources 2026-12-13
       { name = "Arcanum of Focus", item = 18330, src = "Icy Veins", web = { ["Healing Power"] = 8, ["Spell Damage"] = 8 } }, -- 2 sources 2026-12-13
       { name = "Arcanum of Rapidity", item = 18329, src = "Method", web = { ["Haste %"] = 1 } }, -- 2 sources 2026-12-13
     },
     feet = {
       { name = "Mystic Rugged Armor Kit", item = 252487, src = "Icy Veins (armor kit)", web = { ["Spell Power"] = 6, ["Bonus Armor"] = 40 } }, -- 2 sources 2026-12-11
+      { name = "Wild Leather Armor Kit", item = 279258, src = "Icy Veins (armor kit)" },
       { name = "Boots - Greater Stamina", src = "Method, Conquest Capped", spell = 20020, web = { ["Stamina"] = 7 } }, -- 2 sources 2026-12-12
       { name = "Boots - Greater Agility", src = "Method", spell = 20023, web = { ["Agility"] = 7 } }, -- 2 sources 2026-12-12
       { name = "Boots - Speed", src = "Wowhead (+8% run speed)", spell = 1328948 },
@@ -55,11 +60,12 @@ GearExportEnchants = {
     main = {
       { name = "Weapon - Crusader", item = 273566, src = "Icy Veins, Method", spell = 20034, proc = true },
       { name = "Weapon - Fiery", src = "Method (cheaper)", spell = 13898, spellName = "Enchant Weapon - Fiery Weapon", proc = true },
-      { name = "Weapon - Spell Power", src = "Conquest Capped", spell = 22749, web = { ["Spell Damage"] = 30 } }, -- 2 sources 2026-12-13
+      { name = "Weapon - Spell Power", src = "Conquest Capped, Icy Veins", item = 273570, spell = 22749, web = { ["Spell Damage"] = 30 } }, -- 2 sources 2026-12-13
     },
     off = {
       { name = "Shield - Lesser Block", item = 273513, src = "Icy Veins, Method", spell = 13689, web = { ["Block %"] = 2 } }, -- 2 sources 2026-12-13
       { name = "Shield - Greater Stamina", src = "Conquest Capped", spell = 20017, web = { ["Stamina"] = 9 } }, -- 2 sources 2026-12-12
+      { name = "Shield - Excellent Stamina", item = 273602, src = "Icy Veins" }, -- 1 source 2026-12-23
       { name = "Thorium Shield Spike", item = 12645, src = "Icy Veins", proc = true },
     },
   },
@@ -139,6 +145,7 @@ GearExportEnchants = {
     feet = {
       { name = "Mystic Rugged Armor Kit", item = 252487, src = "Icy Veins", web = { ["Bonus Armor"] = 40 } },
       { name = "Boots - Speed", src = "Icy Veins", item = 289559, web = {  } },
+      { name = "Boots - Greater Stamina", src = "Timesaver, Mobalytics", spell = 20020, web = { ["Stamina"] = 7 } }, -- 2 sources 2026-12-23
     },
     main = {
       { name = "Weapon - Healing Power", src = "Icy Veins, Method", item = 273571, spell = 22750, web = { ["Healing Power"] = 55, ["Spell Damage"] = 19 } },
