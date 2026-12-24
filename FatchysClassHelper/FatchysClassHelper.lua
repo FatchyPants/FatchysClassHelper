@@ -24,6 +24,9 @@ local mod = MODULES[class]
 FatchysClassHelper = { class = class, modules = MODULES }
 -- shared "app changes" shown at the top of every class's List changes view (newest 5 update days are kept)
 FatchysClassHelper.appChanges = {
+  "2026-12-23: Undermine Reals (and the \"Real gathered today\" marks on the Dungeons tab) now reset every day at 15:00 UTC, which is 8:00 AM in Arizona.",
+  "2026-12-23: Quests tab: new HELPFUL QUESTS section at the very bottom with the Onyxia Attunement Quest (Horde, Drakefire Amulet) and the Upper Blackrock Spire Key Quest (Seal of Ascension). Each is collapsible and ticks off as you finish each step.",
+  "2026-12-23: Fixed an error when you press Copy report and the game hides a stat number (it shows n/a for that line instead).",
   "2026-12-23: Paladin gear, enchants and quest lists fully refreshed.",
   "2026-12-23: Protection feet: Soulforge Sabatons now rank #4 (the Warboots are the Retribution boots).",
   "2026-12-22: The X button on the window now closes it in combat too (it used to need Esc).",

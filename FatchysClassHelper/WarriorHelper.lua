@@ -27,11 +27,20 @@ local function getTargets()
   return db.specTargets[spec]
 end
 
+-- the game hides some numbers in combat/instances ("secret values"): they cannot be compared or formatted by
+-- addons, so anything secret that comes back from a game call is treated as missing
+local isSecret = _G.issecretvalue or function() return false end
 local function try(fn, ...)
   if type(fn) ~= "function" then return nil end
   local ok, a, b, c, d, e, f = pcall(fn, ...)
-  if ok then return a, b, c, d, e, f end
-  return nil
+  if not ok then return nil end
+  if isSecret(a) then a = nil end
+  if isSecret(b) then b = nil end
+  if isSecret(c) then c = nil end
+  if isSecret(d) then d = nil end
+  if isSecret(e) then e = nil end
+  if isSecret(f) then f = nil end
+  return a, b, c, d, e, f
 end
 
 local function pct(v)
@@ -99,7 +108,7 @@ local function getDefense()
       if type(b) ~= "number" then return nil end
       return b + (m or 0)
     end)
-    if ok and type(v) == "number" and v > 0 then return v, "UnitDefenseSkill" end
+    if ok and type(v) == "number" and not isSecret(v) and v > 0 then return v, "UnitDefenseSkill" end
   end
   local base, mod = try(UnitDefense, "player")
   if base then return base + (mod or 0), "UnitDefense" end
@@ -1364,7 +1373,7 @@ local function readDefense()
     if type(b) ~= "number" then return nil end
     return b + (m or 0)
   end)
-  if ok and type(v) == "number" and v > 0 then return v end
+  if ok and type(v) == "number" and not isSecret(v) and v > 0 then return v end
   return nil
 end
 

@@ -7,7 +7,7 @@ if select(2, UnitClass("player")) ~= "WARRIOR" and not FCH_PREVIEW then return e
 -- A raid item looks like: { id = 12345, name = "Item", raid = true, size = 20, boss = "Boss", raidName = "Raid" }
 WarriorHelperData = {
   format = 1,
-  updated = "2026-12-21",
+  updated = "2026-12-24",
   talentPlan = {
     arms = "Arms: deep Arms to Mortal Strike with Fury support (Cruelty, Unbridled Wrath). Two-handed weapon.",
     fury = "Fury: Arms for Mortal Strike or Fury for Bloodthirst and Death Wish, dual wielding. Flurry, Cruelty, Dual Wield Specialization.",
@@ -38,7 +38,7 @@ WarriorHelperData = {
         { id = 22150, name = "Beads of Ogre Might", src = "Quest: Falrin's Vendetta" },
         { id = 19491, name = "Amulet of the Darkmoon", src = "Darkmoon Faire (Gelvas Grimegate)" },
         { id = 22340, name = "Pendant of Celerity", src = "Upper Blackrock Spire, Lord Valthalak" },
-        { id = 278271, name = "Seed of Unreason", raid = true, size = 20, boss = "Ancient of Decay", raidName = "Hyjal Summit" },
+        { id = 11933, name = "Imperial Jewel", src = "Blackrock Depths, Emperor Dagran Thaurissan" },
       },
       shoulder = {
         { id = 280903, name = "Shoulders of Glory", raid = true, size = 20, boss = "Kathris the Haunted (tier token, Loren Ravenlock)", raidName = "Hyjal Summit" },
@@ -50,7 +50,7 @@ WarriorHelperData = {
         { id = 272105, name = "Darkspear Pauldrons", src = "Darkspear Raiders, Exalted" },
         { id = 226858, name = "Spaulders of Heroism", src = "Tier 0.5 quests" },
         { id = 278660, name = "Twin Fang Mantle", raid = true, size = 10, boss = "Khalith the Dreadspinner", raidName = "Barrow Deeps" },
-        { id = 20212, name = "Defiler's Plate Spaulders", src = "The Defilers, Exalted (Rutherford Twing)" },
+        { id = 20517, name = "Razorsteel Shoulders", src = "Quest: Voodoo Feathers (Sunken Temple)" },
       },
       back = {
         { id = 278215, name = "Drape of the Black Thorn", raid = true, size = 20, boss = "Bandalar", raidName = "Hyjal Summit" },
@@ -66,7 +66,7 @@ WarriorHelperData = {
       },
       chest = {
         { id = 278509, name = "Vest of the Lightless Sky", raid = true, size = 20, boss = "Bandalar", raidName = "Hyjal Summit" },
-        { id = 278452, name = "Warplate of Burden", raid = true, size = 20, boss = "Hyjal Summit (boss not confirmed)", raidName = "Hyjal Summit" },
+        { id = 278452, name = "Warplate of Burden", raid = true, size = 20, boss = "Nythus the Dreambound (Dreambound Cache)", raidName = "Hyjal Summit" },
         { id = 280902, name = "Breastplate of Glory", raid = true, size = 20, boss = "The Wild King (tier token, Loren Ravenlock)", raidName = "Hyjal Summit" },
         { id = 252484, name = "Timbermaw Tunic", src = "Crafted (on the AH)" },
         { id = 279486, name = "Dynastic Breastplate", raid = true, size = 20, boss = "Ancient of Decay", raidName = "Hyjal Summit" },
@@ -91,6 +91,7 @@ WarriorHelperData = {
       hands = {
         { id = 278239, name = "Grips of Fading Life", raid = true, size = 20, boss = "Ancient of Decay", raidName = "Hyjal Summit" },
         { id = 278537, name = "Great-Horn Gauntlets", raid = true, size = 20, boss = "Sylvestris Dusksong", raidName = "Hyjal Summit" },
+        { id = 280899, name = "Gauntlets of Glory", raid = true, size = 10, boss = "Ravus and Darlissa (tier token, Loren Ravenlock)", raidName = "Barrow Deeps" },
         { id = 273945, name = "Gauntlets of Glory", src = "Blacksmithing (crafted, on the AH)" },
         { id = 15063, name = "Devilsaur Gauntlets", src = "Leatherworking (on the AH)" },
         { id = 272095, name = "Raider Gauntlets", src = "Darkspear Raiders, Exalted" },
@@ -98,7 +99,6 @@ WarriorHelperData = {
         { id = 13963, name = "Voone's Vice Grips", src = "Quest: Maxwell's Mission (Blackrock Spire)" },
         { id = 19049, name = "Timbermaw Brawlers", src = "Leatherworking (on the AH)" },
         { id = 18722, name = "Death Grips", src = "Stratholme, Magistrate Barthilas" },
-        { id = 13162, name = "Reiver Claws", src = "Lower Blackrock Spire, Overlord Wyrmthalak" },
       },
       waist = {
         { id = 278308, name = "Moonsplitter Cord", raid = true, size = 20, boss = "Anara Chillwind", raidName = "Hyjal Summit" },
@@ -114,7 +114,7 @@ WarriorHelperData = {
       },
       legs = {
         { id = 278486, name = "Mortal King Legguards", raid = true, size = 20, boss = "The Wild King", raidName = "Hyjal Summit" },
-        { id = 280901, name = "Legplates of Glory", raid = true, size = 20, boss = "Hyjal Summit (tier token, boss not confirmed)", raidName = "Hyjal Summit" },
+        { id = 280901, name = "Legplates of Glory", raid = true, size = 10, boss = "Sonya Darkhallow (tier token, Loren Ravenlock)", raidName = "Barrow Deeps" },
         { id = 22673, name = "Outrider's Chain Leggings", src = "Warsong Outriders, Exalted (Kelm Hargunth)" },
         { id = 15062, name = "Devilsaur Leggings", src = "Leatherworking (on the AH)" },
         { id = 22651, name = "Outrider's Plate Legguards", src = "Warsong Outriders, Exalted (Kelm Hargunth)" },
@@ -162,8 +162,8 @@ WarriorHelperData = {
         { id = 278217, name = "Wyr'raendor, the Rotcleaver", raid = true, size = 20, boss = "Ancient of Decay", raidName = "Hyjal Summit" },
         { id = 278478, name = "Temerabor, Greatsword of Reckoning", raid = true, size = 20, boss = "The Wild King", raidName = "Hyjal Summit" },
         { id = 647, name = "Destiny", src = "BoE world drop (on the AH)" },
-        { id = 279260, name = "Forest Defender's Axe", src = "Blacksmithing (300, Master Forge plan)" },
         { id = 272604, name = "Premier High Warlord's Greatsword", src = "Horde PvP Rank 14" },
+        { id = 279260, name = "Forest Defender's Axe", src = "Blacksmithing (300, Master Forge plan)" },
         { id = 12790, name = "Arcanite Champion", src = "Blacksmithing (crafted, on the AH)" },
         { id = 12784, name = "Arcanite Reaper", src = "Blacksmithing (crafted, on the AH)" },
         { id = 12592, name = "Blackblade of Shahram", src = "Upper Blackrock Spire, General Drakkisath" },
@@ -207,8 +207,8 @@ WarriorHelperData = {
         { id = 278933, name = "Riptide Pendant", raid = true, size = 10, boss = "Well of Sorrow", raidName = "Barrow Deeps" },
         { id = 22150, name = "Beads of Ogre Might", src = "Quest: Falrin's Vendetta" },
         { id = 19491, name = "Amulet of the Darkmoon", src = "Darkmoon Faire (Gelvas Grimegate)" },
-        { id = 22340, name = "Pendant of Celerity", src = "Upper Blackrock Spire, Lord Valthalak" },
         { id = 277202, name = "Artifact Seeker's Pendant", src = "Quest: Greater Friend of the Library" },
+        { id = 11933, name = "Imperial Jewel", src = "Blackrock Depths, Emperor Dagran Thaurissan" },
       },
       shoulder = {
         { id = 280903, name = "Shoulders of Glory", raid = true, size = 20, boss = "Kathris the Haunted (tier token, Loren Ravenlock)", raidName = "Hyjal Summit" },
@@ -220,7 +220,7 @@ WarriorHelperData = {
         { id = 272105, name = "Darkspear Pauldrons", src = "Darkspear Raiders, Exalted" },
         { id = 226858, name = "Spaulders of Heroism", src = "Tier 0.5 quests" },
         { id = 278660, name = "Twin Fang Mantle", raid = true, size = 10, boss = "Khalith the Dreadspinner", raidName = "Barrow Deeps" },
-        { id = 20212, name = "Defiler's Plate Spaulders", src = "The Defilers, Exalted (Rutherford Twing)" },
+        { id = 20517, name = "Razorsteel Shoulders", src = "Quest: Voodoo Feathers (Sunken Temple)" },
       },
       back = {
         { id = 278412, name = "Cloak of the Unerring", raid = true, size = 20, boss = "Tracker Stillwind", raidName = "Hyjal Summit" },
@@ -236,7 +236,7 @@ WarriorHelperData = {
       },
       chest = {
         { id = 278509, name = "Vest of the Lightless Sky", raid = true, size = 20, boss = "Bandalar", raidName = "Hyjal Summit" },
-        { id = 278452, name = "Warplate of Burden", raid = true, size = 20, boss = "Hyjal Summit (boss not confirmed)", raidName = "Hyjal Summit" },
+        { id = 278452, name = "Warplate of Burden", raid = true, size = 20, boss = "Nythus the Dreambound (Dreambound Cache)", raidName = "Hyjal Summit" },
         { id = 280902, name = "Breastplate of Glory", raid = true, size = 20, boss = "The Wild King (tier token, Loren Ravenlock)", raidName = "Hyjal Summit" },
         { id = 252484, name = "Timbermaw Tunic", src = "Crafted (on the AH)" },
         { id = 279486, name = "Dynastic Breastplate", raid = true, size = 20, boss = "Ancient of Decay", raidName = "Hyjal Summit" },
@@ -261,6 +261,7 @@ WarriorHelperData = {
       hands = {
         { id = 278537, name = "Great-Horn Gauntlets", raid = true, size = 20, boss = "Sylvestris Dusksong", raidName = "Hyjal Summit" },
         { id = 278239, name = "Grips of Fading Life", raid = true, size = 20, boss = "Ancient of Decay", raidName = "Hyjal Summit" },
+        { id = 280899, name = "Gauntlets of Glory", raid = true, size = 10, boss = "Ravus and Darlissa (tier token, Loren Ravenlock)", raidName = "Barrow Deeps" },
         { id = 273945, name = "Gauntlets of Glory", src = "Blacksmithing (crafted, on the AH)" },
         { id = 15063, name = "Devilsaur Gauntlets", src = "Leatherworking (on the AH)" },
         { id = 226861, name = "Gauntlets of Heroism", src = "Tier 0.5 quests" },
@@ -268,7 +269,6 @@ WarriorHelperData = {
         { id = 19049, name = "Timbermaw Brawlers", src = "Leatherworking (on the AH)" },
         { id = 18722, name = "Death Grips", src = "Stratholme, Magistrate Barthilas" },
         { id = 13963, name = "Voone's Vice Grips", src = "Quest: Maxwell's Mission (Blackrock Spire)" },
-        { id = 13162, name = "Reiver Claws", src = "Lower Blackrock Spire, Overlord Wyrmthalak" },
       },
       waist = {
         { id = 278308, name = "Moonsplitter Cord", raid = true, size = 20, boss = "Anara Chillwind", raidName = "Hyjal Summit" },
@@ -284,7 +284,7 @@ WarriorHelperData = {
       },
       legs = {
         { id = 278486, name = "Mortal King Legguards", raid = true, size = 20, boss = "The Wild King", raidName = "Hyjal Summit" },
-        { id = 280901, name = "Legplates of Glory", raid = true, size = 20, boss = "Hyjal Summit (tier token, boss not confirmed)", raidName = "Hyjal Summit" },
+        { id = 280901, name = "Legplates of Glory", raid = true, size = 10, boss = "Sonya Darkhallow (tier token, Loren Ravenlock)", raidName = "Barrow Deeps" },
         { id = 22673, name = "Outrider's Chain Leggings", src = "Warsong Outriders, Exalted (Kelm Hargunth)" },
         { id = 15062, name = "Devilsaur Leggings", src = "Leatherworking (on the AH)" },
         { id = 22651, name = "Outrider's Plate Legguards", src = "Warsong Outriders, Exalted (Kelm Hargunth)" },
@@ -380,6 +380,7 @@ WarriorHelperData = {
         { id = 22150, name = "Beads of Ogre Might", src = "Quest: Falrin's Vendetta" },
         { id = 19491, name = "Amulet of the Darkmoon", src = "Darkmoon Faire (Gelvas Grimegate)" },
         { id = 15411, name = "Mark of Fordring", src = "Quest: In Dreams (Western Plaguelands)" },
+        { id = 278538, name = "Oath of Elune", raid = true, size = 20, boss = "Anara Chillwind", raidName = "Hyjal Summit" },
       },
       shoulder = {
         { id = 280909, name = "Pauldrons of Glory", raid = true, size = 20, boss = "Kathris the Haunted (tier token, Loren Ravenlock)", raidName = "Hyjal Summit" },
@@ -390,6 +391,7 @@ WarriorHelperData = {
         { id = 16733, name = "Spaulders of Valor", src = "Upper Blackrock Spire, Warchief Rend Blackhand" },
         { id = 280903, name = "Shoulders of Glory", raid = true, size = 20, boss = "Kathris the Haunted (tier token, Loren Ravenlock)", raidName = "Hyjal Summit" },
         { id = 20212, name = "Defiler's Plate Spaulders", src = "The Defilers, Exalted (Rutherford Twing)" },
+        { id = 20517, name = "Razorsteel Shoulders", src = "Quest: Voodoo Feathers (Sunken Temple)" },
       },
       back = {
         { id = 18204, name = "Eskhandar's Pelt", raid = true, size = 10, boss = "Chillhowl", raidName = "Barrow Deeps" },
@@ -428,6 +430,7 @@ WarriorHelperData = {
         { id = 16735, name = "Bracers of Valor", src = "Lower Blackrock Spire, trash (BoE)" },
       },
       hands = {
+        { id = 280905, name = "Handguards of Glory", raid = true, size = 10, boss = "Ravus and Darlissa (tier token, Loren Ravenlock)", raidName = "Barrow Deeps" },
         { id = 273949, name = "Handguards of Glory", src = "Blacksmithing (crafted, on the AH)" },
         { id = 272095, name = "Raider Gauntlets", src = "Darkspear Raiders, Exalted" },
         { id = 226870, name = "Handguards of Heroism", src = "Tier 0.5 quests" },
@@ -437,7 +440,6 @@ WarriorHelperData = {
         { id = 12639, name = "Stronghold Gauntlets", src = "Blacksmithing (on the AH)" },
         { id = 14622, name = "Deathbone Gauntlets", src = "Scholomance, Alexei Barov / Theolen Krastinov", scholo = true },
         { id = 16737, name = "Gauntlets of Valor", src = "Stratholme, Ramstein the Gorger (BoE)" },
-        { id = 280086, name = "Octofinger Gauntlets", src = "Blackmaw Hold, Tunnelweb Matriarch" },
       },
       waist = {
         { id = 226866, name = "Waistguard of Heroism", src = "Tier 0.5 quests" },
@@ -450,6 +452,7 @@ WarriorHelperData = {
         { id = 20204, name = "Defiler's Plate Girdle", src = "The Defilers, Honored (Rutherford Twing)" },
       },
       legs = {
+        { id = 280907, name = "Legguards of Glory", raid = true, size = 10, boss = "Sonya Darkhallow (tier token, Loren Ravenlock)", raidName = "Barrow Deeps" },
         { id = 226868, name = "Legguards of Heroism", src = "Tier 0.5 quests" },
         { id = 278486, name = "Mortal King Legguards", raid = true, size = 20, boss = "The Wild King", raidName = "Hyjal Summit" },
         { id = 13498, name = "Handcrafted Mastersmith Leggings", src = "Upper Blackrock Spire, Goraluk Anvilcrack" },
@@ -458,7 +461,6 @@ WarriorHelperData = {
         { id = 22328, name = "Legplates of Vigilance", src = "Dire Maul, Tribute Run reward (Legplates of Vigilance)" },
         { id = 273948, name = "Legguards of Glory", src = "Blacksmithing (crafted, on the AH)" },
         { id = 14623, name = "Deathbone Legguards", src = "Scholomance, Alexei Barov / Theolen Krastinov", scholo = true },
-        { id = 12619, name = "Enchanted Thorium Leggings", src = "Blacksmithing (on the AH)" },
         { id = 16732, name = "Legplates of Valor", src = "Stratholme, Baron Rivendare" },
       },
       feet = {
@@ -499,6 +501,7 @@ WarriorHelperData = {
       },
       main = {
         { id = 12590, name = "Felstriker", src = "Upper Blackrock Spire, Warchief Rend Blackhand" },
+        { id = 280207, name = "Amalgamation Splitter", raid = true, size = 20, boss = "The Wild King", raidName = "Hyjal Summit" },
         { id = 11684, name = "Ironfoe", src = "Blackrock Depths, Emperor Dagran Thaurissan" },
         { id = 279259, name = "Ironwood Blade", src = "Crafted (on the AH)" },
         { id = 22384, name = "Persuader", src = "Blacksmithing (crafted, on the AH)" },
@@ -507,7 +510,6 @@ WarriorHelperData = {
         { id = 14555, name = "Alcor's Sunrazor", src = "World drop (BoE, on the AH)" },
         { id = 17705, name = "Thrash Blade", src = "Quest: Corruption of Earth and Seed (Desolace)" },
         { id = 278220, name = "Stormwraith's Talon", raid = true, size = 20, boss = "Sylvestris Dusksong", raidName = "Hyjal Summit" },
-        { id = 17068, name = "Deathbringer", raid = true, size = 40, boss = "Onyxia", raidName = "Onyxia's Lair" },
       },
       off = {
         { id = 278216, name = "Bulwark of Lost Seasons", raid = true, size = 20, boss = "Ancient of Decay", raidName = "Hyjal Summit" },
@@ -598,5 +600,11 @@ WarriorHelperData = {
     "2026-12-21: Prot: Ranged: added Crystalstring Hornbow, Precisely Calibrated Boomstick, Dragonslayer's Javelin (Mobalytics, Icy Veins, Conquest Capped)",
     "2026-12-21: Arms: Talents: added alternative build Arms 32/17/2 (wofwforever.com, MythicSim)",
     "2026-12-21: Prot: Talents: added raid build Protection 4/15/32 (wofwforever.com, Conquest Capped)",
+    "2026-12-24: Arms: Hands: added Gauntlets of Glory (tier token, Ravus and Darlissa); removed Reiver Claws | Neck: added Imperial Jewel; removed Seed of Unreason | Shoulder: added Razorsteel Shoulders; removed Defiler's Plate Spaulders (Mobalytics, Icy Veins, Method)",
+    "2026-12-24: Arms: Main Hand: moved Premier High Warlord's Greatsword up to #4 (Icy Veins raid BiS). Legs: Legplates of Glory token now Sonya Darkhallow, Barrow Deeps (Method, Icy Veins, Destructoid, RaidLoot)",
+    "2026-12-24: Fury: Hands: added Gauntlets of Glory (tier token, Ravus and Darlissa); removed Reiver Claws | Neck: added Imperial Jewel; removed Pendant of Celerity | Shoulder: added Razorsteel Shoulders; removed Defiler's Plate Spaulders (Mobalytics, Icy Veins, Method)",
+    "2026-12-24: Fury/Arms: Chest: Warplate of Burden source set to Nythus the Dreambound cache (Conquest Capped); Legs: Legplates of Glory source now Sonya Darkhallow",
+    "2026-12-24: Prot: Hands: added Handguards of Glory (tier token, Ravus and Darlissa) at #1; removed Octofinger Gauntlets | Legs: added Legguards of Glory (tier token, Sonya Darkhallow) at #1; removed Enchanted Thorium Leggings (Icy Veins, Conquest Capped, Method)",
+    "2026-12-24: Prot: Main Hand: added Amalgamation Splitter (#2); removed Deathbringer | Neck: added Oath of Elune | Shoulder: added Razorsteel Shoulders (Icy Veins, Conquest Capped)",
   },
 }

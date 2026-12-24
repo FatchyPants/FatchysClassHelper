@@ -116,7 +116,7 @@ function Q.build(faction)
           end
         end
       end
-      if #items > 0 then
+      if #items > 0 or chain.always then
         local started, nd = false, 0
         for i = 1, #chain.steps do
           if done[i] then nd = nd + 1 end
@@ -125,12 +125,15 @@ function Q.build(faction)
         local owned = 0
         for _, it in ipairs(items) do if it.owned then owned = owned + 1 end end
         out[#out + 1] = { chain = chain, items = items, done = done, active = active, current = current,
-          started = started, finished = current == nil or owned == #items, order = order }
+          started = started, finished = current == nil or (#items > 0 and owned == #items), order = order }
       end
     end
   end
   -- chains in progress first, then not started, then finished
   table.sort(out, function(x, y)
+    local bx, by = x.chain.bottom and 1 or 0, y.chain.bottom and 1 or 0   -- "bottom" chains always go last, in list order
+    if bx ~= by then return bx < by end
+    if bx == 1 then return x.order < y.order end
     local rx = x.finished and 3 or (x.started and 1 or 2)
     local ry = y.finished and 3 or (y.started and 1 or 2)
     if rx ~= ry then return rx < ry end
@@ -460,7 +463,9 @@ local function draw()
     -- summary cards: finished / in progress / not started
     local nDone, nProg, nNew = 0, 0, 0
     for _, c in ipairs(cards) do
-      if c.finished then nDone = nDone + 1 elseif c.started then nProg = nProg + 1 else nNew = nNew + 1 end
+      if c.chain.section then
+        -- helpful quests are not gear chains: keep them out of the totals
+      elseif c.finished then nDone = nDone + 1 elseif c.started then nProg = nProg + 1 else nNew = nNew + 1 end
     end
     local gap = 8
     local cw = math.floor((width - 2 * gap) / 3)
@@ -473,7 +478,16 @@ local function draw()
     local h3 = sum(3, "NOT STARTED", nNew, "8b93a7")
     y = math.max(h1, h2, h3) + 8
   end
-  for _, c in ipairs(cards) do y = drawCard(y, width, c, faction, level) end
+  local lastSection
+  for _, c in ipairs(cards) do
+    local sec = c.chain.section
+    if sec and sec ~= lastSection then
+      y = put(y + 8, width, "|cffffd100" .. string.upper(sec) .. "|r", { bg = { 0.13, 0.105, 0.04, 1 }, stripe = { 1, 0.82, 0 }, indent = 10 })
+      y = y + 4
+    end
+    lastSection = sec
+    y = drawCard(y, width, c, faction, level)
+  end
   if #cards == 0 then y = put(y, width, "No quest rewards in your dropdown lists right now.") end
   root:SetSize(width, y)
   return y

@@ -4,7 +4,7 @@ if select(2, UnitClass("player")) ~= "WARRIOR" and not FCH_PREVIEW then return e
 -- "web" = backup values from WoW Forever pages. The addon uses them only when the game gives no number, and labels them "web value". "proc" = triggered effect, never counted as stats.
 -- These first lists start from the Paladin / Priest tables (same Forever enchants) with caster or melee-only entries removed; the nightly update replaces them with class guides.
 WarriorHelperEnchants = {
-  updated = "2026-12-21",
+  updated = "2026-12-24",
   arms = {
     head = {
       { name = "Arcanum of Rapidity", item = 18329, src = "Icy Veins", web = { ["Haste %"] = 1 } }, -- 2 sources 2026-12-13
@@ -86,6 +86,7 @@ WarriorHelperEnchants = {
   prot = {
     head = {
       { name = "Arcanum of Protection", item = 18331, src = "Dire Maul (Conquest Capped)", web = { ["Dodge %"] = 1 } }, -- 2 sources 2026-12-13
+      { name = "Lesser Arcanum of Constitution", item = 11642, src = "Icy Veins, Mobalytics" }, -- 2 sources 2026-12-24
       { name = "Arcanum of Rapidity", item = 18329, src = "Method", web = { ["Haste %"] = 1 } }, -- 2 sources 2026-12-13
       { name = "Lesser Arcanum of Tenacity", src = "RankedBoost (tank option)", item = 11643, web = { ["Bonus Armor"] = 125 } }, -- 2 sources 2026-12-13
     },
@@ -119,6 +120,7 @@ WarriorHelperEnchants = {
     },
     legs = {
       { name = "Arcanum of Protection", item = 18331, src = "Conquest Capped", web = { ["Dodge %"] = 1 } }, -- 2 sources 2026-12-13
+      { name = "Lesser Arcanum of Constitution", item = 11642, src = "Icy Veins" }, -- 2026-12-24
       { name = "Arcanum of Rapidity", item = 18329, src = "Method", web = { ["Haste %"] = 1 } }, -- 2 sources 2026-12-13
     },
     feet = {
@@ -133,6 +135,7 @@ WarriorHelperEnchants = {
       { name = "Weapon - Agility", src = "Wowhead", spell = 23800 },
     },
     off = {
+      { name = "Shield - Excellent Stamina", item = 273602, src = "Icy Veins, Mobalytics" }, -- 2 sources 2026-12-24
       { name = "Shield - Lesser Block", item = 273513, src = "Icy Veins, Method", spell = 13689, web = { ["Block %"] = 2 } }, -- 2 sources 2026-12-13
       { name = "Shield - Greater Stamina", src = "Conquest Capped", spell = 20017, web = { ["Stamina"] = 9 } }, -- 2 sources 2026-12-12
       { name = "Thorium Shield Spike", item = 12645, src = "Icy Veins", proc = true },

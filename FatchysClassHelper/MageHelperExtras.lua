@@ -1038,18 +1038,25 @@ function G.realBosses(key)
   G.realBossCache[key] = out
   return out
 end
+-- next daily reset for the Americas: every day at 15:00 UTC (8:00 AM in Arizona, 7:00 AM Pacific in winter).
+-- time() counts seconds since 1970 UTC, so this does not depend on the computer's time zone or daylight saving.
+local function nextRealReset(now)
+  local day = now - (now % 86400)          -- 00:00 UTC today
+  local r = day + 15 * 3600
+  if r <= now then r = r + 86400 end
+  return r
+end
 function G.realsToday()
   local r = runsDB()
   local now = time()
   local rs = r.reals
   if not rs or not rs.resetAt or now >= rs.resetAt then
-    local left = GetQuestResetTime and tonumber(GetQuestResetTime())
-    if not left or left <= 0 then
-      local t = date("*t", now); t.hour, t.min, t.sec = 24, 0, 0
-      left = time(t) - now
-    end
-    rs = { resetAt = now + left, got = {} }
+    rs = { resetAt = nextRealReset(now), got = {}, rule = "15utc" }
     r.reals = rs
+  elseif rs.rule ~= "15utc" then
+    -- list saved under the old rule: keep what you already gathered, just move the reset to 15:00 UTC
+    rs.resetAt = nextRealReset(now)
+    rs.rule = "15utc"
   end
   return rs
 end
