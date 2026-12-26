@@ -3,7 +3,7 @@ if select(2, UnitClass("player")) ~= "WARLOCK" and not FCH_PREVIEW then return e
 -- Stats are read from the game first: "item" = item ID, "spell" = enchant spell ID (used only if its name matches).
 -- "web" = backup values from WoW Forever pages. The addon uses them only when the game gives no number, and labels them "web value". "proc" = triggered effect, never counted as stats.
 WarlockHelperEnchants = {
-  updated = "2026-12-21",
+  updated = "2026-12-26",
   affl = {
     head = {
       { name = "Arcanum of Focus", src = "Conquest Capped, Icy Veins", item = 18330, web = { ["Spell Damage"] = 8 } },
@@ -115,6 +115,7 @@ WarlockHelperEnchants = {
       { name = "Bracer - Superior Intellect", src = "Mobalytics, Method, Conquest Capped", spell = 1248661, web = { ["Intellect"] = 9 } },
     },
     hands = {
+      { name = "Gloves - Fire Power", src = "Timesaver (Destruction), MythicSim", spell = 25074, web = { ["Fire Damage"] = 20 } },
       { name = "Gloves - Shadow Power", src = "Method", spell = 25073, web = { ["Shadow Damage"] = 20 } },
       { name = "Gloves - Minor Haste", src = "Conquest Capped, Icy Veins", spell = 13948, web = { ["Haste %"] = 1 } },
       { name = "Mystic Rugged Armor Kit", src = "Conquest Capped, Icy Veins", item = 252487, web = { ["Spell Power"] = 6, ["Bonus Armor"] = 40 } },

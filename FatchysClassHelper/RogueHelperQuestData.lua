@@ -1,7 +1,7 @@
 if select(2, UnitClass("player")) ~= "ROGUE" and not FCH_PREVIEW then return end -- other classes skip this file (faster login, less memory)
 -- RogueHelperQuestData.lua : quest chains that reward items in the BiS dropdowns.
 -- A chain only shows if one of its reward items is in RogueHelperData.lua.
--- Quest IDs and order were collected from public WoW Forever / Classic databases on 2026-12-11 and 2026-12-12.
+-- Quest IDs and order were collected from public WoW Forever / Classic databases on 2026-12-11 and 2026-12-12; re-checked against Wowhead 2026-12-21 and 2026-12-25.
 -- Step fields: n=name, ids (or a / h for faction-specific ids), pick=where to get it, todo=what to do,
 --   zone/x/y/npc=waypoint to the pickup, gives=reward item ids, par=steps with the same par can be done in any order,
 --   opt=may not be offered (never blocks progress).
@@ -78,6 +78,50 @@ RogueHelperQuests = {
       { n = "Back to the Beginning", a = { 8997 }, h = { 8998 }, pick = BODLEY, todo = "Return to Deliana / Mokvar." },
       { n = "Saving the Best for Last", ids = ids({ 8999, 9014 }, { 84195, 84210 }, 97414, 97450), pick = QG,
         todo = "Bring your Shadowcraft Cap and Shadowcraft Tunic.", gives = { 226829, 226825 } },
+    },
+  },
+  {
+    key = "fordring", title = "In Dreams (Mark of Fordring)", level = 52,
+    again = { text = "No other way found: the quest is a one-time reward." },
+    steps = {
+      { n = "Demon Dogs", ids = { 5542 }, par = 1, pick = TIRION, todo = "First of three quests from Tirion; do all three." },
+      { n = "Blood Tinged Skies", ids = { 5543 }, par = 1, pick = TIRION, todo = "Second of Tirion's three quests." },
+      { n = "Carrion Grubbage", ids = { 5544 }, par = 1, pick = TIRION, todo = "Third of Tirion's three quests." },
+      { n = "Redemption", ids = { 5742 }, pick = TIRION, todo = "Listen to Tirion's story." },
+      { n = "Of Forgotten Memories", ids = { 5781 }, pick = TIRION, todo = "Recover Taelan's Hammer at the Undercroft." },
+      { n = "Of Lost Honor", ids = { 5845 }, pick = TIRION, todo = "Get the Symbol of Lost Honor from Northdale." },
+      { n = "Of Love and Family", ids = { 5846 }, pick = TIRION, todo = "Follow the quest to Caer Darrow." },
+      { n = "Of Love and Family (part 2)", ids = { 5848 }, pick = { text = "Caer Darrow (follow-up to the last step)" }, todo = "Follow the quest to Stratholme." },
+      { n = "Find Myranda", ids = { 5861 }, pick = TIRION, todo = "Find Myranda near Uther's Tomb, Western Plaguelands." },
+      { n = "Scarlet Subterfuge", ids = { 5862 }, pick = { text = "Myranda in Western Plaguelands" }, todo = "Do Myranda's task." },
+      { n = "In Dreams", ids = { 5944 }, pick = { text = "Myranda in Western Plaguelands" }, todo = "See Highlord Taelan Fordring in Hearthglen, escort him, then turn in to Tirion.", gives = { 15411 } },
+    },
+  },
+  {
+    key = "onyxia_h", title = "Head of Onyxia", faction = "Horde", level = 60,
+    note = "Choose ONE reward: the Onyxia Tooth Pendant is the rogue pick. You need Onyxia attunement (Drakefire Amulet) to get into the raid.",
+    again = { text = "No other way found: the Head of Onyxia reward is a one-time choice." },
+    steps = {
+      { n = "Victory for the Horde", ids = { 7490 }, pick = { text = "Right-click the Head of Onyxia after killing her" }, todo = "Take the head to Thrall in Orgrimmar." },
+      { n = "For All To See", ids = { 7491 }, pick = { text = "Thrall in Orgrimmar" }, todo = "See Overlord Runthak at the Orgrimmar gate and choose your reward.", gives = { 18404, 18403 } },
+    },
+  },
+  {
+    key = "kirtonos", title = "Kirtonos the Herald (Spectral Essence, Mirah's Song)", level = 55,
+    note = "The last quest gives Spectral Essence plus a choice: Mirah's Song is the rogue off-hand pick. Keep the Essence, the Ras Frostwhisper chain needs it.",
+    again = { text = "No other way found: the quest is a one-time reward." },
+    steps = {
+      { n = "Doctor Theolen Krastinov, the Butcher", ids = { 5382 }, pick = { text = "Eva Sarkhoff in Caer Darrow, Western Plaguelands (70.2, 73.8)", zone = "Western Plaguelands", x = 70.2, y = 73.8, npc = "Eva Sarkhoff" }, todo = "Scholomance: kill Doctor Theolen Krastinov, then lay the Sarkhoffs' remains to rest." },
+      { n = "Krastinov's Bag of Horrors", ids = { 5515 }, pick = { text = "Eva Sarkhoff in Caer Darrow, Western Plaguelands (70.2, 73.8)", zone = "Western Plaguelands", x = 70.2, y = 73.8, npc = "Eva Sarkhoff" }, todo = "Scholomance: defeat Jandice Barov, bring Krastinov's Bag of Horrors back to Eva." },
+      { n = "Kirtonos the Herald", ids = { 5384 }, pick = { text = "Eva Sarkhoff in Caer Darrow, Western Plaguelands (70.2, 73.8)", zone = "Western Plaguelands", x = 70.2, y = 73.8, npc = "Eva Sarkhoff" }, todo = "Scholomance: pour the Blood of Innocents on the brazier on the porch, kill Kirtonos, return to Eva.", gives = { 13544, 15806 } },
+    },
+  },
+  {
+    key = "guardcaptain", title = "Job Opening: Guard Captain of Revantusk Village", faction = "Horde",
+    note = "Pick ONE reward: Rune of the Guard Captain (rogue trinket) or Jewel of the Guard Captain (Holy list).",
+    again = { text = "No other way found: the quest is a one-time reward." },
+    steps = {
+      { n = "Job Opening: Guard Captain of Revantusk Village", ids = { 7862 }, pick = { text = "Revantusk Village, The Hinterlands (Horde)" }, todo = "Complete the quest at Revantusk Village and choose your reward.", gives = { 19120, 270225 } },
     },
   },
   {
