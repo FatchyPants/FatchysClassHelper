@@ -1,7 +1,7 @@
 if select(2, UnitClass("player")) ~= "SHAMAN" and not FCH_PREVIEW then return end -- other classes skip this file (faster login, less memory)
 -- ShamanHelperQuestData.lua : quest chains that reward items in the BiS dropdowns.
 -- A chain only shows if one of its reward items is in ShamanHelperData.lua.
--- Quest IDs and order were collected from public WoW Forever / Classic databases on 2026-12-11 and 2026-12-12.
+-- Quest IDs and order were collected from public WoW Forever / Classic databases on 2026-12-11 and 2026-12-12; re-verified against Wowhead Forever on 2026-12-27.
 -- Step fields: n=name, ids (or a / h for faction-specific ids), pick=where to get it, todo=what to do,
 --   zone/x/y/npc=waypoint to the pickup, gives=reward item ids, par=steps with the same par can be done in any order,
 --   opt=may not be offered (never blocks progress).
@@ -67,10 +67,10 @@ ShamanHelperQuests = {
       { n = "Bodley's Unfortunate Fate", ids = { 8960, 9032 }, pick = QG, todo = "Find Bodley in Burning Steppes with the Ghost Revealer." },
       { n = "Three Kings of Flame", ids = { 8961 }, pick = BODLEY, todo = "Embers from Incendius (BRD), Pyroguard Emberseer and the third flame, plus a Hallowed Brazier (120g from an Argent Dawn quartermaster, needs Honored)." },
       { n = "Components of Importance", ids = ids({ 8962, 8965 }), pick = BODLEY, todo = "Get Soul Ashes of the Banished from the ghosts on Purgation Isle (Hillsbrad Foothills)." },
-      { n = "Left Piece of Lord Valthalak's Amulet", ids = ids({ 8966, 8969 }), pick = BODLEY, todo = "Scholomance: summon Kormok with the Brazier of Beckoning and loot the Left Piece." },
+      { n = "The Left Piece of Lord Valthalak's Amulet", ids = ids({ 8966, 8969 }), pick = BODLEY, todo = "Scholomance: summon Kormok with the Brazier of Beckoning and loot the Left Piece." },
       { n = "I See Alcaz Island In Your Future...", ids = { 8970 }, pick = BODLEY, todo = "Follow the quest log to Alcaz Island business." },
       { n = "More Components of Importance", ids = ids({ 8985, 8988 }), pick = BODLEY, todo = "Shaman: get the Druidical Remains from Hive'Regal in Silithus, then follow the quest log." },
-      { n = "Right Piece of Lord Valthalak's Amulet", ids = ids({ 8989, 8992 }), pick = BODLEY, todo = "Lower Blackrock Spire: summon Mor Grayhoof and loot the Right Piece." },
+      { n = "The Right Piece of Lord Valthalak's Amulet", ids = ids({ 8989, 8992 }), pick = BODLEY, todo = "Lower Blackrock Spire: summon Mor Grayhoof and loot the Right Piece." },
       { n = "Final Preparations", ids = { 8994 }, pick = BODLEY, todo = "40 Blackrock Bracers and a Flask of Supreme Power." },
       { n = "Mea Culpa, Lord Valthalak", ids = { 8995 }, pick = BODLEY, todo = "Upper Blackrock Spire: summon and defeat Lord Valthalak." },
       { n = "Return to Bodley", ids = { 8996 }, pick = { text = "Lord Valthalak's encounter in Upper Blackrock Spire" }, todo = "Go back to Bodley in Burning Steppes." },
@@ -120,7 +120,7 @@ ShamanHelperQuests = {
       { n = "Of Love and Family (part 2)", ids = { 5848 }, pick = { text = "Caer Darrow (follow-up to the last step)" }, todo = "Follow the quest to Stratholme." },
       { n = "Find Myranda", ids = { 5861 }, pick = TIRION, todo = "Find Myranda near Uther's Tomb, Western Plaguelands." },
       { n = "Scarlet Subterfuge", ids = { 5862 }, pick = { text = "Myranda in Western Plaguelands" }, todo = "Do Myranda's task." },
-      { n = "In Dreams", ids = { 5944 }, pick = { text = "Myranda in Western Plaguelands" }, todo = "See Highlord Taelan Fordring in Hearthglen, escort him, then turn in to Tirion. You get ONE reward: Mark of Fordring (Enhancement) or Fordring's Seal (Restoration).", gives = { 15411, 16058 } },
+      { n = "In Dreams", ids = { 5944 }, pick = { text = "Myranda in Western Plaguelands" }, todo = "See Highlord Taelan Fordring in Hearthglen, escort him, then turn in to Tirion. You get ONE reward: Mark of Fordring (Enhancement), Fordring's Seal (Restoration) or Shroud of the Exile (cloak, Elemental and Restoration).", gives = { 15411, 16058, 15421 } },
     },
   },
   {
@@ -268,6 +268,21 @@ ShamanHelperQuests = {
       { n = "Scarlet Diversions", ids = { 5096 }, pick = { text = "High Executor Derrington at the Bulwark, Tirisfal Glades (83, 69)", zone = "Tirisfal Glades", x = 83.0, y = 69.0, npc = "High Executor Derrington" }, todo = "Destroy the Scarlet command tent between Felstone Field and Dalson's Tears (Flame in a Bottle from the box at the Bulwark), plant the Scourge Banner. If not offered, do A Call to Arms: The Plaguelands! first." },
       { n = "All Along the Watchtowers", ids = { 5098 }, pick = { text = "High Executor Derrington at the Bulwark, Tirisfal Glades (83, 69)", zone = "Tirisfal Glades", x = 83.0, y = 69.0, npc = "High Executor Derrington" }, todo = "Mark the four Andorhal towers with the Beacon Torch, then return." },
       { n = "Alas, Andorhal", ids = { 105 }, pick = { text = "High Executor Derrington at the Bulwark, Tirisfal Glades (83, 69)", zone = "Tirisfal Glades", x = 83.0, y = 69.0, npc = "High Executor Derrington" }, todo = "Kill Araj the Summoner in Andorhal and bring Araj's Phylactery Shard back.", gives = { 17759 } },
+    },
+  },
+  {
+    key = "guard_captain", title = "Guard Captain of Revantusk (Jewel)", faction = "Horde", level = 46,
+    again = { text = "No other way found: the quest is a one-time reward." },
+    steps = {
+      { n = "Job Opening: Guard Captain of Revantusk Village", ids = { 7862 }, pick = { text = "Call to Arms! board in The Hinterlands, turn in to Primal Torntusk" }, todo = "Kill the Vilebranch trolls listed in the quest.", gives = { 270225 } },
+    },
+  },
+  {
+    key = "deadliest", title = "Deadliest Catch (Bad Hat)", faction = "Horde", level = 50,
+    again = { text = "No other way found: the quest is a one-time reward." },
+    steps = {
+      { n = "Winter Frontier Fishery", ids = { 91610 }, pick = { text = "Kurll at Valormok in Azshara" }, todo = "Do the first fishery quest." },
+      { n = "Deadliest Catch", ids = { 91611 }, pick = { text = "Kurll at Valormok in Azshara" }, todo = "Bring a Mammoth Shark Steak (group recommended). Choose Bad Hat.", gives = { 260212 } },
     },
   },
   {

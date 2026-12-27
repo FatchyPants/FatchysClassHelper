@@ -24,6 +24,7 @@ local mod = MODULES[class]
 FatchysClassHelper = { class = class, modules = MODULES }
 -- shared "app changes" shown at the top of every class's List changes view (newest 5 update days are kept)
 FatchysClassHelper.appChanges = {
+  "2026-12-27: Shaman gear, enchant and quest lists refreshed, and raid loot updated for Barrow Deeps and Hyjal for every class.",
   "2026-12-26: Rogue and Warlock gear, enchant and quest lists refreshed from this week's full update.",
   "2026-12-23: Undermine Reals (and the \"Real gathered today\" marks on the Dungeons tab) now reset every day at 15:00 UTC, which is 8:00 AM in Arizona.",
   "2026-12-23: Quests tab: new HELPFUL QUESTS section at the very bottom with the Onyxia Attunement Quest (Horde, Drakefire Amulet) and the Upper Blackrock Spire Key Quest (Seal of Ascension). Each is collapsible and ticks off as you finish each step.",
