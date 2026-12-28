@@ -7,7 +7,7 @@ if select(2, UnitClass("player")) ~= "HUNTER" and not FCH_PREVIEW then return en
 -- A raid item looks like: { id = 12345, name = "Item", raid = true, size = 20, boss = "Boss", raidName = "Raid" }
 HunterHelperData = {
   format = 1,
-  updated = "2026-12-22",
+  updated = "2026-12-28",
   talentPlan = {
     bm = "Beast Mastery: deep Beast Mastery (Bestial Wrath, Frenzy, Ferocity) with Marksmanship support. Hit cap 8%, then Agility and crit.",
     mm = "Marksmanship: deep Marksmanship (Aimed Shot, Trueshot Aura, Mortal Shots) with Beast Mastery or Survival support. Hit cap 8%, then Agility and crit.",
@@ -85,8 +85,8 @@ HunterHelperData = {
         { id = 278321, name = "Snowdrift Bindings", raid = true, size = 20, boss = "Elder Minderel", raidName = "Hyjal Summit" },
         { id = 226885, name = "Beastmaster's Bindings", src = "Tier 0.5 quests" },
         { id = 18375, name = "Bracers of the Eclipse", src = "Dire Maul - Prince Tortheldrin" },
+        { id = 18296, name = "Marksman Bands", src = "Dire Maul - trash drop" },
         { id = 270125, name = "Satyrhide Armbands", src = "Quest - Lethtendris's Web" },
-        { id = 19687, name = "Primal Batskin Bracers", src = "Leatherworking (crafted)" },
       },
       hands = {
         { id = 278205, name = "Longwatch Handguards", raid = true, size = 20, boss = "Bandalar", raidName = "Hyjal Summit" },
@@ -258,8 +258,8 @@ HunterHelperData = {
         { id = 279494, name = "Vambraces of Echoing Stone", raid = true, size = 10, boss = "Amethrax", raidName = "Barrow Deeps" },
         { id = 226885, name = "Beastmaster's Bindings", src = "Tier 0.5 quests" },
         { id = 18375, name = "Bracers of the Eclipse", src = "Dire Maul - Prince Tortheldrin" },
+        { id = 18296, name = "Marksman Bands", src = "Dire Maul - trash drop" },
         { id = 270125, name = "Satyrhide Armbands", src = "Quest - Lethtendris's Web" },
-        { id = 19687, name = "Primal Batskin Bracers", src = "Leatherworking (crafted)" },
       },
       hands = {
         { id = 278205, name = "Longwatch Handguards", raid = true, size = 20, boss = "Bandalar", raidName = "Hyjal Summit" },
@@ -325,6 +325,7 @@ HunterHelperData = {
         { id = 13965, name = "Blackhand's Breadth", src = "Quest: For The Horde! (Upper Blackrock Spire)" },
         { id = 278939, name = "The Hanging Thread", raid = true, size = 10, boss = "Khalith the Dreadspinner", raidName = "Barrow Deeps" },
         { id = 280065, name = "Behemoth Bones", src = "Blackmaw Hold, Blackmaw Behemoth" },
+        { id = 278975, name = "Inverted Stopwatch", raid = true, size = 10, boss = "Del'lynar Songwood", raidName = "Barrow Deeps" },
         { id = 18537, name = "Counterattack Lodestone", src = "Dire Maul - Tribute" },
         { id = 18473, name = "Royal Seal of Eldre'Thalas", src = "Quest - The Greatest Race of Hunters" },
         { id = 18370, name = "Vigilance Charm", src = "Dire Maul - Immol'thar" },
@@ -332,6 +333,7 @@ HunterHelperData = {
       },
       main = {
         { id = 278669, name = "Blackmaw Chopper", raid = true, size = 10, boss = "Elder Tangleclaw", raidName = "Barrow Deeps" },
+        { id = 278614, name = "Strataspike", raid = true, size = 10, boss = "Amethrax", raidName = "Barrow Deeps" },
         { id = 17068, name = "Deathbringer", raid = true, size = 40, boss = "Onyxia", raidName = "Onyxia's Lair" },
         { id = 278224, name = "Yjn'raathma, Sword of the Still Wind", raid = true, size = 20, boss = "Tracker Stillwind", raidName = "Hyjal Summit" },
         { id = 278227, name = "Dreadmire Hatchet", raid = true, size = 20, boss = "Old Gloomlurker", raidName = "Hyjal Summit" },
@@ -340,7 +342,6 @@ HunterHelperData = {
         { id = 279910, name = "Beastslayer's Trident", src = "Quest - The Dark Crystal (Shaper's Terrace)" },
         { id = 22314, name = "Huntsman's Harpoon", src = "Dire Maul - Isalien" },
         { id = 18520, name = "Barbarous Blade", src = "Dire Maul - King Gordok" },
-        { id = 278218, name = "Rumination", raid = true, size = 20, boss = "Time-Lost Battalion", raidName = "Hyjal Summit" },
       },
       off = {
         { id = 280207, name = "Amalgamation Splitter", raid = true, size = 20, boss = "The Wild King", raidName = "Hyjal Summit" },
@@ -352,6 +353,7 @@ HunterHelperData = {
       ranged = {
         { id = 278219, name = "Featherstorm Longbow", raid = true, size = 20, boss = "Sylvestris Dusksong", raidName = "Hyjal Summit" },
         { id = 278666, name = "Crystalstring Hornbow", raid = true, size = 10, boss = "Chillhowl", raidName = "Barrow Deeps" },
+        { id = 278957, name = "Buriza-Do Kyanon", raid = true, size = 10, boss = "Sonya Darkhallow", raidName = "Barrow Deeps" },
         { id = 279273, name = "Hyper Deluxe Sniper Rifle Mk XVII", src = "Engineering (crafted)" },
         { id = 19107, name = "Bloodseeker", src = "Quest: Korrak (Alterac Valley)" },
         { id = 18680, name = "Ancient Bone Bow", src = "Scholomance - Instructor Malicia", scholo = true },
@@ -359,7 +361,6 @@ HunterHelperData = {
         { id = 19558, name = "Outrider's Bow", src = "Vendor - Kelm Hargunth" },
         { id = 280020, name = "Deep Jungle Rifle", src = "The Shaper's Terrace - Thunderhoof" },
         { id = 13023, name = "Eaglehorn Long Bow", src = "World drop (Mushgog, Feralas)" },
-        { id = 2099, name = "Dwarven Hand Cannon", src = "World drop" },
       },
     },
     sv = {
@@ -401,12 +402,12 @@ HunterHelperData = {
       },
       back = {
         { id = 278259, name = "Phantom Commander Cloak", raid = true, size = 20, boss = "Time-Lost Battalion", raidName = "Hyjal Summit" },
+        { id = 278962, name = "Omenfur Pelt", raid = true, size = 10, boss = "Elder Tangleclaw", raidName = "Barrow Deeps" },
         { id = 278215, name = "Drape of the Black Thorn", raid = true, size = 20, boss = "Bandalar", raidName = "Hyjal Summit" },
         { id = 278446, name = "Cloak of the Verdant Conclave", raid = true, size = 20, boss = "Council of Thorns", raidName = "Hyjal Summit" },
         { id = 13340, name = "Cape of the Black Baron", src = "Stratholme, Baron Rivendare" },
         { id = 278514, name = "Shroud of Bygone Thrones", raid = true, size = 20, boss = "Old Gloomlurker", raidName = "Hyjal Summit" },
         { id = 18204, name = "Eskhandar's Pelt", raid = true, size = 10, boss = "Chillhowl", raidName = "Barrow Deeps" },
-        { id = 278962, name = "Omenfur Pelt", raid = true, size = 10, boss = "Elder Tangleclaw", raidName = "Barrow Deeps" },
         { id = 272414, name = "Howler's Furs", src = "Vendor - Pix Xizzix" },
         { id = 18511, name = "Shifting Cloak", src = "Leatherworking (crafted)" },
         { id = 22269, name = "Shadow Prowler's Cloak", src = "Blackrock Spire - General Drakkisath" },
@@ -525,6 +526,7 @@ HunterHelperData = {
       ranged = {
         { id = 278219, name = "Featherstorm Longbow", raid = true, size = 20, boss = "Sylvestris Dusksong", raidName = "Hyjal Summit" },
         { id = 278666, name = "Crystalstring Hornbow", raid = true, size = 10, boss = "Chillhowl", raidName = "Barrow Deeps" },
+        { id = 278957, name = "Buriza-Do Kyanon", raid = true, size = 10, boss = "Sonya Darkhallow", raidName = "Barrow Deeps" },
         { id = 279273, name = "Hyper Deluxe Sniper Rifle Mk XVII", src = "Engineering (crafted)" },
         { id = 2099, name = "Dwarven Hand Cannon", src = "World drop" },
         { id = 280020, name = "Deep Jungle Rifle", src = "The Shaper's Terrace - Thunderhoof" },
@@ -532,7 +534,6 @@ HunterHelperData = {
         { id = 13023, name = "Eaglehorn Long Bow", src = "World drop (Mushgog, Feralas)" },
         { id = 19107, name = "Bloodseeker", src = "Quest: Korrak (Alterac Valley)" },
         { id = 13040, name = "Heartseeking Crossbow", src = "World drop (Lord Kazzak)" },
-        { id = 18738, name = "Carapace Spine Crossbow", src = "Stratholme - Nerub'enkan" },
       },
     },
   },
@@ -577,5 +578,8 @@ HunterHelperData = {
     "2026-12-22: All specs: Ring: added Band of Fallen Ambition, Warden's Signet of Ferocity (Watchers rep); removed Amalgam's Band and 1-2 low picks (Conquest Capped, Timesaver, Leprestore)",
     "2026-12-22: All specs: Ranged: added Hyper Deluxe Sniper Rifle Mk XVII, removed Riphook (BM), Xorothian Firestick (MM), Flawless Arcanite Rifle (SV) (RankedBoost, Leprestore, MetaForge)",
     "2026-12-22: Survival: Ranged: Featherstorm Longbow to #1 (Icy Veins, Conquest Capped). New talent builds: MM 5/41/5, SV 0/20/31 (Mobalytics)",
+    "2026-12-28: Marksmanship: Main Hand: added Strataspike, removed Rumination. Ranged: added Buriza-Do Kyanon, removed Dwarven Hand Cannon. Trinket: added Inverted Stopwatch (Conquest Capped, Warperia)",
+    "2026-12-28: Survival: Back: Omenfur Pelt up to #2. Ranged: added Buriza-Do Kyanon, removed Carapace Spine Crossbow (Conquest Capped, wowtbc.gg)",
+    "2026-12-28: Beast Mastery, Marksmanship: Wrist: added Marksman Bands, removed Primal Batskin Bracers (Leprestore, sixtysim)",
   },
 }
