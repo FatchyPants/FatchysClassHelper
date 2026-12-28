@@ -3463,7 +3463,6 @@ refresh = function()
       do
         local cr, cg, cb, ct
         if r.equippedTarget then cr, cg, cb, ct = 0.2, 0.85, 0.3, "ON YOUR TARGET"
-        elseif listRank then cr, cg, cb, ct = 0.64, 0.21, 0.93, "BiS #" .. listRank
         elseif r.targetID then cr, cg, cb, ct = 0.9, 0.72, 0.25, "TARGET NOT WORN" end
         if ct and viewMode == "gear" then
           setColor(r.chip, cr * 0.28, cg * 0.28, cb * 0.28, 1); r.chip:Show()
