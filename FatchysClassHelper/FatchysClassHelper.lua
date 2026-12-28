@@ -24,6 +24,9 @@ local mod = MODULES[class]
 FatchysClassHelper = { class = class, modules = MODULES }
 -- shared "app changes" shown at the top of every class's List changes view (newest 5 update days are kept)
 FatchysClassHelper.appChanges = {
+  "2026-12-27: Overhaul of the look: Gear tab has four big summary cards; the Stats tab tank checks are three cards with progress bars; Quests opens with a DO THIS NEXT box; Talents opens with a card for each spec; Dungeons and Raids list the places that drop your target items first, with those items shown under the name.",
+  "2026-12-27: Gear tab redesign: no more \"Upgrade\" labels (your target is your goal, so the addon no longer judges it). Slots show \"Not equipped yet\", every slot with a target has a Compare button that shows exactly what you would gain and lose, and the headings and summary line use plainer words.",
+  "2026-12-27: Stats tab: the tank checks are now titled \"Can you tank raids with this gear?\" and each line says how much you need, how much you have, and what it means in plain words.",
   "2026-12-27: Stats tab, Raid Readiness (tank specs): short notes now explain that Defense is the one that matters most, Crush-proof is not realistically reachable, and Melee hit is only a bonus.",
   "2026-12-27: Stats tab, Still Needed list: each piece now shows the enchant you chose, \"enchantment not chosen\", or that the piece cannot be fit with a kit or enchant.",
   "2026-12-27: Every class now has tonight's Stats tab changes: the two colored sections (worn gear plus current enchants, then target gear plus selected enchants), the enchant-counting fix, triggered-effect descriptions, the Ranged row fix, and filled-in enchant stats (Boots - Speed, Major Intellect).",

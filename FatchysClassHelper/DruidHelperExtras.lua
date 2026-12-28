@@ -533,7 +533,25 @@ local function renderTalents(parent, width)
   local cB = { math.floor(W * 0.42), math.floor(W * 0.70) }
   local ROW = 18
   local y = 6
-  put(parent, X0, y, MUTED .. "Each spec has its own box: your talents next to the two recommended builds, top of the tree to the bottom.  OK = you have it,  low = fewer ranks than the build,  missing = not taken.|r", W); y = y + 22
+  put(parent, X0, y, MUTED .. "Your talents next to the recommended builds, one box per spec. OK = you have it, low = fewer ranks than the build, missing = not taken yet.|r", W); y = y + 22
+  do
+    local cw = math.floor((W - 16) / 3)
+    local nm = { prot = "PROTECTION", ret = "RETRIBUTION", holy = "HOLY" }
+    for i, sk in ipairs({ "balance", "feral", "resto" }) do
+      local bl0 = builds()[sk] or {}
+      local sn = snaps[sk]
+      local pts = 0
+      if sn and sn.t then for _, rm in pairs(sn.t) do pts = pts + (tonumber(tostring(rm):match("^(%d+)/")) or 0) end end
+      local act = db.talentsActive == sk
+      local cx = X0 + (i - 1) * (cw + 8)
+      rect(parent, cx, y, cw, 58, 0.115, 0.135, 0.19, 1)
+      rect(parent, cx, y, cw, 3, act and 0.94 or 0.30, act and 0.75 or 0.32, act and 0.25 or 0.38, 1)
+      put(parent, cx + 10, y + 9, (act and GOLD or MUTED) .. (nm[sk] or string.upper((G.SPECNAME and G.SPECNAME[sk]) or sk)) .. (act and "   (active now)" or "") .. "|r", cw - 20)
+      put(parent, cx + 10, y + 25, TXT .. (sn and (pts .. " points placed") or "not seen yet") .. "|r", cw - 20)
+      put(parent, cx + 10, y + 41, MUTED .. "Build: " .. (bl0[1] and bl0[1].title or "none") .. "|r", cw - 20)
+    end
+    y = y + 68
+  end
   if not map then
     put(parent, X0, y, ORANGE .. "Tree positions could not be read yet, so talents are listed in plain order. Reopen the window after the game finishes loading.|r", W); y = y + 20
   end
@@ -601,7 +619,7 @@ local function renderTalents(parent, width)
       if not mine then head = MUTED .. "Switch to this spec once so the addon can see your talents and show your next point.|r"
       elseif nextIdx then
         local st = ord[nextIdx]
-        head = GOLD .. "NEXT POINT|r   " .. TXT .. st[2] .. " " .. st[3] .. "/" .. st[4] .. "|r   " .. MUTED .. "(level " .. st[1] .. ")|r"
+        head = GOLD .. "YOUR NEXT POINT|r   " .. TXT .. st[2] .. " " .. st[3] .. "/" .. st[4] .. "|r   " .. MUTED .. "(level " .. st[1] .. ")|r"
       else head = GREEN .. "Every point of this build is spent.|r" end
       put(parent, X0 + 8, y + 4, head, W - 16)
       y = y + 24
@@ -991,6 +1009,32 @@ local function renderLoot(parent, width, cfg)
   for k, e in pairs(r.extra) do if (e.raid and true or false) == cfg.raid then names[#names + 1] = k end end
   table.sort(names)
   for _, k in ipairs(names) do rl[#rl + 1] = { key = k, name = r.extra[k].name or k } end
+  local wantedSet = {}
+  pcall(function()
+    local sp = G.getSpec and G.getSpec()
+    local tg = (DB().specTargets and DB().specTargets[sp]) or {}
+    local worn = {}
+    for slot = 1, 19 do
+      local wid = GetInventoryItemID and GetInventoryItemID("player", slot)
+      if wid then worn[wid] = true end
+    end
+    for _, tid in pairs(tg) do if type(tid) == "number" and not worn[tid] then wantedSet[tid] = true end end
+  end)
+  local wantedBy, wantTotal, wantPlaces = {}, 0, 0
+  for _, d in ipairs(rl) do
+    local wl = { n = 0, list = {} }
+    local okB, bl = pcall(raidBosses, d)
+    if okB and type(bl) == "table" then
+      for _, bo in ipairs(bl) do
+        for _, it in ipairs(bo.items or {}) do
+          if wantedSet[it[1]] then wl.n = wl.n + 1; wl.list[#wl.list + 1] = { it[1], it[2], bo.n } end
+        end
+      end
+    end
+    wantedBy[d.key] = wl
+    wantTotal = wantTotal + wl.n
+    if wl.n > 0 then wantPlaces = wantPlaces + 1 end
+  end
   local total, most = 0, 1
   for _, d in ipairs(rl) do
     local n = tonumber(r.counts[d.key]) or 0
@@ -1020,11 +1064,33 @@ local function renderLoot(parent, width, cfg)
   do
     local gap = 12
     local cw = math.floor((width - 40 - gap * 2) / 3)
-    local cards = {
-      { cfg.totalLabel == "all raid runs" and "TOTAL RAID RUNS" or "TOTAL DUNGEON RUNS", "|cffffffff" .. total .. "|r" },
-      { "MOST RUN", (bestN > 0 and "|cffe5b94a" or MUTED) .. bestName .. "|r" },
-      { "LAST RUN", "|cffffffff" .. (lastRun or "none yet") .. "|r" },
-    }
+    local wantTxt = wantTotal > 0 and ("|cff5fd068" .. wantTotal .. (wantTotal == 1 and " item" or " items") .. "|r |cffb8bccbin " .. wantPlaces .. (cfg.raid and (wantPlaces == 1 and " raid" or " raids") or (wantPlaces == 1 and " dungeon" or " dungeons")) .. "|r") or (MUTED .. "none of your targets drop here|r")
+    local cards
+    if cfg.raid then
+      cards = {
+        { "ITEMS YOU WANT HERE", wantTxt },
+        { "MOST RUN", (bestN > 0 and "|cffe5b94a" or MUTED) .. bestName .. "|r" },
+        { "TOTAL RAID RUNS", "|cffffffff" .. total .. "|r" },
+      }
+    else
+      local realTot, realGot = 0, 0
+      pcall(function()
+        local gotAll = G.realsToday().got
+        for _, d in ipairs(rl) do
+          local lst = G.realBosses(d.key)
+          realTot = realTot + #lst
+          local gm = gotAll[d.key] or {}
+          for _, bn in ipairs(lst) do if gm[bn] then realGot = realGot + 1 end end
+        end
+      end)
+      local secs = math.max(0, (G.realsToday().resetAt or 0) - time())
+      local rtxt = "|cffffffff" .. realGot .. " gathered|r |cff8b93a7(resets in " .. math.floor(secs / 3600) .. "h " .. math.floor((secs % 3600) / 60) .. "m)|r"
+      cards = {
+        { "UNDERMINE REALS TODAY", rtxt },
+        { "ITEMS YOU WANT HERE", wantTxt },
+        { "TOTAL DUNGEON RUNS", "|cffffffff" .. total .. "|r" },
+      }
+    end
     for i, c in ipairs(cards) do
       local cx = 10 + (i - 1) * (cw + gap)
       rect(parent, cx, y, cw, 58, 0.15, 0.18, 0.25, 1)
@@ -1043,6 +1109,12 @@ local function renderLoot(parent, width, cfg)
     if not (d.hideZero and (tonumber(r.counts[d.key]) or 0) == 0) then shownList[#shownList + 1] = d end
   end
   rl = shownList
+  for i, d in ipairs(rl) do d._i = i end
+  table.sort(rl, function(a, b)
+    local wa, wb = (wantedBy[a.key] and wantedBy[a.key].n) or 0, (wantedBy[b.key] and wantedBy[b.key].n) or 0
+    if wa ~= wb then return wa > wb end
+    return a._i < b._i
+  end)
   pcall(function() if DruidHelperQuestUI and DruidHelperQuestUI.listedItems then listed = DruidHelperQuestUI.listedItems() end end)
   local w = width - 40
   local colW = math.floor((w - 24) / 2)
@@ -1084,6 +1156,20 @@ local function renderLoot(parent, width, cfg)
     local key = d.key
     hb:SetScript("OnClick", function() open[key] = not open[key] or nil; if G.refresh then pcall(G.refresh) end end)
     y = y + 38
+    do
+      local wl = wantedBy[d.key]
+      if wl and wl.n > 0 then
+        local names = {}
+        for i, it in ipairs(wl.list) do
+          if i > 3 then break end
+          local nmI = itemInfoOf(it[1]) or it[2] or ("item " .. it[1])
+          names[#names + 1] = nmI .. " |cff8b93a7(" .. tostring(it[3]) .. ")|r"
+        end
+        local more = wl.n > 3 and ("  |cff8b93a7+" .. (wl.n - 3) .. " more|r") or ""
+        put(parent, 30, y, "|cff5fd068" .. wl.n .. (wl.n == 1 and " item" or " items") .. " you want:|r  " .. table.concat(names, ", ") .. more, w - 50)
+        y = y + 22
+      end
+    end
     if isOpen then
       local bosses, fromLists = raidBosses(d)
       if #bosses == 0 then
@@ -1136,11 +1222,11 @@ end
 
 local function renderRuns(parent, width)
   return renderLoot(parent, width, { raid = false, title = "DUNGEON COUNTER", heading = "Dungeons", totalLabel = "all dungeon runs", color = { 0.25, 0.55, 1 }, reset = true,
-    intro = "Click a dungeon to open its bosses and what they drop. Hover an item to see it, shift-click to link it in chat. Drops are the original Classic loot tables (Forever may change some). Runs count each time you walk in; walking back in within 30 minutes is the same run. Counting started the day this tab was added. Turn it off in Settings." })
+    intro = "Click a dungeon to see its bosses and drops. Dungeons that drop items from your targets come first, with those items listed under the name. Drops are the original Classic loot tables, and Forever may have changed some. A run counts each time you walk in; walking back in within 30 minutes is the same run." })
 end
 local function renderRaids(parent, width)
   return renderLoot(parent, width, { raid = true, title = "RAID COUNTER", heading = "Raids", totalLabel = "all raid runs", color = { 1, 0.5, 0.1 },
-    intro = "Click a raid to open its bosses and what they drop. Hover an item to see it, shift-click to link it in chat. Classic raids use the original loot tables (Forever may change some). Hyjal Summit and Barrow Deeps show the items from your gear lists." })
+    intro = "Click a raid to see its bosses and drops. Raids that drop items from your targets come first, with those items listed under the name. Classic raids use the original loot tables, and Forever may have changed some. Hyjal Summit and Barrow Deeps use the items from your gear lists." })
 end
 
 function G.renderExtra(view, parent, width)

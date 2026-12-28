@@ -473,10 +473,33 @@ local function draw()
       local h = put(y, cw, "|cff8b93a7" .. label .. "|r\n|cff" .. col .. n .. "|r", { x = (i - 1) * (cw + gap), indent = 10, bg = { 0.085, 0.10, 0.145, 1 } })
       return h
     end
-    local h1 = sum(1, "FINISHED", nDone, "7fe08a")
-    local h2 = sum(2, "IN PROGRESS", nProg, "e6b840")
-    local h3 = sum(3, "NOT STARTED", nNew, "8b93a7")
+    local h1 = sum(1, "CHAINS FINISHED", nDone, "7fe08a")
+    local h2 = sum(2, "CHAINS IN PROGRESS", nProg, "e6b840")
+    local h3 = sum(3, "CHAINS NOT STARTED", nNew, "8b93a7")
     y = math.max(h1, h2, h3) + 8
+  end
+  do
+    local nx
+    for _, c in ipairs(cards) do
+      if not c.chain.section and c.started and not c.finished and c.current then nx = c break end
+    end
+    if not nx then
+      for _, c in ipairs(cards) do
+        if not c.chain.section and not c.finished and c.current then nx = c break end
+      end
+    end
+    if nx then
+      local st = nx.chain.steps[nx.current]
+      local pk = pickFor(st, faction) or { text = "" }
+      local body
+      if nx.active[nx.current] then
+        body = "|cffffd100DO THIS NEXT|r   " .. tostring(st.n) .. "  |cff8b93a7(" .. nx.chain.title .. ")|r\n" .. todoFor(st, faction)
+      else
+        body = "|cffffd100DO THIS NEXT|r   Pick up \"" .. tostring(st.n) .. "\"  |cff8b93a7(" .. nx.chain.title .. ")|r\nGo to: " .. tostring(pk.text) .. ". " .. todoFor(st, faction)
+      end
+      y = put(y, width, body, { bg = { 0.15, 0.125, 0.05, 1 }, stripe = { 1, 0.82, 0 }, indent = 12 })
+      y = y + 8
+    end
   end
   local lastSection
   for _, c in ipairs(cards) do

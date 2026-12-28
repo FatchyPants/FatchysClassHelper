@@ -1,7 +1,7 @@
 if select(2, UnitClass("player")) ~= "MAGE" and not FCH_PREVIEW then return end -- other classes skip this file (faster login, less memory)
 -- MageHelperQuestData.lua : quest chains that reward items in the BiS dropdowns.
 -- A chain only shows if one of its reward items is in MageHelperData.lua.
--- Quest IDs and order were collected from public WoW Forever / Classic databases on 2026-12-11 and 2026-12-12 (more chains added 2026-12-21).
+-- Quest IDs and order were collected from public WoW Forever / Classic databases on 2026-12-11 and 2026-12-12 (more chains added 2026-12-21, 2026-12-28).
 -- Step fields: n=name, ids (or a / h for faction-specific ids), pick=where to get it, todo=what to do,
 --   zone/x/y/npc=waypoint to the pickup, gives=reward item ids, par=steps with the same par can be done in any order,
 --   opt=may not be offered (never blocks progress).
@@ -132,7 +132,7 @@ MageHelperQuests = {
     },
   },
   {
-    key = "literacy", title = "A Lesson in Literacy (Personal Spellbook)", faction = "Horde", level = 50,
+    key = "literacy", title = "A Lesson in Literacy (Personal Spellbook)", faction = "Horde", level = 45,
     note = "Guides place the Horde quest giver in the Undercity Magic Quarter.",
     again = { text = "No other way found: the quest is a one-time reward." },
     steps = {
@@ -145,6 +145,14 @@ MageHelperQuests = {
     again = { text = "No other way found: the quest is a one-time reward." },
     steps = {
       { n = "The Legend of Korrak", ids = { 7181 }, pick = { text = "Warmaster Laggrond in the Alterac Mountains" }, todo = "Alterac Valley: kill Korrak the Bloodrager and return.", gives = { 19108 } },
+    },
+  },
+  {
+    key = "revantusk_h", title = "Job Opening: Guard Captain of Revantusk Village (Jewel of the Guard Captain)", faction = "Horde", level = 46,
+    note = "Hinterlands quest for Horde (Wowhead: Horde side, requires level 46). You pick ONE reward: Jewel of the Guard Captain (caster trinket) or the Rune of the Guard Captain. Wowhead and Mobalytics list the Jewel; MetaForge lists only the Rune.",
+    again = { text = "No other way found: the quest is a one-time reward." },
+    steps = {
+      { n = "Job Opening: Guard Captain of Revantusk Village", ids = { 7862 }, pick = { text = "Call to Arms! at Revantusk Village, The Hinterlands" }, todo = "Kill 20 Vilebranch Berserkers, 20 Shadow Hunters, 20 Blood Drinkers and 20 Soul Eaters, then turn in to Primal Torntusk at Revantusk Village. Choose the Jewel of the Guard Captain.", gives = { 270225 } },
     },
   },
   {

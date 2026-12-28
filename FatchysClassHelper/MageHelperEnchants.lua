@@ -3,7 +3,7 @@ if select(2, UnitClass("player")) ~= "MAGE" and not FCH_PREVIEW then return end 
 -- Stats are read from the game first: "item" = item ID, "spell" = enchant spell ID (used only if its name matches).
 -- "web" = backup values from WoW Forever pages. The addon uses them only when the game gives no number, and labels them "web value". "proc" = triggered effect, never counted as stats.
 MageHelperEnchants = {
-  updated = "2026-12-21",
+  updated = "2026-12-28",
   fire = {
     head = {
       { name = "Arcanum of Focus", item = 18330, src = "Conquest Capped, Method", web = { ["Spell Damage"] = 8 } }, -- 2 sources 2026-12-14

@@ -1650,7 +1650,7 @@ local function buildEntries()
   end
   local E2 = {}
   for _, e in ipairs(X) do E2[#E2 + 1] = e end
-  E2[#E2 + 1] = { header = "1. WHAT YOU ARE CURRENTLY WEARING PLUS YOUR CURRENT ENCHANTS", banner = 1 }
+  E2[#E2 + 1] = { header = "CURRENT GEAR AND ENCHANTS (what you wear now)", banner = 1 }
   E2[#E2 + 1] = { cols = "now" }
   for _, e in ipairs(stat) do
     if e.header then
@@ -1664,7 +1664,7 @@ local function buildEntries()
       E2[#E2 + 1] = e
     end
   end
-  E2[#E2 + 1] = { header = "2. YOUR TARGET GEAR PLUS YOUR SELECTED ENCHANTS (totals)", banner = 2 }
+  E2[#E2 + 1] = { header = "TARGET GEAR AND ENCHANTS (your chosen targets)", banner = 2 }
   E2[#E2 + 1] = { cols = "tgt" }
   for _, e in ipairs(stat) do
     if e.header then
@@ -1685,6 +1685,12 @@ local collapsed = {
   ["protSTILL NEEDED FOR PROTECTION"] = true,
   ["retSTILL NEEDED FOR RETRIBUTION"] = true,
 }
+function GX.isCol(key)
+  local v = collapsed[key]
+  if v ~= nil then return v and true or false end
+  if (key:find("NOW: ", 1, true) or key:find("TARGETS: ", 1, true)) and (key:find("ATTRIBUTES", 1, true) or key:find("RESISTANCES", 1, true)) then return true end
+  return false
+end
 local function getLine(i)
   local L = pool[i]
   if L then return L end
@@ -1692,16 +1698,19 @@ local function getLine(i)
   L.btn = CreateFrame("Button", nil, panel)
   L.btn:Hide()
   L.bg = panel:CreateTexture(nil, "BACKGROUND")
-  local function fs(just)
-    local f = panel:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+  local function fs(just, big)
+    local f = panel:CreateFontString(nil, "OVERLAY", big and "GameFontHighlight" or "GameFontHighlightSmall")
     f:SetJustifyH(just or "LEFT")
     if f.SetWordWrap then f:SetWordWrap(false) end
     return f
   end
   L.name = fs("LEFT")
-  L.cur = fs("RIGHT")
-  L.proj = fs("RIGHT")
-  L.chg = fs("RIGHT")
+  L.cur = fs("RIGHT", true)
+  L.proj = fs("RIGHT", true)
+  L.chg = fs("RIGHT", true)
+  L.edge = panel:CreateTexture(nil, "ARTWORK")
+  L.chip = panel:CreateTexture(nil, "ARTWORK")
+  L.chipT = fs("CENTER")
   L.note = fs("LEFT")
   L.barBg = panel:CreateTexture(nil, "ARTWORK")
   L.barFill = panel:CreateTexture(nil, "OVERLAY")
@@ -1723,22 +1732,23 @@ local function renderPanel(y0)
   panel:ClearAllPoints()
   panel:SetPoint("TOPLEFT", content, "TOPLEFT", 0, -(y0 + 8))
   local E = buildEntries()
-  local LH, y, used = 16, 0, 0
+  local LH, y, used = 23, 0, 0
   local skipping = false
   for _, e in ipairs(E) do
-   if e.header then skipping = collapsed[spec .. e.header] and true or false end
+   if e.header then skipping = GX.isCol(spec .. e.header) end
    if e.header or e.cols or not skipping then
     used = used + 1
     local L = getLine(used)
     L.bg:ClearAllPoints()
     L.bg:SetPoint("TOPLEFT", panel, "TOPLEFT", 0, -y)
     L.bg:SetPoint("TOPRIGHT", panel, "TOPRIGHT", 0, -y)
-    local h = e.cols and 30 or ((e.o and e.o.cap) and 24 or LH)
-    L.bg:SetHeight(h)
+    local h = e.cards and 84 or (e.cols and 34 or (e.header and 28) or ((e.o and e.o.cap) and 32 or LH))
+    L.bg:SetHeight(e.cards and h or h - 2)
     L.bg:Show()
+    L.edge:Hide(); L.chip:Hide(); L.chipT:Hide()
     for key, f in pairs({ name = L.name, cur = L.cur, proj = L.proj, chg = L.chg, note = L.note }) do
       f:ClearAllPoints()
-      f:SetPoint("TOPLEFT", panel, "TOPLEFT", COLX[key], -y - 2)
+      f:SetPoint("TOPLEFT", panel, "TOPLEFT", COLX[key] + ((key == "name" and e.header) and 10 or 0), -y - (e.header and 8 or (e.cols and 4 or 5)))
       f:SetWidth(COLW[key])
       f:Show()
     end
@@ -1768,10 +1778,47 @@ local function renderPanel(y0)
       L.btn:SetPoint("TOPLEFT", panel, "TOPLEFT", 0, -y)
       L.btn:SetSize(730 + extra, h)
       local hk = spec .. e.header
-      L.btn:SetScript("OnClick", function() collapsed[hk] = not collapsed[hk]; refresh() end)
+      L.btn:SetScript("OnClick", function() collapsed[hk] = not GX.isCol(hk); refresh() end)
       L.btn:Show()
     else
       L.btn:Hide()
+    end
+    if L.cx and not e.cards then
+      for _, c in ipairs(L.cx) do c.bg:Hide(); c.top:Hide(); c.t:Hide(); c.big:Hide(); c.sub:Hide(); c.barbg:Hide(); c.bar:Hide() end
+    end
+    if e.cards then
+      setColor(L.bg, 0.05, 0.055, 0.075, 1)
+      L.name:SetText(""); L.cur:SetText(""); L.proj:SetText(""); L.chg:SetText(""); L.note:SetText("")
+      L.cx = L.cx or {}
+      local cw = math.floor((730 + extra - 16) / 3)
+      for ci, cd in ipairs(e.cards) do
+        local c = L.cx[ci]
+        if not c then
+          c = {}
+          c.bg = panel:CreateTexture(nil, "ARTWORK")
+          c.top = panel:CreateTexture(nil, "OVERLAY")
+          c.barbg = panel:CreateTexture(nil, "OVERLAY")
+          c.bar = panel:CreateTexture(nil, "OVERLAY")
+          c.t = panel:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+          c.big = panel:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
+          c.sub = panel:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+          for _, fsx in ipairs({ c.t, c.big, c.sub }) do fsx:SetJustifyH("LEFT"); fsx:SetJustifyV("TOP") end
+          L.cx[ci] = c
+        end
+        local x = 4 + (ci - 1) * (cw + 4)
+        c.bg:ClearAllPoints(); c.bg:SetPoint("TOPLEFT", panel, "TOPLEFT", x, -y - 3); c.bg:SetSize(cw, 78); setColor(c.bg, 0.115, 0.135, 0.19, 1); c.bg:Show()
+        c.top:ClearAllPoints(); c.top:SetPoint("TOPLEFT", panel, "TOPLEFT", x, -y - 3); c.top:SetSize(cw, 3); setColor(c.top, cd.col[1], cd.col[2], cd.col[3], 1); c.top:Show()
+        c.t:ClearAllPoints(); c.t:SetPoint("TOPLEFT", panel, "TOPLEFT", x + 8, -y - 10); c.t:SetWidth(cw - 16)
+        c.t:SetText(string.format("|cff%02x%02x%02x%s|r", math.floor(cd.col[1] * 255), math.floor(cd.col[2] * 255), math.floor(cd.col[3] * 255), cd.status)); c.t:Show()
+        c.big:ClearAllPoints(); c.big:SetPoint("TOPLEFT", panel, "TOPLEFT", x + 8, -y - 24); c.big:SetWidth(cw - 16)
+        c.big:SetText("|cffffffff" .. cd.big .. "|r"); c.big:Show()
+        c.barbg:ClearAllPoints(); c.barbg:SetPoint("TOPLEFT", panel, "TOPLEFT", x + 8, -y - 46); c.barbg:SetSize(cw - 16, 4); setColor(c.barbg, 0.03, 0.03, 0.04, 1); c.barbg:Show()
+        c.bar:ClearAllPoints(); c.bar:SetPoint("TOPLEFT", panel, "TOPLEFT", x + 8, -y - 46); c.bar:SetSize(math.max(1, (cw - 16) * math.max(0, math.min(1, cd.frac or 0))), 4)
+        setColor(c.bar, cd.col[1], cd.col[2], cd.col[3], 1); c.bar:Show()
+        c.sub:ClearAllPoints(); c.sub:SetPoint("TOPLEFT", panel, "TOPLEFT", x + 8, -y - 54); c.sub:SetWidth(cw - 16)
+        if c.sub.SetWordWrap then c.sub:SetWordWrap(true) end
+        c.sub:SetText("|cffb8bccc" .. cd.sub .. "|r"); c.sub:Show()
+      end
     end
     if e.header or e.text or e.cols then
       L.name:SetWidth(720 + extra)
@@ -1779,19 +1826,21 @@ local function renderPanel(y0)
     end
     if L.cur.SetWordWrap then L.cur:SetWordWrap(false); L.proj:SetWordWrap(false) end
     if e.header then
-      local mark = collapsed[spec .. e.header] and "[+] " or "[-] "
+      local mark = GX.isCol(spec .. e.header) and "+  " or "-  "
+      L.edge:ClearAllPoints(); L.edge:SetPoint("TOPLEFT", panel, "TOPLEFT", 0, -y); L.edge:SetSize(5, h - 2)
       if e.banner == 1 then
-        setColor(L.bg, 0.10, 0.32, 0.62, 1)
-        L.name:SetText("|cffffffff" .. mark .. ">>>>>  " .. e.header .. "  <<<<<|r")
+        setColor(L.bg, 0.07, 0.22, 0.44, 1); setColor(L.edge, 0.42, 0.72, 1, 1)
+        L.name:SetText("|cffffffff" .. mark .. e.header .. "|r")
       elseif e.banner == 2 then
-        setColor(L.bg, 0.10, 0.50, 0.22, 1)
-        L.name:SetText("|cffffffff" .. mark .. ">>>>>  " .. e.header .. "  <<<<<|r")
+        setColor(L.bg, 0.07, 0.34, 0.16, 1); setColor(L.edge, 0.4, 1, 0.55, 1)
+        L.name:SetText("|cffffffff" .. mark .. e.header .. "|r")
       else
-        if e.header:find("^NOW: ") then setColor(L.bg, 0.08, 0.15, 0.27, 1)
-        elseif e.header:find("^TARGETS: ") then setColor(L.bg, 0.08, 0.20, 0.12, 1)
-        else setColor(L.bg, 0.105, 0.125, 0.175, 1) end
+        if e.header:find("^NOW: ") then setColor(L.bg, 0.08, 0.15, 0.27, 1); setColor(L.edge, 0.42, 0.72, 1, 1)
+        elseif e.header:find("^TARGETS: ") then setColor(L.bg, 0.08, 0.20, 0.12, 1); setColor(L.edge, 0.4, 1, 0.55, 1)
+        else setColor(L.bg, 0.105, 0.125, 0.175, 1); setColor(L.edge, 1, 0.82, 0, 1) end
         L.name:SetText("|cffffd100" .. mark .. e.header .. "|r")
       end
+      L.edge:Show()
     elseif e.cols then
       setColor(L.bg, 0.12, 0.145, 0.205, 1)
       L.name:SetWidth(COLW.name)
@@ -1808,6 +1857,8 @@ local function renderPanel(y0)
         L.chg:SetText("|cffffd100Change|r")
         L.note:SetText("|cffffd100Notes and caps|r")
       end
+    elseif e.cards then
+      L.btn:Hide()
     elseif e.text then
       setColor(L.bg, 0.08, 0.08, 0.10, 1)
       L.name:SetText(e.item and e.text or ("|cffbbbbbb" .. e.text .. "|r"))
@@ -1820,20 +1871,36 @@ local function renderPanel(y0)
       L.note:SetText(e.o.note or "")
     end
     local o = e.o
+    if L.note.SetWordWrap then L.note:SetWordWrap(false) end
+    L.note:SetHeight(0)
     if o and o.cap and o.cap > 0 and e.cur and (e.proj or e.only) then
-      local W = COLW.note
+      local W = COLX.note - 16
       local function clamp(v) return math.max(0, math.min(1, v / o.cap)) end
-      L.barBg:ClearAllPoints(); L.barBg:SetPoint("TOPLEFT", panel, "TOPLEFT", COLX.note, -y - 18)
+      L.barBg:ClearAllPoints(); L.barBg:SetPoint("TOPLEFT", panel, "TOPLEFT", COLX.name, -y - 24)
       L.barBg:SetSize(W, 4); setColor(L.barBg, 0.03, 0.03, 0.04, 1); L.barBg:Show()
-      L.barFill:ClearAllPoints(); L.barFill:SetPoint("TOPLEFT", panel, "TOPLEFT", COLX.note, -y - 18)
+      L.barFill:ClearAllPoints(); L.barFill:SetPoint("TOPLEFT", panel, "TOPLEFT", COLX.name, -y - 24)
       -- section 1 (only) shows what you wear now; section 2 shows what the targets and enchants would give
       local bv = e.only and e.cur or e.proj
       L.barFill:SetSize(math.max(1, clamp(bv) * W), 4)
-      if bv >= o.cap then setColor(L.barFill, 0.1, 0.85, 0.2, 1) else setColor(L.barFill, 1, 0.6, 0.1, 1) end
+      local met = bv >= o.cap
+      if met then setColor(L.barFill, 0.1, 0.85, 0.2, 1) else setColor(L.barFill, 1, 0.6, 0.1, 1) end
       L.barFill:Show()
       L.barMark:Hide()
+      L.edge:ClearAllPoints(); L.edge:SetPoint("TOPLEFT", panel, "TOPLEFT", 0, -y); L.edge:SetSize(4, h - 2)
+      if met then setColor(L.edge, 0.1, 0.85, 0.2, 1); setColor(L.chip, 0.06, 0.30, 0.12, 1); L.chipT:SetText("|cff7dffa0MET|r")
+      else setColor(L.edge, 1, 0.6, 0.1, 1); setColor(L.chip, 0.42, 0.20, 0.04, 1); L.chipT:SetText("|cffffb060SHORT|r") end
+      L.edge:Show()
+      L.chip:ClearAllPoints(); L.chip:SetPoint("TOPLEFT", panel, "TOPLEFT", COLX.note, -y - 5); L.chip:SetSize(52, 17); L.chip:Show()
+      L.chipT:ClearAllPoints(); L.chipT:SetPoint("TOPLEFT", panel, "TOPLEFT", COLX.note, -y - 7); L.chipT:SetWidth(52); L.chipT:Show()
+      L.note:ClearAllPoints(); L.note:SetPoint("TOPLEFT", panel, "TOPLEFT", COLX.note + 58, -y - 4)
+      L.note:SetWidth(COLW.note - 58); L.note:SetHeight(26)
+      if L.note.SetWordWrap then L.note:SetWordWrap(true) end
     else
       L.barBg:Hide(); L.barFill:Hide(); L.barMark:Hide()
+      if e.o and not (e.header or e.cols or e.text or e.cards) then
+        L.edge:ClearAllPoints(); L.edge:SetPoint("TOPLEFT", panel, "TOPLEFT", 0, -y); L.edge:SetSize(4, h - 2)
+        setColor(L.edge, 0.25, 0.32, 0.45, 1); L.edge:Show()
+      end
     end
     y = y + h
    end
@@ -1843,6 +1910,8 @@ local function renderPanel(y0)
     L.btn:Hide()
     L.bg:Hide(); L.name:Hide(); L.cur:Hide(); L.proj:Hide(); L.chg:Hide(); L.note:Hide()
     L.barBg:Hide(); L.barFill:Hide(); L.barMark:Hide()
+    L.edge:Hide(); L.chip:Hide(); L.chipT:Hide()
+    if L.cx then for _, c in ipairs(L.cx) do c.bg:Hide(); c.top:Hide(); c.t:Hide(); c.big:Hide(); c.sub:Hide(); c.barbg:Hide(); c.bar:Hide() end end
   end
   panel:SetHeight(y)
   return y + 8
@@ -1853,6 +1922,8 @@ GX.projectionLines = function()
   for _, e in ipairs(buildEntries()) do
     if e.header then
       out[#out + 1] = "-- " .. e.header
+    elseif e.cards then
+      for _, cd in ipairs(e.cards) do out[#out + 1] = cd.status .. ": " .. cd.big .. ". " .. cd.sub end
     elseif e.cols then
       out[#out + 1] = (e.cols == "now") and "Stat | Total now (gear + enchants) | Caps"
         or "Stat | Total now | With targets + selected enchants | Change | Notes"
@@ -1885,17 +1956,22 @@ local function createRow(idx, s)
   row:SetSize(730, ROW_H)
   row:SetPoint("TOPLEFT", 0, -(idx - 1) * ROW_H)
   row.bg = row:CreateTexture(nil, "BACKGROUND")
-  row.bg:SetPoint("TOPLEFT", 0, -2)
-  row.bg:SetPoint("BOTTOMRIGHT", 0, 2)
+  row.bg:SetPoint("TOPLEFT", 0, -3)
+  row.bg:SetPoint("BOTTOMRIGHT", 0, 3)
   if idx % 2 == 0 then
     setColor(row.bg, 0.085, 0.10, 0.145, 1)
   else
     setColor(row.bg, 0.07, 0.082, 0.118, 1)
   end
   row.stripe = row:CreateTexture(nil, "ARTWORK")
-  row.stripe:SetPoint("TOPLEFT", 0, -2)
-  row.stripe:SetPoint("BOTTOMLEFT", 0, 2)
-  row.stripe:SetWidth(3)
+  row.stripe:SetPoint("TOPLEFT", 0, -3)
+  row.stripe:SetPoint("BOTTOMLEFT", 0, 3)
+  row.stripe:SetWidth(5)
+  row.chip = row:CreateTexture(nil, "ARTWORK")
+  row.chip:SetPoint("TOPLEFT", 580, -8); row.chip:SetSize(130, 18)
+  row.chipT = row:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+  row.chipT:SetPoint("TOPLEFT", 580, -11); row.chipT:SetWidth(130); row.chipT:SetJustifyH("CENTER")
+  row.chip:Hide(); row.chipT:Hide()
   row.line = row:CreateTexture(nil, "BORDER")
   row.line:SetPoint("BOTTOMLEFT", 0, 0)
   row.line:SetPoint("BOTTOMRIGHT", 0, 0)
@@ -1913,9 +1989,18 @@ local function createRow(idx, s)
   pick:SetPoint("TOPLEFT", 4, -30)
   pick:SetScript("OnClick", function(self) openMenu(label, self) end)
   row.enchBtn = flatButton(row, 80, 20, "Enchantments", true)
-  row.enchBtn:SetPoint("TOPLEFT", 4, -54)
+  row.enchBtn:SetPoint("TOPLEFT", 4, -78)
   row.enchBtn:SetScript("OnClick", function(self) openEnchantMenu(label, self) end)
   row.enchBtn:Hide()
+  row.cmpBtn = flatButton(row, 80, 20, "Compare", true)
+  row.cmpBtn:SetPoint("TOPLEFT", 4, -54)
+  row.cmpBtn:SetScript("OnClick", function()
+    local o = DB().gearOpen or {}
+    DB().gearOpen = o
+    o[label] = (not o[label]) or nil
+    if GX.refresh then GX.refresh() end
+  end)
+  row.cmpBtn:Hide()
 
   -- warning dot (hover for details)
   local warn = CreateFrame("Button", nil, row)
@@ -1966,6 +2051,7 @@ local function createRow(idx, s)
   row.tgtIcon = makeIcon(342)
   row.tgtText = makeText(384, 190)
   row.diffText = makeText(580, 146)
+  row.diffText:ClearAllPoints(); row.diffText:SetPoint("TOPLEFT", 580, -32)
   -- click the slot name or the change column to open or close the full stat list
   local function toggleRow()
     local o = DB().gearOpen or {}
@@ -1990,7 +2076,9 @@ local function createRow(idx, s)
     arrow:ClearAllPoints(); arrow:SetPoint("TOPLEFT", 322 + e1, -16)
     row.tgtIcon:ClearAllPoints(); row.tgtIcon:SetPoint("TOPLEFT", 342 + e1, -8)
     row.tgtText:ClearAllPoints(); row.tgtText:SetPoint("TOPLEFT", 384 + e1, -8); row.tgtText:SetWidth(190 + e1)
-    row.diffText:ClearAllPoints(); row.diffText:SetPoint("TOPLEFT", 580 + x * 0.6, -8); row.diffText:SetWidth(146 + x * 0.4)
+    row.diffText:ClearAllPoints(); row.diffText:SetPoint("TOPLEFT", 580 + x * 0.6, -32); row.diffText:SetWidth(146 + x * 0.4)
+    row.chip:ClearAllPoints(); row.chip:SetPoint("TOPLEFT", 580 + x * 0.6, -8)
+    row.chipT:ClearAllPoints(); row.chipT:SetPoint("TOPLEFT", 580 + x * 0.6, -11)
   end
 
   row.curIcon:SetScript("OnEnter", function(self)
@@ -2045,11 +2133,11 @@ end
 local function applyLayout()
   if not frame then return end
   local gear = viewMode == "gear" and not showingReport
-  local top = gear and -220 or -100
+  local top = gear and -246 or -100
   for _, w in ipairs({ ui.card, ui.colbar, summary, upText, bagText, warnText, ui.swapLbl }) do
     if gear then w:Show() else w:Hide() end
   end
-  if not gear then for _, c in ipairs(summaryCells) do c:Hide() end end
+  if not gear then for _, c in ipairs(summaryCells) do c:Hide() end for _, t in ipairs(ui.tiles or {}) do t:Hide() end end
   for _, sc in ipairs({ cmpScroll, repScroll, CV.scroll }) do
     sc:ClearAllPoints()
     sc:SetPoint("TOPLEFT", 14, top)
@@ -2662,7 +2750,7 @@ local function createFrame()
   ui.card = frame:CreateTexture(nil, "BORDER")
   ui.card:SetPoint("TOPLEFT", 14, -98)
   ui.card:SetPoint("TOPRIGHT", -14, -98)
-  ui.card:SetHeight(100)
+  ui.card:SetHeight(126)
   setColor(ui.card, 0.085, 0.10, 0.145, 1)
 
   summary = text(frame, "GameFontHighlightSmall", "TOPLEFT", 22, -104)
@@ -2673,7 +2761,7 @@ local function createFrame()
   for i = 1, 8 do
     local c = CreateFrame("Frame", nil, frame)
     c:SetSize(88, 34)
-    c:SetPoint("TOPLEFT", 22 + (i - 1) * 92, -134)
+    c:SetPoint("TOPLEFT", 22 + (i - 1) * 92, -160)
     c.bg = c:CreateTexture(nil, "BACKGROUND")
     c.bg:SetAllPoints()
     setColor(c.bg, 0.105, 0.125, 0.175, 1)
@@ -2686,33 +2774,52 @@ local function createFrame()
     c:Hide()
     summaryCells[i] = c
   end
+  ui.tiles = {}
+  for i = 1, 4 do
+    local t = CreateFrame("Frame", nil, frame)
+    t:SetSize(228, 32)
+    t:SetPoint("TOPLEFT", 22 + (i - 1) * 234, -102)
+    t.bg = t:CreateTexture(nil, "BACKGROUND")
+    t.bg:SetAllPoints()
+    setColor(t.bg, 0.115, 0.135, 0.19, 1)
+    t.edge = t:CreateTexture(nil, "ARTWORK")
+    t.edge:SetPoint("TOPLEFT"); t.edge:SetPoint("BOTTOMLEFT"); t.edge:SetWidth(3)
+    t.val = t:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
+    t.val:SetPoint("LEFT", 12, 0)
+    t.cap = t:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    t.cap:SetPoint("LEFT", t.val, "RIGHT", 8, 0)
+    t.cap:SetWidth(150)
+    t.cap:SetJustifyH("LEFT")
+    t:Hide()
+    ui.tiles[i] = t
+  end
   local function oneLine(y)
     local fs = text(frame, "GameFontHighlightSmall", "TOPLEFT", 22, y)
     fs:SetPoint("TOPRIGHT", -22, y)
     if fs.SetWordWrap then fs:SetWordWrap(false) end
     return fs
   end
-  ui.swapLbl = text(frame, "GameFontNormalSmall", "TOPLEFT", 22, -120)
+  ui.swapLbl = text(frame, "GameFontNormalSmall", "TOPLEFT", 22, -146)
   ui.swapLbl:SetTextColor(0.55, 0.58, 0.66)
-  upText = oneLine(-172)
-  bagText = oneLine(-186)
+  upText = oneLine(-198)
+  bagText = oneLine(-212)
 
   -- column titles (Gear view)
   ui.colbar = CreateFrame("Frame", nil, frame)
-  ui.colbar:SetPoint("TOPLEFT", 14, -200)
-  ui.colbar:SetPoint("TOPRIGHT", -32, -200)
+  ui.colbar:SetPoint("TOPLEFT", 14, -226)
+  ui.colbar:SetPoint("TOPRIGHT", -32, -226)
   ui.colbar:SetHeight(18)
   local colBg = ui.colbar:CreateTexture(nil, "BACKGROUND")
   colBg:SetAllPoints()
   setColor(colBg, 0.105, 0.125, 0.175, 1)
-  for i, name in ipairs({ "SLOT", "EQUIPPED NOW", "YOUR TARGET", "CHANGE" }) do
+  for i, name in ipairs({ "SLOT", "WHAT YOU WEAR", "YOUR TARGET", "WHAT CHANGES" }) do
     ui.cols[i] = ui.colbar:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
     ui.cols[i]:SetText(name)
     if ui.cols[i].SetTextColor then ui.cols[i]:SetTextColor(0.55, 0.58, 0.66) end
   end
 
   do
-    local eb = flatButton(ui.colbar, 84, 16, "Expand all", true)
+    local eb = flatButton(ui.colbar, 84, 16, "Compare all", true)
     eb:SetPoint("RIGHT", ui.colbar, "RIGHT", -2, 0)
     eb:SetScript("OnClick", function()
       local o = DB().gearOpen or {}
@@ -2806,7 +2913,7 @@ local function createFrame()
   end
 
   cmpScroll = CreateFrame("ScrollFrame", "MageHelperCompareScroll", frame, "UIPanelScrollFrameTemplate")
-  cmpScroll:SetPoint("TOPLEFT", 14, -220)
+  cmpScroll:SetPoint("TOPLEFT", 14, -246)
   cmpScroll:SetPoint("BOTTOMRIGHT", -32, 40)
   content = CreateFrame("Frame", nil, cmpScroll)
   content:SetSize(730, ROW_H * #SLOTS)
@@ -2838,7 +2945,7 @@ local function createFrame()
   end)
 
   repScroll = CreateFrame("ScrollFrame", "MageHelperReportScroll", frame, "UIPanelScrollFrameTemplate")
-  repScroll:SetPoint("TOPLEFT", 14, -220)
+  repScroll:SetPoint("TOPLEFT", 14, -246)
   repScroll:SetPoint("BOTTOMRIGHT", -32, 40)
   editBox = CreateFrame("EditBox", nil, repScroll)
   editBox:SetMultiLine(true)
@@ -3259,9 +3366,20 @@ refresh = function()
       local listRank = r.curItemID and ui.rankOf(r.labelBase, r.curItemID) or nil
       local tagTxt = ""
       if r.equippedTarget then tagTxt = "|cff7fe08aBiS (your target)|r"
-      elseif listRank then tagTxt = "|cffa335eeBiS #" .. listRank .. "|r" .. (r.targetID and "  |cfff1c75aupgrade waiting|r" or "")
-      elseif r.targetID then tagTxt = "|cfff1c75aUpgrade|r" end
-      if needTxt ~= "" then tagTxt = tagTxt .. (tagTxt ~= "" and "\n" or "") .. needTxt end
+      elseif listRank then tagTxt = "|cffa335eeBiS #" .. listRank .. "|r" .. (r.targetID and "  |cff9a9a9atarget not equipped yet|r" or "")
+      elseif r.targetID then tagTxt = "|cff9a9a9aNot equipped yet|r" end
+      do
+        local cr, cg, cb, ct
+        if r.equippedTarget then cr, cg, cb, ct = 0.2, 0.85, 0.3, "ON YOUR TARGET"
+        elseif listRank then cr, cg, cb, ct = 0.64, 0.21, 0.93, "BiS #" .. listRank
+        elseif r.targetID then cr, cg, cb, ct = 0.9, 0.72, 0.25, "TARGET NOT WORN" end
+        if ct and viewMode == "gear" then
+          setColor(r.chip, cr * 0.28, cg * 0.28, cb * 0.28, 1); r.chip:Show()
+          r.chipT:SetText(string.format("|cff%02x%02x%02x%s|r", math.floor(math.min(1, cr + 0.25) * 255), math.floor(math.min(1, cg + 0.25) * 255), math.floor(math.min(1, cb + 0.25) * 255), ct))
+          r.chipT:Show()
+        else r.chip:Hide(); r.chipT:Hide() end
+        tagTxt = needTxt
+      end
       if r.targetID or listRank then nSet = nSet + 1 end
       if r.equippedTarget then nBis = nBis + 1; nList = nList + 1
       elseif listRank then nList = nList + 1; if r.targetID then nUp = nUp + 1 end
@@ -3297,6 +3415,14 @@ refresh = function()
         end
         if r.lbl then r.lbl:SetText("|cff6b7080" .. (open and "-" or "+") .. "|r " .. r.labelBase) end
         if open and #enchantList(r.labelBase) > 0 then r.enchBtn:Show() else r.enchBtn:Hide() end
+        if r.cmpBtn then
+          if r.targetID and not r.equippedTarget then
+            r.cmpBtn:Show()
+            r.cmpBtn:SetText(open and "Hide compare" or "Compare")
+          else
+            r.cmpBtn:Hide()
+          end
+        end
       end
       if r.equippedTarget then setColor(r.stripe, 0.2, 0.85, 0.3, 1)
       elseif listRank then setColor(r.stripe, 0.64, 0.21, 0.93, 1)
@@ -3305,8 +3431,11 @@ refresh = function()
       else setColor(r.stripe, 0.25, 0.27, 0.34, 1) end
       if viewMode == "gear" then
         local h = math.max(r.curText:GetStringHeight() or 0, r.tgtText:GetStringHeight() or 0,
-          r.diffText:GetStringHeight() or 0)
-        h = math.max(open and 62 or 54, h + 16)
+          (r.diffText:GetStringHeight() or 0) + 24)
+        local minH = open and 62 or 54
+        if r.cmpBtn and r.cmpBtn:IsShown() then minH = math.max(minH, 78) end
+        if open and #enchantList(r.labelBase) > 0 then minH = math.max(minH, 100) end
+        h = math.max(minH, h + 16)
         r:SetHeight(h)
         r:ClearAllPoints()
         r:SetPoint("TOPLEFT", 0, -y)
@@ -3370,7 +3499,7 @@ refresh = function()
     for k, v in pairs(totals) do
       if v ~= 0 and not usedKeys[k] then more = more + 1 end
     end
-    ui.swapLbl:SetText("IF YOU SWAP EVERY TARGET" .. (shown == 0 and "   no key stat changes" or "")
+    ui.swapLbl:SetText("STAT CHANGES IF YOU WEAR ALL YOUR TARGETS" .. (shown == 0 and "   no key stat changes" or "")
       .. (more > 0 and ("   (" .. more .. " more stats on the Stats tab)") or ""))
     ui.swapLbl:Show()
   else
@@ -3383,7 +3512,7 @@ refresh = function()
     if i > 3 or u.score <= 0 then break end
     ups[#ups + 1] = "|cffffd100" .. u.label .. "|r " .. (#u.gains > 0 and table.concat(u.gains, " ") or "")
   end
-  upText:SetText(#ups > 0 and ("|cffffd100Do next:|r  " .. table.concat(ups, "   |cff555555|||r   ")) or "")
+  upText:SetText(#ups > 0 and ("|cffffd100Biggest stat changes:|r  " .. table.concat(ups, "   |cff555555|||r   ")) or "")
   local parts = {}
   if needEnch > 0 then parts[#parts + 1] = needEnch .. (needEnch == 1 and " slot needs an enchant" or " slots need enchants") end
   if needKit > 0 then parts[#parts + 1] = needKit .. " need armor kits" end
@@ -3399,21 +3528,34 @@ refresh = function()
           .. " (" .. (b.where == "bank" and "bank" or "bags") .. (#b.gains > 0 and (", " .. table.concat(b.gains, " ")) or "") .. ")"
       end
     end
-    bagText:SetText(#bparts > 0 and ("|cff66ddffUpgrades you already own:|r  " .. table.concat(bparts, "   |cff555555|||r   ")) or "")
+    bagText:SetText(#bparts > 0 and ("|cff66ddffAlready in your bags or bank:|r  " .. table.concat(bparts, "   |cff555555|||r   ")) or "")
   end
   warnText:SetText("")
   if ui.expandBtn and viewMode == "gear" then
     local anyOpen = false
     for _ in pairs(DB().gearOpen or {}) do anyOpen = true break end
-    ui.expandBtn:SetText(anyOpen and "Collapse all" or "Expand all")
+    ui.expandBtn:SetText(anyOpen and "Hide compare" or "Compare all")
   end
   if anyTarget and viewMode == "gear" then
     local function cnt(n, word) return "|cffe6b840" .. n .. "|r |cff8b93a7" .. word .. "|r" end
-    local bits = { "|cffe6b840" .. nList .. " / " .. nSet .. "|r |cff8b93a7on your BiS list|r",
-      cnt(nBis, "are your target"), cnt(nUp, "upgrades waiting") }
+    local bits = { "|cffe6b840" .. nList .. " of " .. nSet .. "|r |cff8b93a7slots are on your BiS list|r",
+      cnt(nBis, "match your target"), cnt(nUp, "targets still to get") }
     if needEnch > 0 then bits[#bits + 1] = "|cffff9a3c" .. needEnch .. "|r |cff8b93a7need enchants|r" end
     if needKit > 0 then bits[#bits + 1] = "|cffff9a3c" .. needKit .. "|r |cff8b93a7need armor kits|r" end
-    summary:SetText(table.concat(bits, "  |cff3a4258|||r  "))
+    summary:SetText("")
+    local function tile(i, n, cap, r, g, b)
+      local t = ui.tiles[i]
+      t.val:SetText(string.format("|cff%02x%02x%02x%s|r", math.floor(r * 255), math.floor(g * 255), math.floor(b * 255), tostring(n)))
+      t.cap:SetText("|cffb8bccc" .. cap .. "|r")
+      setColor(t.edge, r, g, b, 1)
+      t:Show()
+    end
+    tile(1, nBis, "of " .. nSet .. " slots match your target", 0.37, 0.82, 0.41)
+    tile(2, nUp, "targets still to get", 0.75, 0.77, 0.85)
+    tile(3, needEnch, "worn pieces need an enchant", needEnch > 0 and 1 or 0.37, needEnch > 0 and 0.6 or 0.82, needEnch > 0 and 0.24 or 0.41)
+    tile(4, needKit, "worn pieces need an armor kit", needKit > 0 and 1 or 0.37, needKit > 0 and 0.6 or 0.82, needKit > 0 and 0.24 or 0.41)
+  else
+    for _, t in ipairs(ui.tiles or {}) do t:Hide() end
   end
   if viewMode ~= "gear" then
     for _, c in ipairs(summaryCells) do c:Hide() end
