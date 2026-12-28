@@ -24,6 +24,8 @@ local mod = MODULES[class]
 FatchysClassHelper = { class = class, modules = MODULES }
 -- shared "app changes" shown at the top of every class's List changes view (newest 5 update days are kept)
 FatchysClassHelper.appChanges = {
+  "2026-12-27: Stats tab, Raid Readiness (tank specs): short notes now explain that Defense is the one that matters most, Crush-proof is not realistically reachable, and Melee hit is only a bonus.",
+  "2026-12-27: Stats tab, Still Needed list: each piece now shows the enchant you chose, \"enchantment not chosen\", or that the piece cannot be fit with a kit or enchant.",
   "2026-12-27: Every class now has tonight's Stats tab changes: the two colored sections (worn gear plus current enchants, then target gear plus selected enchants), the enchant-counting fix, triggered-effect descriptions, the Ranged row fix, and filled-in enchant stats (Boots - Speed, Major Intellect).",
   "2026-12-27: Paladin Stats tab is now split into two clearly colored sections: 1 (blue) is what you are wearing now plus the enchants on it, 2 (green) is your target gear plus your selected enchants with the totals. Section 2's progress bars show what the stat would be with your targets and enchants.",
   "2026-12-27: Stats tab: an enchant you picked now counts on a worn item that has no enchant yet, and an enchant already on a worn item is never counted twice.",

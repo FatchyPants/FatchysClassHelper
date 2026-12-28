@@ -1627,7 +1627,14 @@ local function buildEntries()
       local src = ro and optSrc(ro) or nil
       X[#X + 1] = { item = tid, text = "|cffbbbbbb" .. label .. ":|r |cff" .. qhex(qual or 1) .. tostring(nm or ("item " .. tid)) .. "|r"
         .. (ro and ro.raid and ("|cffff8000 - " .. src .. "|r") or ("|cff999999" .. (src and src ~= "" and (" - " .. src) or "") .. "|r"))
-        .. "|cff999999" .. (where and (" (" .. where .. ")") or "") .. "|r" }
+        .. "|cff999999" .. (where and (" (" .. where .. ")") or "") .. "|r"
+        .. (function()
+          if not ENCH_KEY[label] then return "   |cff777777- piece cannot be fit with a kit or enchant|r" end
+          local en = chosenEnchantName(label)
+          if en and en ~= "" then return "   |cff66ccff- Enchant: " .. en .. "|r" end
+          if #enchantList(label) == 0 then return "   |cff777777- no kit or enchant available for this piece|r" end
+          return "   |cffffaa33- enchantment not chosen|r"
+        end)() }
     end
   end
   if needed == 0 then xt("Every targeted item is already equipped.") end

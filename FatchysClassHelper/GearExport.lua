@@ -1627,9 +1627,9 @@ local function buildEntries()
   local function chk(ok) return ok and "|cff00ff00[PASS]|r " or "|cffff6060[NOT YET]|r " end
   xh("RAID READINESS (with your chosen targets)")
   if tank then
-    xt(chk(defProj >= capDef) .. string.format("Crit immune: Defense %d (now %d), need %d", defProj, defCur, capDef))
-    xt(chk(totP >= CFG.crushCap) .. string.format("Crush-proof: total avoidance %.1f%% (now %.1f%%), need %.1f%%", totP, totC, CFG.crushCap))
-    xt(chk(hP >= CFG.hitCapMelee) .. string.format("Melee hit: %.1f%% (now %.1f%%), cap %d%%", hP, hC, CFG.hitCapMelee))
+    xt(chk(defProj >= capDef) .. string.format("Crit immune: Defense %d (now %d), need %d  |cff9a9a9a<< the one that matters most. You cannot get all three to PASS at once, so reach this first.|r", defProj, defCur, capDef))
+    xt(chk(totP >= CFG.crushCap) .. string.format("Crush-proof: total avoidance %.1f%% (now %.1f%%), need %.1f%%  |cff9a9a9a<< not realistically reachable, do not chase it|r", totP, totC, CFG.crushCap))
+    xt(chk(hP >= CFG.hitCapMelee) .. string.format("Melee hit: %.1f%% (now %.1f%%), cap %d%%  |cff9a9a9a<< a bonus; only worth it if it costs no Defense|r", hP, hC, CFG.hitCapMelee))
   elseif healer then
     xt(string.format("Healing power: %d (now %d)", hlC + d("Spell Power") + d("Healing Power"), hlC))
   else
@@ -1652,7 +1652,14 @@ local function buildEntries()
       local src = ro and optSrc(ro) or nil
       X[#X + 1] = { item = tid, text = "|cffbbbbbb" .. label .. ":|r |cff" .. qhex(qual or 1) .. tostring(nm or ("item " .. tid)) .. "|r"
         .. (ro and ro.raid and ("|cffff8000 - " .. src .. "|r") or ("|cff999999" .. (src and src ~= "" and (" - " .. src) or "") .. "|r"))
-        .. "|cff999999" .. (where and (" (" .. where .. ")") or "") .. "|r" }
+        .. "|cff999999" .. (where and (" (" .. where .. ")") or "") .. "|r"
+        .. (function()
+          if not ENCH_KEY[label] then return "   |cff777777- piece cannot be fit with a kit or enchant|r" end
+          local en = chosenEnchantName(label)
+          if en and en ~= "" then return "   |cff66ccff- Enchant: " .. en .. "|r" end
+          if #enchantList(label) == 0 then return "   |cff777777- no kit or enchant available for this piece|r" end
+          return "   |cffffaa33- enchantment not chosen|r"
+        end)() }
     end
   end
   if needed == 0 then xt("Every targeted item is already equipped.") end
