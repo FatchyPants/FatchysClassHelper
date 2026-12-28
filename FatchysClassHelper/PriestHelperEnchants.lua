@@ -3,7 +3,7 @@ if select(2, UnitClass("player")) ~= "PRIEST" and not FCH_PREVIEW then return en
 -- Stats are read from the game first: "item" = item ID, "spell" = enchant spell ID (used only if its name matches).
 -- "web" = backup values from WoW Forever pages. The addon uses them only when the game gives no number, and labels them "web value". "proc" = triggered effect, never counted as stats.
 PriestHelperEnchants = {
-  updated = "2026-12-21",
+  updated = "2026-12-28",
   holy = {
     head = {
       { name = "Arcanum of Focus", item = 18330, src = "Icy Veins", web = { ["Spell Damage"] = 8 } }, -- Icy Veins 2026-12-18
@@ -121,10 +121,12 @@ PriestHelperEnchants = {
     back = {
       { name = "Cloak - Greater Resistance", src = "Icy Veins", item = 273551, spell = 20014, web = { ["All Resistances"] = 5 } }, -- Icy Veins 2026-12-18
       { name = "Cloak - Lesser Shadow Resistance", spell = 13522, src = "Icy Veins (raid), LepreStore", web = { ["Shadow Resistance"] = 10 } },
+      { name = "Cloak - Superior Defense", src = "Timesaver", item = 273552, spell = 20015, web = { ["Armor"] = 70 } }, -- Timesaver 2026-12-28
     },
     chest = {
       { name = "Mystic Rugged Armor Kit", item = 252487, src = "Icy Veins", web = { ["Spell Power"] = 6, ["Bonus Armor"] = 40 } }, -- Icy Veins 2026-12-18
       { name = "Chest - Greater Stats", src = "Icy Veins", item = 273558, spell = 20025, web = { ["Stamina"] = 4, ["Intellect"] = 4, ["Spirit"] = 4 } }, -- Icy Veins 2026-12-18
+      { name = "Chest - Major Intellect", src = "Timesaver", web = { ["Intellect"] = 10 } }, -- Timesaver 2026-12-28
     },
     wrist = {
       { name = "Bracer - Greater Spellpower", src = "Icy Veins", item = 273606, spell = 1220624, web = { ["Spell Power"] = 16 } }, -- Icy Veins 2026-12-18
