@@ -39,11 +39,11 @@ MageHelperEnchants = {
     },
     feet = {
       { name = "Mystic Rugged Armor Kit", item = 252487, src = "Conquest Capped, Method", web = { ["Spell Power"] = 6, ["Bonus Armor"] = 40 } }, -- 2 sources 2026-12-14
-      { name = "Boots - Speed", src = "Conquest Capped, Method", spell = 1328948, web = {  } }, -- 2 sources 2026-12-14
+      { name = "Boots - Speed", src = "Conquest Capped, Method", spell = 1328948, web = { ["Run Speed %"] = 8 } }, -- 2 sources 2026-12-14
     },
     main = {
       { name = "Enchant 2H Weapon - Spellblasting", src = "Conquest Capped, Method", spell = 1219580, web = { ["Spell Power"] = 65 } }, -- 2 sources 2026-12-14
-      { name = "Enchant Weapon - Revelation", src = "Conquest Capped, Method", spell = 1248805, web = {  } }, -- 2 sources 2026-12-14
+      { name = "Enchant Weapon - Revelation", src = "Conquest Capped, Method", spell = 1248805, proc = true }, -- 2 sources 2026-12-14
       { name = "Enchant Weapon - Mighty Intellect", src = "Conquest Capped, Method", spell = 23804, web = { ["Intellect"] = 22 } }, -- 2 sources 2026-12-14
       { name = "Enchant 2H Weapon - Mighty Spell Power", src = "Conquest Capped", spell = 1248607, web = { ["Spell Power"] = 30 } }, -- 2 sources 2026-12-14
       { name = "Enchant Weapon - Spell Power", spell = 22749, src = "Timesaver", web = { ["Spell Power"] = 30 } },
@@ -88,11 +88,11 @@ MageHelperEnchants = {
     },
     feet = {
       { name = "Mystic Rugged Armor Kit", item = 252487, src = "Conquest Capped, Method", web = { ["Spell Power"] = 6, ["Bonus Armor"] = 40 } }, -- 2 sources 2026-12-14
-      { name = "Boots - Speed", src = "Conquest Capped, Method", spell = 1328948, web = {  } }, -- 2 sources 2026-12-14
+      { name = "Boots - Speed", src = "Conquest Capped, Method", spell = 1328948, web = { ["Run Speed %"] = 8 } }, -- 2 sources 2026-12-14
     },
     main = {
       { name = "Enchant 2H Weapon - Spellblasting", src = "Conquest Capped, Method", spell = 1219580, web = { ["Spell Power"] = 65 } }, -- 2 sources 2026-12-14
-      { name = "Enchant Weapon - Revelation", src = "Conquest Capped, Method", spell = 1248805, web = {  } }, -- 2 sources 2026-12-14
+      { name = "Enchant Weapon - Revelation", src = "Conquest Capped, Method", spell = 1248805, proc = true }, -- 2 sources 2026-12-14
       { name = "Enchant Weapon - Mighty Intellect", src = "Conquest Capped, Method", spell = 23804, web = { ["Intellect"] = 22 } }, -- 2 sources 2026-12-14
       { name = "Enchant 2H Weapon - Mighty Spell Power", src = "Conquest Capped", spell = 1248607, web = { ["Spell Power"] = 30 } }, -- 2 sources 2026-12-14
       { name = "Enchant Weapon - Spell Power", spell = 22749, src = "Timesaver", web = { ["Spell Power"] = 30 } },
@@ -137,11 +137,11 @@ MageHelperEnchants = {
     },
     feet = {
       { name = "Mystic Rugged Armor Kit", item = 252487, src = "Conquest Capped, Method", web = { ["Spell Power"] = 6, ["Bonus Armor"] = 40 } }, -- 2 sources 2026-12-14
-      { name = "Boots - Speed", src = "Conquest Capped, Method", spell = 1328948, web = {  } }, -- 2 sources 2026-12-14
+      { name = "Boots - Speed", src = "Conquest Capped, Method", spell = 1328948, web = { ["Run Speed %"] = 8 } }, -- 2 sources 2026-12-14
     },
     main = {
       { name = "Enchant 2H Weapon - Spellblasting", src = "Conquest Capped, Method", spell = 1219580, web = { ["Spell Power"] = 65 } }, -- 2 sources 2026-12-14
-      { name = "Enchant Weapon - Revelation", src = "Conquest Capped, Method", spell = 1248805, web = {  } }, -- 2 sources 2026-12-14
+      { name = "Enchant Weapon - Revelation", src = "Conquest Capped, Method", spell = 1248805, proc = true }, -- 2 sources 2026-12-14
       { name = "Enchant Weapon - Mighty Intellect", src = "Conquest Capped, Method", spell = 23804, web = { ["Intellect"] = 22 } }, -- 2 sources 2026-12-14
       { name = "Enchant 2H Weapon - Mighty Spell Power", src = "Conquest Capped", spell = 1248607, web = { ["Spell Power"] = 30 } }, -- 2 sources 2026-12-14
       { name = "Enchant Weapon - Spell Power", spell = 22749, src = "Timesaver", web = { ["Spell Power"] = 30 } },

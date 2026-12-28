@@ -1142,6 +1142,8 @@ GX.PROC_FX = {
   ["Weapon - Fiery"] = "often strikes for 40 extra Fire damage (about 6 procs a minute)",
   ["Thorium Shield Spike"] = "deals 20 to 30 damage to the attacker every time you block",
   ["Weapon - Revelation"] = "when a spell fails to crit, your next non-periodic spell gets +100% crit chance",
+  ["Enchant Weapon - Revelation"] = "when a spell fails to crit, your next non-periodic spell gets +100% crit chance",
+  ["Enchant Weapon - Insight"] = "on casting a spell, sometimes raises your Spirit by 100% for 10 sec",
 }
 local function enchantNote(e, st, how)
   if st then return statList(st) .. (how == "game" and ", read from game" or ", web value") end

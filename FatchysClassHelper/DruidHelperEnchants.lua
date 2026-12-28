@@ -39,13 +39,13 @@ DruidHelperEnchants = {
     },
     feet = {
       { name = "Mystic Rugged Armor Kit", item = 252487, src = "Conquest Capped, Method", web = { ["Spell Power"] = 6, ["Bonus Armor"] = 40 } }, -- 2 sources 2026-12-14
-      { name = "Boots - Speed", src = "Conquest Capped, Method", spell = 1328948, web = {  } }, -- 2 sources 2026-12-14
+      { name = "Boots - Speed", src = "Conquest Capped, Method", spell = 1328948, web = { ["Run Speed %"] = 8 } }, -- 2 sources 2026-12-14
     },
     main = {
       { name = "Enchant 2H Weapon - Spellblasting", src = "Conquest Capped, Method", spell = 1219580, web = { ["Spell Power"] = 65 } }, -- 2 sources 2026-12-22
       { name = "Enchant 2H Weapon - Mighty Spell Power", src = "Conquest Capped, Method", spell = 1248607, web = { ["Spell Power"] = 55 } }, -- 2 sources 2026-12-22
       { name = "Enchant Weapon - Spell Power", spell = 22749, src = "Conquest Capped, Method (one-hand)", web = { ["Spell Power"] = 30 } },
-      { name = "Enchant Weapon - Revelation", src = "Conquest Capped, Warcraft Tavern (one-hand)", spell = 1248805, web = {  } },
+      { name = "Enchant Weapon - Revelation", src = "Conquest Capped, Warcraft Tavern (one-hand)", spell = 1248805, proc = true },
       { name = "Enchant Weapon - Mighty Intellect", src = "Conquest Capped", spell = 23804, web = { ["Intellect"] = 22 } },
     },
     off = {
@@ -132,13 +132,13 @@ DruidHelperEnchants = {
     },
     feet = {
       { name = "Boots - Spirit", spell = 20024, src = "Conquest Capped, Method, Timesaver", web = { ["Spirit"] = 5 } },
-      { name = "Boots - Speed", src = "Icy Veins, Conquest Capped, Method", spell = 1328948, web = {  } },
+      { name = "Boots - Speed", src = "Icy Veins, Conquest Capped, Method", spell = 1328948, web = { ["Run Speed %"] = 8 } }, -- run speed 8%, 2 sources (Wowhead, Icy Veins) 2026-12-27
       { name = "Boots - Greater Stamina", spell = 20020, src = "Method" },
       { name = "Mystic Rugged Armor Kit", item = 252487, src = "Icy Veins", web = { ["Spell Power"] = 6, ["Bonus Armor"] = 40 } },
     },
     main = {
       { name = "Enchant 2H Weapon - Mighty Healing Power", src = "Icy Veins, Conquest Capped, Method", item = 273622, spell = 1248636, web = { ["Healing Power"] = 100, ["Spell Damage"] = 34 } },
-      { name = "Enchant Weapon - Insight", src = "Icy Veins, Conquest Capped, Method", item = 273627, spell = 1248757, web = {  } },
+      { name = "Enchant Weapon - Insight", src = "Icy Veins, Conquest Capped, Method", item = 273627, spell = 1248757, proc = true },
       { name = "Enchant Weapon - Mighty Spirit", src = "Icy Veins, Conquest Capped", item = 273576, spell = 23803, web = { ["Spirit"] = 22 } },
       { name = "Enchant Weapon - Healing Power", spell = 22750, src = "RankedBoost (one-hand)", web = { ["Healing Power"] = 55, ["Spell Damage"] = 19 } },
     },

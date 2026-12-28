@@ -35,13 +35,13 @@ WarlockHelperEnchants = {
     },
     feet = {
       { name = "Mystic Rugged Armor Kit", src = "Conquest Capped, Icy Veins", item = 252487, web = { ["Spell Power"] = 6, ["Bonus Armor"] = 40 } },
-      { name = "Boots - Speed", src = "Conquest Capped, Mobalytics, Icy Veins", spell = 1328948, web = {  } },
+      { name = "Boots - Speed", src = "Conquest Capped, Mobalytics, Icy Veins", spell = 1328948, web = { ["Run Speed %"] = 8 } }, -- run speed 8%, 2 sources (Wowhead, Icy Veins) 2026-12-27
       { name = "Boots - Greater Stamina", src = "Method", spell = 20020, web = { ["Stamina"] = 7 } },
     },
     main = {
       { name = "Enchant 2H Weapon - Spellblasting", src = "Mobalytics, Method, Conquest Capped, Icy Veins", spell = 1219580, web = { ["Spell Power"] = 65 } },
       { name = "Enchant Weapon - Spell Power", src = "Conquest Capped, Method, Icy Veins", spell = 22749, web = { ["Spell Power"] = 30 } },
-      { name = "Enchant Weapon - Revelation", src = "Conquest Capped", spell = 1248805, web = {  } },
+      { name = "Enchant Weapon - Revelation", src = "Conquest Capped", spell = 1248805, proc = true },
       { name = "Enchant Weapon - Mighty Intellect", src = "Conquest Capped", spell = 23804, web = { ["Intellect"] = 22 } },
     },
     off = {
@@ -80,13 +80,13 @@ WarlockHelperEnchants = {
     },
     feet = {
       { name = "Mystic Rugged Armor Kit", src = "Conquest Capped, Icy Veins", item = 252487, web = { ["Spell Power"] = 6, ["Bonus Armor"] = 40 } },
-      { name = "Boots - Speed", src = "Conquest Capped, Mobalytics, Icy Veins", spell = 1328948, web = {  } },
+      { name = "Boots - Speed", src = "Conquest Capped, Mobalytics, Icy Veins", spell = 1328948, web = { ["Run Speed %"] = 8 } }, -- run speed 8%, 2 sources (Wowhead, Icy Veins) 2026-12-27
       { name = "Boots - Greater Stamina", src = "Method", spell = 20020, web = { ["Stamina"] = 7 } },
     },
     main = {
       { name = "Enchant 2H Weapon - Spellblasting", src = "Mobalytics, Method, Conquest Capped, Icy Veins", spell = 1219580, web = { ["Spell Power"] = 65 } },
       { name = "Enchant Weapon - Spell Power", src = "Conquest Capped, Method, Icy Veins", spell = 22749, web = { ["Spell Power"] = 30 } },
-      { name = "Enchant Weapon - Revelation", src = "Conquest Capped", spell = 1248805, web = {  } },
+      { name = "Enchant Weapon - Revelation", src = "Conquest Capped", spell = 1248805, proc = true },
       { name = "Enchant Weapon - Mighty Intellect", src = "Conquest Capped", spell = 23804, web = { ["Intellect"] = 22 } },
     },
     off = {
@@ -126,13 +126,13 @@ WarlockHelperEnchants = {
     },
     feet = {
       { name = "Mystic Rugged Armor Kit", src = "Conquest Capped, Icy Veins", item = 252487, web = { ["Spell Power"] = 6, ["Bonus Armor"] = 40 } },
-      { name = "Boots - Speed", src = "Conquest Capped, Mobalytics, Icy Veins", spell = 1328948, web = {  } },
+      { name = "Boots - Speed", src = "Conquest Capped, Mobalytics, Icy Veins", spell = 1328948, web = { ["Run Speed %"] = 8 } }, -- run speed 8%, 2 sources (Wowhead, Icy Veins) 2026-12-27
       { name = "Boots - Greater Stamina", src = "Method", spell = 20020, web = { ["Stamina"] = 7 } },
     },
     main = {
       { name = "Enchant 2H Weapon - Spellblasting", src = "Mobalytics, Method, Conquest Capped, Icy Veins", spell = 1219580, web = { ["Spell Power"] = 65 } },
       { name = "Enchant Weapon - Spell Power", src = "Conquest Capped, Method, Icy Veins", spell = 22749, web = { ["Spell Power"] = 30 } },
-      { name = "Enchant Weapon - Revelation", src = "Conquest Capped", spell = 1248805, web = {  } },
+      { name = "Enchant Weapon - Revelation", src = "Conquest Capped", spell = 1248805, proc = true },
       { name = "Enchant Weapon - Mighty Intellect", src = "Conquest Capped", spell = 23804, web = { ["Intellect"] = 22 } },
     },
     off = {
