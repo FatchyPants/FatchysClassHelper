@@ -7,6 +7,7 @@
 ## SavedVariablesPerCharacter: GearExportCharDB, MageHelperCharDB, PriestHelperCharDB, WarriorHelperCharDB, RogueHelperCharDB, WarlockHelperCharDB, ShamanHelperCharDB, DruidHelperCharDB, HunterHelperCharDB
 
 FatchysClassHelperPreview.lua
+FatchysDrops.lua
 GearExportData.lua
 GearExportEnchants.lua
 GearExportQuestData.lua

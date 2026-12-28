@@ -1148,6 +1148,17 @@ local function enchantNote(e, st, how)
   end
   return "stats not readable, not counted"
 end
+-- short plain-words effect of an enchant or kit (stats, or the triggered effect)
+function GX.enchFx(e)
+  if not e then return nil end
+  local st = enchantStats(e)
+  if st then return statList(st) end
+  if e.proc then return e.fx or GX.PROC_FX[e.name] or "triggered effect" end
+  return nil
+end
+function GX.kitFor(label)
+  for _, e in ipairs(enchantList(label)) do if e.name:find("Kit", 1, true) then return e end end
+end
 local function chooseEnchant(label, name)
   local db = DB()
   db.specEnchants = db.specEnchants or {}
@@ -1213,6 +1224,11 @@ local function openMenu(label, anchor)
     local sub = o.raid and ((o.boss or "?") .. "  -  " .. (o.raidName or "?")) or GX.srcText(o)
     if o.guess then sub = sub .. "  -  my pick" end
     if o.sim then sub = sub .. "  -  simulator pick" end
+    do
+      local DR = _G.FatchysDrops
+      local dp = DR and DR.best(nm or o.name)
+      if dp then sub = sub .. "  -  |cffe6b840" .. DR.fmt(dp) .. " drop|r" end
+    end
     local partner = PARTNER_OF[label]
     if partner and getTargets()[partner] == o.id then
       sub = sub .. "  |cffffa500(already your " .. partner .. " target)|r"
@@ -1712,6 +1728,14 @@ local COLW = { name = 140, cur = 100, proj = 112, chg = 62, note = 284 }
 
 local collapsed = {}
 for k, nm in pairs(SPECS) do collapsed[k .. "STILL NEEDED FOR " .. string.upper(nm)] = true end
+function GX.dropLine(id)
+  local DR = _G.FatchysDrops
+  if not (DR and id) then return nil end
+  local nm = itemInfo(id)
+  local p, boss = DR.best(nm)
+  if not p then return nil end
+  return "|cffe6b840" .. DR.fmt(p) .. " drop|r |cff8b93a7" .. tostring(boss) .. "|r"
+end
 function GX.isCol(key)
   local v = collapsed[key]
   if v ~= nil then return v and true or false end
@@ -2018,6 +2042,25 @@ local function createRow(idx, s)
   row.enchBtn = flatButton(row, 80, 20, "Enchantments", true)
   row.enchBtn:SetPoint("TOPLEFT", 4, -78)
   row.enchBtn:SetScript("OnClick", function(self) openEnchantMenu(label, self) end)
+  row.enchBtn:HookScript("OnEnter", function(self)
+    GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+    GameTooltip:SetText("Enchantments - " .. label)
+    local cn = chosenEnchantName(label)
+    local ce = cn and findEnchant(label, cn)
+    if ce then
+      GameTooltip:AddLine(cn, 0.4, 0.8, 1)
+      GameTooltip:AddLine(GX.enchFx(ce) or "stats not readable", 1, 1, 1, true)
+    else
+      GameTooltip:AddLine("None selected. Click to pick one.", 0.6, 0.6, 0.6)
+    end
+    local ke = GX.kitFor(label)
+    if ke and ke.name ~= cn then
+      GameTooltip:AddLine(" ")
+      GameTooltip:AddLine("Kit: " .. ke.name .. " - " .. (GX.enchFx(ke) or "stats not readable"), 0.7, 0.75, 0.85, true)
+    end
+    GameTooltip:Show()
+  end)
+  row.enchBtn:HookScript("OnLeave", function() GameTooltip:Hide() end)
   row.enchBtn:Hide()
   row.cmpBtn = flatButton(row, 80, 20, "Compare", true)
   row.cmpBtn:SetPoint("TOPLEFT", 4, -54)
@@ -3388,7 +3431,29 @@ refresh = function()
       for _, wtxt in ipairs(r.warnings or {}) do
         if wtxt == "No enchant" then needs[#needs + 1] = "enchant" elseif wtxt == "No armor kit" then needs[#needs + 1] = "kit" end
       end
-      local needTxt = #needs > 0 and ("|cffff9a3cneeds " .. table.concat(needs, " + ") .. "|r") or ""
+      local needTxt = ""
+      do
+        local nl = {}
+        local needEnch, needKit = false, false
+        for _, w2 in ipairs(needs) do if w2 == "enchant" then needEnch = true elseif w2 == "kit" then needKit = true end end
+        local en = chosenEnchantName(r.labelBase)
+        local enIsKit = en and en ~= "" and en:find("Kit", 1, true) and true or false
+        if needEnch and not enIsKit then
+          if en and en ~= "" then
+            local fx = GX.enchFx(findEnchant(r.labelBase, en))
+            nl[#nl + 1] = "|cffff9a3cNeeds your target enchant:|r |cff66ccff" .. en .. "|r" .. (fx and ("  |cffb8c0d8(" .. fx .. ")|r") or "")
+          else nl[#nl + 1] = "|cffff9a3cNeeds your target enchant:|r |cff9a9a9anone selected|r" end
+        end
+        if needKit or (needEnch and enIsKit) then
+          local ke = enIsKit and findEnchant(r.labelBase, en) or GX.kitFor(r.labelBase)
+          local kfx = ke and GX.enchFx(ke)
+          nl[#nl + 1] = "|cffff9a3cNeeds your target armor kit|r" .. (ke and (":  |cff66ccff" .. ke.name .. "|r" .. (kfx and ("  |cffb8c0d8(" .. kfx .. ")|r") or "")) or "")
+        end
+        if #nl == 0 and (r.targetID or r.curItemID) and (not ENCH_KEY[r.labelBase] or #enchantList(r.labelBase) == 0) then
+          nl[#nl + 1] = "|cff8b93a7No kit or enchant available for item|r"
+        end
+        needTxt = table.concat(nl, "\n")
+      end
       -- on the BiS list for this slot (same rank the character window shows), even when it is not the target you picked
       local listRank = r.curItemID and ui.rankOf(r.labelBase, r.curItemID) or nil
       local tagTxt = ""
@@ -3437,8 +3502,12 @@ refresh = function()
           if n > 4 then lines[#lines + 1] = "|cff8b93a7+" .. (n - 4) .. " more|r" end
           r.diffText:SetText(tagTxt .. (tagTxt ~= "" and #lines > 0 and "\n" or "") .. table.concat(lines, "\n"))
         end
+        if r.targetID and GX.dropLine then
+          local dl = GX.dropLine(r.targetID)
+          if dl then r.tgtText:SetText((r.tgtText:GetText() or "") .. "\n" .. dl) end
+        end
         for _, fsx in ipairs({ r.curText, r.tgtText, r.diffText }) do
-          if fsx.SetWordWrap then pcall(fsx.SetWordWrap, fsx, open) end
+          if fsx.SetWordWrap then pcall(fsx.SetWordWrap, fsx, open or fsx == r.diffText) end
         end
         if r.lbl then r.lbl:SetText("|cff6b7080" .. (open and "-" or "+") .. "|r " .. r.labelBase) end
         if open and #enchantList(r.labelBase) > 0 then r.enchBtn:Show() else r.enchBtn:Hide() end

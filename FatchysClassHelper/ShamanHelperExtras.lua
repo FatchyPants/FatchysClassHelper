@@ -864,12 +864,18 @@ local function rbtn(parent, x, y, w, h)
     b.fs = b:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
     b.fs:SetJustifyH("LEFT")
     b.fs:SetWordWrap(false)
+    b.pct = b:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    b.pct:SetJustifyH("RIGHT")
+    b.pct:SetWordWrap(false)
+    b.pct:SetPoint("RIGHT", b, "RIGHT", -8, 0)
+    b.pct:SetWidth(56)
     bpool[bused] = b
   end
   b.itemID, b.action = nil, nil
   b:SetScript("OnEnter", nil); b:SetScript("OnLeave", nil); b:SetScript("OnClick", nil)
   b.icon:Hide()
   b.fs:SetText(""); b.fs:Hide()
+  if b.pct then b.pct:SetText(""); b.pct:Hide() end
   b:ClearAllPoints()
   b:SetPoint("TOPLEFT", parent, "TOPLEFT", x, -y)
   b:SetSize(w, h)
@@ -902,7 +908,7 @@ local function itemInfoOf(id)
   return name, link, quality, icon
 end
 
-local function itemRow(parent, x, y, w, id, fallbackName, listed)
+local function itemRow(parent, x, y, w, id, fallbackName, listed, zoneName)
   local b = rbtn(parent, x, y, w, 24)
   local name, link, quality, icon = itemInfoOf(id)
   b.icon:SetTexture(icon or "Interface\\Icons\\INV_Misc_QuestionMark")
@@ -911,9 +917,19 @@ local function itemRow(parent, x, y, w, id, fallbackName, listed)
   if quality and ITEM_QUALITY_COLORS and ITEM_QUALITY_COLORS[quality] and ITEM_QUALITY_COLORS[quality].hex then col = ITEM_QUALITY_COLORS[quality].hex end
   b.fs:ClearAllPoints()
   b.fs:SetPoint("LEFT", b, "LEFT", 30, 0)
-  b.fs:SetWidth(w - 34)
+  b.fs:SetWidth(w - 94)
   b.fs:SetText(col .. (name or fallbackName or ("item " .. id)) .. "|r" .. (listed and "  |cffa335eeBiS|r" or ""))
   b.fs:Show()
+  if b.pct then
+    local D = _G.FatchysDrops
+    local p, boss
+    if D and zoneName then
+      p, boss = D.pct(zoneName, name)
+      if not p then p, boss = D.pct(zoneName, fallbackName) end
+    end
+    if p then b.pct:SetText("|cffe6b840" .. D.fmt(p) .. "|r") else b.pct:SetText("|cff6b7080no data|r") end
+    b.pct:Show()
+  end
   b.itemID, b.itemName = id, name or fallbackName
   b:SetScript("OnEnter", function(self)
     if GameTooltip then
@@ -1052,7 +1068,9 @@ local function renderLoot(parent, width, cfg)
   end
   y = y + 30
   local f = put(parent, 10, y, MUTED .. cfg.intro .. "|r", width - 40)
-  y = y + (tonumber(f:GetStringHeight()) or 16) + 14
+  y = y + (tonumber(f:GetStringHeight()) or 16) + 4
+  local fn = put(parent, 10, y, "|cff6b7080Drop % comes from published WoW Forever loot tables. \"no data\" means no number is published for that item yet.|r", width - 40)
+  y = y + (tonumber(fn:GetStringHeight()) or 14) + 10
   -- summary cards
   local bestName, bestN, lastRun = "none yet", 0, nil
   for _, d in ipairs(rl) do
@@ -1199,7 +1217,7 @@ local function renderLoot(parent, width, cfg)
         for i, it in ipairs(bo.items) do
           local cx = 24 + ((i - 1) % 2) * (colW + 8)
           local cy = y + math.floor((i - 1) / 2) * 24
-          itemRow(parent, cx, cy, colW, it[1], it[2], listed[it[1]] and true or false)
+          itemRow(parent, cx, cy, colW, it[1], it[2], listed[it[1]] and true or false, d.name)
         end
         y = y + rows * 24 + 8
       end
