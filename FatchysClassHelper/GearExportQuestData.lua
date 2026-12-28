@@ -43,7 +43,7 @@ GearExportQuests = {
     again = { buy = true, text = "Deliana in Ironforge (Alliance) or Mokvar in Orgrimmar (Horde) sells the Soulforge pieces for gold once you finish the whole chain." },
     againItem = { [22150] = { text = "No other way found: Falrin's Vendetta is a one-time quest." }, [22149] = { text = "No other way found: Falrin's Vendetta is a one-time quest." } },
     steps = {
-      { n = "An Earnest Proposition", a = ids({ 8905, 8912 }), h = ids({ 8913, 8920 }, 97411, 84147), pick = QG,
+      { n = "An Earnest Proposition", a = ids({ 8905, 8912 }), h = ids({ 8913, 8920 }, 97411), pick = QG,
         todo = { Alliance = "Bring your Lightforge Bracers, 15 Winterspring blood samples and 20g.", Horde = "Bring your Lightforge Bracers, 15 Silithus venom samples and 20g." },
         gives = { 226970, 226985, 226977 } },
       { n = "A Supernatural Device", a = { 8922 }, h = { 8923 }, pick = QG, todo = "Take the sealed container to Mux Manascrambler in Tanaris." },
@@ -257,6 +257,15 @@ GearExportQuests = {
     again = { text = "No other way found: the quest is a one-time reward." },
     steps = {
       { n = "Deadliest Catch", ids = { 89015, 91611 }, pick = { text = "Azshara" }, todo = "Do the Deadliest Catch quest in Azshara and choose Bad Hat.", gives = { 260212 } },
+    },
+  },
+  {
+    key = "aurius", title = "Aurius' Reckoning (Blood of the Martyr)", level = 55,
+    note = "Both factions. You need The Medallion of Faith from Malor the Zealous's chest in Stratholme (Live side) before Aurius in the Undead side will give the quest. Choose Blood of the Martyr (the other reward is Will of the Martyr).",
+    again = { text = "No other way found: the quest is a one-time reward." },
+    steps = {
+      { n = "The Medallion of Faith", ids = { 5122 }, pick = { text = "Aurius, Stratholme (Undead side). Get the Medallion of Faith from Malor the Zealous's chest in the Live side first" }, todo = "Bring the Medallion of Faith to Aurius." },
+      { n = "Aurius' Reckoning", ids = { 5125 }, pick = { text = "Aurius, Stratholme (Undead side)" }, todo = "Fight Baron Rivendare with Aurius' help, then turn the quest in and choose Blood of the Martyr.", gives = { 17045 } },
     },
   },
   {

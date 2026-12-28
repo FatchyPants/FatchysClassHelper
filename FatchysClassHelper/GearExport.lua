@@ -243,7 +243,7 @@ local function buildReport()
   ratingsReport(add)
   add("")
 
-  add("== STAT BREAKDOWN (current skill tree and gear vs current skill tree and selected gear) ==")
+  add("== STAT BREAKDOWN (1: what you wear now; 2: with your target gear and selected enchants) ==")
   local okP, projLines = pcall(GX.projectionLines)
   if okP and projLines then
     for _, ln in ipairs(projLines) do add(ln) end
@@ -1136,9 +1136,20 @@ local function statList(st)
   for _, k in ipairs(sortedKeys(st)) do parts[#parts + 1] = statText(st[k], k) end
   return table.concat(parts, ", ")
 end
+-- plain-words description of triggered effects (an entry may also carry its own fx = "...")
+GX.PROC_FX = {
+  ["Weapon - Crusader"] = "often heals you for 75 to 125 and gives +100 Strength for 15 sec",
+  ["Weapon - Fiery"] = "often strikes for 40 extra Fire damage (about 6 procs a minute)",
+  ["Thorium Shield Spike"] = "deals 20 to 30 damage to the attacker every time you block",
+  ["Weapon - Revelation"] = "when a spell fails to crit, your next non-periodic spell gets +100% crit chance",
+}
 local function enchantNote(e, st, how)
   if st then return statList(st) .. (how == "game" and ", read from game" or ", web value") end
-  return e.proc and "triggered effect, not counted as stats" or "stats not readable, not counted"
+  if e.proc then
+    local fx = e.fx or GX.PROC_FX[e.name]
+    return fx and ("triggered effect: " .. fx .. " (not counted as stats)") or "triggered effect, not counted as stats"
+  end
+  return "stats not readable, not counted"
 end
 local function chooseEnchant(label, name)
   local db = DB()
@@ -1352,6 +1363,19 @@ local function gatherSlots()
     cur[label] = cs
     tgt[label] = cs
     local tid = effectiveTarget(label, targets)
+    do -- keeping this item: a chosen enchant counts when the worn item has no enchant on it yet
+      local curID0 = link and tonumber(link:match("item:(%d+)"))
+      local ench0 = link and tonumber(link:match("item:%d+:(%d*)")) or 0
+      if link and (not tid or curID0 == tid) and ench0 == 0 then
+        local est0 = chosenEnchantStats(label)
+        if est0 then
+          local copy = {}
+          for k, v in pairs(cs) do copy[k] = v end
+          for k, v in pairs(est0) do copy[k] = (copy[k] or 0) + v end
+          tgt[label] = copy
+        end
+      end
+    end
     if tid then
       local curID = link and tonumber(link:match("item:(%d+)"))
       if curID ~= tid then
@@ -1588,11 +1612,11 @@ local function buildEntries()
   if tb.noText > 0 then text(tb.noText .. " talents had no readable text yet; reopen the window to retry.") end
   if loading > 0 then text(loading .. " selected items are still loading, so they are not counted yet.") end
   if apiDef then
-    text("Defense is read directly from the game (it already includes talents and buffs). The second column adds the Defense on your chosen items.")
+    text("Defense is read directly from the game (it already includes talents and buffs). Section 2 adds the Defense on your chosen target items and selected enchants.")
   elseif not calibrated then
     text("Defense could not be read right now (the game can hide it in some situations), so it is estimated as level x5 + gear + talents. Type /paldef followed by the Defense number on your character sheet to calibrate it.")
   end
-  text("~ marks estimates from Classic formulas against a level " .. bossL .. " boss. The second column keeps your current skill tree (talents) and swaps in each chosen target item; slots with no target stay as they are.")
+  text("~ marks estimates from Classic formulas against a level " .. bossL .. " boss. Section 2 keeps your current talents, swaps in each chosen target item and adds your selected enchants (an enchant already on a worn item is not counted twice); slots with no target stay as they are.")
 
   ---------------- Raid readiness + still-needed list (inserted at the top)
   local X = {}
@@ -1630,8 +1654,51 @@ local function buildEntries()
     end
   end
   if needed == 0 then xt("Every targeted item is already equipped.") end
-  for i2, e in ipairs(X) do table.insert(E, extraAt + i2 - 1, e) end
-  return E
+  -- Split the stat table into two clear sections: what you wear now, and what your targets plus chosen enchants give.
+  local head, stat, tail = {}, {}, {}
+  do
+    local group = "stat"
+    for i2 = 2, #E do
+      local e = E[i2]
+      if e.header then
+        group = (e.header:find("^TALENT PLAN") or e.header == "NOTES") and "tail" or "stat"
+      end
+      if group == "tail" then tail[#tail + 1] = e else stat[#stat + 1] = e end
+    end
+  end
+  local function nowNote(n)
+    if not n then return n end
+    local pre, c = n:match("^(.-: )(.-) %-> .*$")
+    if pre then return pre .. c end
+    return n
+  end
+  local E2 = {}
+  for _, e in ipairs(X) do E2[#E2 + 1] = e end
+  E2[#E2 + 1] = { header = "1. WHAT YOU ARE CURRENTLY WEARING PLUS YOUR CURRENT ENCHANTS", banner = 1 }
+  E2[#E2 + 1] = { cols = "now" }
+  for _, e in ipairs(stat) do
+    if e.header then
+      E2[#E2 + 1] = { header = "NOW: " .. e.header }
+    elseif e.name then
+      local o2 = {}
+      for k, v in pairs(e.o or {}) do o2[k] = v end
+      o2.note = nowNote(o2.note)
+      E2[#E2 + 1] = { name = e.name, cur = e.cur, only = true, o = o2 }
+    else
+      E2[#E2 + 1] = e
+    end
+  end
+  E2[#E2 + 1] = { header = "2. YOUR TARGET GEAR PLUS YOUR SELECTED ENCHANTS (totals)", banner = 2 }
+  E2[#E2 + 1] = { cols = "tgt" }
+  for _, e in ipairs(stat) do
+    if e.header then
+      E2[#E2 + 1] = { header = "TARGETS: " .. e.header }
+    else
+      E2[#E2 + 1] = e
+    end
+  end
+  for _, e in ipairs(tail) do E2[#E2 + 1] = e end
+  return E2
 end
 
 local panel, pool
@@ -1737,17 +1804,35 @@ local function renderPanel(y0)
     end
     if L.cur.SetWordWrap then L.cur:SetWordWrap(false); L.proj:SetWordWrap(false) end
     if e.header then
-      setColor(L.bg, 0.105, 0.125, 0.175, 1)
-      L.name:SetText("|cffffd100" .. (collapsed[spec .. e.header] and "[+] " or "[-] ") .. e.header .. "|r")
+      local mark = collapsed[spec .. e.header] and "[+] " or "[-] "
+      if e.banner == 1 then
+        setColor(L.bg, 0.10, 0.32, 0.62, 1)
+        L.name:SetText("|cffffffff" .. mark .. ">>>>>  " .. e.header .. "  <<<<<|r")
+      elseif e.banner == 2 then
+        setColor(L.bg, 0.10, 0.50, 0.22, 1)
+        L.name:SetText("|cffffffff" .. mark .. ">>>>>  " .. e.header .. "  <<<<<|r")
+      else
+        if e.header:find("^NOW: ") then setColor(L.bg, 0.08, 0.15, 0.27, 1)
+        elseif e.header:find("^TARGETS: ") then setColor(L.bg, 0.08, 0.20, 0.12, 1)
+        else setColor(L.bg, 0.105, 0.125, 0.175, 1) end
+        L.name:SetText("|cffffd100" .. mark .. e.header .. "|r")
+      end
     elseif e.cols then
       setColor(L.bg, 0.12, 0.145, 0.205, 1)
       L.name:SetWidth(COLW.name)
-      L.name:SetText("|cffffd100STAT BREAKDOWN|r")
       if L.cur.SetWordWrap then L.cur:SetWordWrap(true); L.proj:SetWordWrap(true) end
-      L.cur:SetText("|cffffd100Current Skill Tree\nand Gear|r")
-      L.proj:SetText("|cffffd100Current Skill Tree\nand Selected Gear|r")
-      L.chg:SetText("|cffffd100Change|r")
-      L.note:SetText("|cffffd100Notes and caps|r")
+      if e.cols == "now" then
+        L.name:SetText("|cffffd100STAT|r")
+        L.cur:SetText("|cffffd100Total now\n(gear + enchants)|r")
+        L.proj:SetText(""); L.chg:SetText("")
+        L.note:SetText("|cffffd100Caps|r")
+      else
+        L.name:SetText("|cffffd100STAT|r")
+        L.cur:SetText("|cffffd100Total now|r")
+        L.proj:SetText("|cffffd100With targets\n+ enchants|r")
+        L.chg:SetText("|cffffd100Change|r")
+        L.note:SetText("|cffffd100Notes and caps|r")
+      end
     elseif e.text then
       setColor(L.bg, 0.08, 0.08, 0.10, 1)
       L.name:SetText(e.item and e.text or ("|cffbbbbbb" .. e.text .. "|r"))
@@ -1755,23 +1840,23 @@ local function renderPanel(y0)
       if used % 2 == 0 then setColor(L.bg, 0.085, 0.10, 0.145, 1) else setColor(L.bg, 0.07, 0.082, 0.118, 1) end
       L.name:SetText(e.name)
       L.cur:SetText(fmtVal(e.cur, e.o))
-      L.proj:SetText(fmtVal(e.proj, e.o))
-      L.chg:SetText(chgText(e.cur, e.proj, e.o))
+      L.proj:SetText(e.only and "" or fmtVal(e.proj, e.o))
+      L.chg:SetText(e.only and "" or chgText(e.cur, e.proj, e.o))
       L.note:SetText(e.o.note or "")
     end
     local o = e.o
-    if o and o.cap and o.cap > 0 and e.cur and e.proj then
+    if o and o.cap and o.cap > 0 and e.cur and (e.proj or e.only) then
       local W = COLW.note
       local function clamp(v) return math.max(0, math.min(1, v / o.cap)) end
       L.barBg:ClearAllPoints(); L.barBg:SetPoint("TOPLEFT", panel, "TOPLEFT", COLX.note, -y - 18)
       L.barBg:SetSize(W, 4); setColor(L.barBg, 0.03, 0.03, 0.04, 1); L.barBg:Show()
       L.barFill:ClearAllPoints(); L.barFill:SetPoint("TOPLEFT", panel, "TOPLEFT", COLX.note, -y - 18)
-      L.barFill:SetSize(math.max(1, clamp(e.cur) * W), 4)
-      if e.cur >= o.cap then setColor(L.barFill, 0.1, 0.85, 0.2, 1) else setColor(L.barFill, 1, 0.6, 0.1, 1) end
+      -- section 1 (only) shows what you wear now; section 2 shows what the targets and enchants would give
+      local bv = e.only and e.cur or e.proj
+      L.barFill:SetSize(math.max(1, clamp(bv) * W), 4)
+      if bv >= o.cap then setColor(L.barFill, 0.1, 0.85, 0.2, 1) else setColor(L.barFill, 1, 0.6, 0.1, 1) end
       L.barFill:Show()
-      L.barMark:ClearAllPoints()
-      L.barMark:SetPoint("TOPLEFT", panel, "TOPLEFT", COLX.note + math.min(W - 2, clamp(e.proj) * W), -y - 16)
-      L.barMark:SetSize(2, 8); setColor(L.barMark, 0.4, 0.8, 1, 1); L.barMark:Show()
+      L.barMark:Hide()
     else
       L.barBg:Hide(); L.barFill:Hide(); L.barMark:Hide()
     end
@@ -1794,9 +1879,12 @@ GX.projectionLines = function()
     if e.header then
       out[#out + 1] = "-- " .. e.header
     elseif e.cols then
-      out[#out + 1] = "Stat | Current Skill Tree and Gear | Current Skill Tree and Selected Gear | Change | Notes"
+      out[#out + 1] = (e.cols == "now") and "Stat | Total now (gear + enchants) | Caps"
+        or "Stat | Total now | With targets + selected enchants | Change | Notes"
     elseif e.text then
       out[#out + 1] = plain(e.text)
+    elseif e.only then
+      out[#out + 1] = string.format("%s | %s | %s", e.name, fmtVal(e.cur, e.o), plain(e.o.note or ""))
     else
       out[#out + 1] = string.format("%s | %s | %s | %s | %s", e.name, fmtVal(e.cur, e.o),
         fmtVal(e.proj, e.o), plain(chgText(e.cur, e.proj, e.o)), plain(e.o.note or ""))
@@ -3083,9 +3171,11 @@ refresh = function()
         row.diffText:SetText("")
       else
         local lines = itemLines(tid)
-        if #lines == 0 then
+        local loaded = #lines == 0 and itemInfo(tid) ~= nil -- game knows the item but it has no stat lines (e.g. a plain libram)
+        if #lines == 0 and not loaded then
           requestLoad(tid)
-          row.tgtText:SetText("|cffffff00Loading item data...|r")
+          local nm = tname or (ro0 and ro0.name) or (ro and ro.name)
+          row.tgtText:SetText((nm and ("|cff" .. qh .. tostring(nm) .. "|r\n") or "") .. "|cffffff00Loading item data...|r")
           row.diffText:SetText("")
         else
           local tstats, tfx = parseStats(lines)

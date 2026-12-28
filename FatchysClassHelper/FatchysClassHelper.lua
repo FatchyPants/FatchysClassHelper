@@ -24,6 +24,10 @@ local mod = MODULES[class]
 FatchysClassHelper = { class = class, modules = MODULES }
 -- shared "app changes" shown at the top of every class's List changes view (newest 5 update days are kept)
 FatchysClassHelper.appChanges = {
+  "2026-12-27: Paladin Stats tab is now split into two clearly colored sections: 1 (blue) is what you are wearing now plus the enchants on it, 2 (green) is your target gear plus your selected enchants with the totals. Section 2's progress bars show what the stat would be with your targets and enchants.",
+  "2026-12-27: Stats tab: an enchant you picked now counts on a worn item that has no enchant yet, and an enchant already on a worn item is never counted twice.",
+  "2026-12-27: Enchantments list: triggered effects (Crusader, Fiery, Revelation, Thorium Shield Spike) now say what they do. Many enchants and armor kits that showed no stats now have them (marked \"web value\" when the game gives no number).",
+  "2026-12-27: Gear tab: the Ranged/Libram row no longer gets stuck on \"Loading item data...\". Paladin gear, enchant and quest lists refreshed again.",
   "2026-12-27: Shaman gear, enchant and quest lists refreshed, and raid loot updated for Barrow Deeps and Hyjal for every class.",
   "2026-12-26: Rogue and Warlock gear, enchant and quest lists refreshed from this week's full update.",
   "2026-12-23: Undermine Reals (and the \"Real gathered today\" marks on the Dungeons tab) now reset every day at 15:00 UTC, which is 8:00 AM in Arizona.",
