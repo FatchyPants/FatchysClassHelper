@@ -965,12 +965,12 @@ local function itemRow(parent, x, y, w, id, fallbackName, listed, zoneName)
   b.fs:Show()
   if b.pct then
     local D = _G.FatchysDrops
-    local p, boss
+    local p, boss, cl
     if D and zoneName then
-      p, boss = D.pct(zoneName, name)
-      if not p then p, boss = D.pct(zoneName, fallbackName) end
+      p, boss, cl = D.pct2(zoneName, name)
+      if not p then p, boss, cl = D.pct2(zoneName, fallbackName) end
     end
-    if p then b.pct:SetText("|cffe6b840" .. D.fmt(p) .. "|r") else b.pct:SetText("|cff6b7080no data|r") end
+    if p then b.pct:SetText(D.col(cl) .. D.fmt(p) .. D.tag(cl) .. "|r") else b.pct:SetText("|cff6b7080not known yet|r") end
     b.pct:Show()
   end
   b.itemID, b.itemName = id, name or fallbackName

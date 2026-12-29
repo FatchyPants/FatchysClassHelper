@@ -1330,3 +1330,46 @@ function D.fmt(p)
   if p < 0.1 then return "<0.1%" end
   return string.format("%.1f%%", p)
 end
+-- Classic (1.12) drop chances from pfQuest data (github.com/shagu/pfQuest, best single mob per item). Used ONLY when no Forever rate is known above.
+-- Forever may have changed these. Raid items of Hyjal Summit, Barrow Deeps and Onyxia are never filled from here.
+D.classic = {
+  ["battlechaser's greaves"]={0.92,"Dark Keeper Vorfalk"},
+  ["belt of the ordained"]={0.02,"Risen Bonewarder"},
+  ["book of the dead"]={1.37,"Balnazzar"},
+  ["bracers of valor"]={3,"Blackhand Iron Guard"},
+  ["devout belt"]={3.5,"Blackhand Summoner"},
+  ["devout bracers"]={4,"Crimson Priest"},
+  ["dreadmist wraps"]={3,"Lorekeeper Polkelt"},
+  ["embrace of the wind serpent"]={2,"Avatar of Hakkar"},
+  ["lady maye's pendant"]={9.56,"Lieutenant General Nokhor"},
+  ["lightforge bracers"]={5,"Lord Alexei Barov"},
+  ["magister's belt"]={3,"Crimson Battle Mage"},
+  ["magister's bindings"]={2.25,"Rage Talon Fire Tongue"},
+  ["magister's gloves"]={3,"Doctor Theolen Krastinov"},
+  ["marksman bands"]={0.75,"Wildspawn Betrayer"},
+  ["plaguehound leggings"]={0.05,"Fleshflayer Ghoul"},
+  ["shadowcraft bracers"]={3.5,"Instructor Malicia"},
+  ["stratholme militia shoulderguard"]={0.04,"Crimson Priest"},
+  ["the lion horn of stormwind"]={0.2,"Captain Balinda Stonehearth"},
+  ["wand of arcane potency"]={2.06,"Residual Monstrosity"},
+  ["wand of eternal light"]={0.75,"Watchman Doomgrip"},
+}
+D.raidZones = { ["hyjal summit"] = true, ["barrow deeps"] = true, ["onyxia's lair"] = true }
+function D.best2(itemName)
+  local p, b, z = D.best(itemName)
+  if p then return p, b, z, false end
+  local e = itemName and D.classic[tostring(itemName):lower()]
+  if e then return e[1], e[2], nil, true end
+  return nil
+end
+function D.pct2(zoneName, itemName)
+  local p, b = D.pct(zoneName, itemName)
+  if p then return p, b, false end
+  if zoneName and not D.raidZones[tostring(zoneName):lower()] then
+    local e = itemName and D.classic[tostring(itemName):lower()]
+    if e then return e[1], e[2], true end
+  end
+  return nil
+end
+function D.tag(isClassic) return isClassic and " (Classic)" or "" end
+function D.col(isClassic) return isClassic and "|cffb09a5a" or "|cffe6b840" end

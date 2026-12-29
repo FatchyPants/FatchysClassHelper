@@ -24,6 +24,7 @@ local mod = MODULES[class]
 FatchysClassHelper = { class = class, modules = MODULES }
 -- shared "app changes" shown at the top of every class's List changes view (newest 5 update days are kept)
 FatchysClassHelper.appChanges = {
+  "2026-12-29: Drop chances: 20 more dungeon and world drops now show a chance, in a duller color with (Classic) next to it, because it is the original Classic rate and Forever may have changed it. Items that do not drop now say what they are where a drop chance would be: Crafted, Quest, Vendor, Reputation, PvP, Darkmoon Faire, Tier token or World drop. Raid items of Hyjal Summit, Barrow Deeps and Onyxia still have no published chance, so the Raids tab now says \"not known yet\" instead of \"no data\".",
   "2026-12-29: Hunter: new PETS section at the bottom of the Talents tab. Best 5 pets for each spec, all 18 families ranked by tier with their unique ability and damage modifier, and rare pets worth taming with level and location. Ranks come from five guides, so close ranks are a tie.",
   "2026-12-28: Gear tab: a slot with its target enchant or armor kit says \"Target enchant on item\" or \"Target armor kit on item\" with what it does, in green. A missing one says \"Needs your target...\" in red. Armor kits that give Defense and Stamina are now recognized as kits.",
   "2026-12-28: Hunter: new Quiver slot with best-in-slot quivers for all three specs (Harpy Hide Quiver, Ancient Sinew Wrapped Lamina, Ribbly's Quiver, Quickdraw Quiver). The quiver speed bonus counts in Compare.",

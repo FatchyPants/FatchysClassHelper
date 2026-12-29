@@ -1231,8 +1231,13 @@ local function openMenu(label, anchor)
     if o.sim then sub = sub .. "  -  simulator pick" end
     do
       local DR = _G.FatchysDrops
-      local dp = DR and DR.best(nm or o.name)
-      if dp then sub = sub .. "  -  |cffe6b840" .. DR.fmt(dp) .. " drop|r" end
+      local dp, dcl
+      if DR then local _b, _z; dp, _b, _z, dcl = DR.best2(nm or o.name) end
+      if dp then sub = sub .. "  -  " .. DR.col(dcl) .. DR.fmt(dp) .. " drop" .. DR.tag(dcl) .. "|r"
+      else
+        local kd = (not o.raid) and GX.srcKind(o.src)
+        if kd then sub = sub .. "  -  |cff8b93a7" .. kd .. "|r" end
+      end
     end
     local partner = PARTNER_OF[label]
     if partner and getTargets()[partner] == o.id then
@@ -1743,13 +1748,48 @@ local collapsed = {
   ["retSTILL NEEDED FOR RETRIBUTION"] = true,
   ["holySTILL NEEDED FOR HOLY"] = true,
 }
+function GX.srcKind(s)
+  if type(s) ~= "string" or s == "" then return nil end
+  local function has(...) for _, w in ipairs({ ... }) do if s:find(w, 1, true) then return true end end return false end
+  if has("Leatherworking", "Blacksmithing", "Tailoring", "Engineering", "Alchemy", "Enchanting", "rafted") then return "Crafted" end
+  if has("uest") then return "Quest" end
+  if has("PvP", "Honor", "honor", "Rank") then return "PvP" end
+  if has("Exalted", "Revered", "Honored", "Friendly", "eputation") then return "Reputation" end
+  if has("Darkmoon") then return "Darkmoon Faire" end
+  if has("endor", "Undermine Real") then return "Vendor" end
+  if has("oken") then return "Tier token" end
+  if s:find("^World") or s:find("^BoE world") or s:find("^Auction") then return "World drop" end
+  return nil
+end
+function GX.kindByID(id)
+  local m = GX.kindMap
+  if not m then
+    m = {}
+    for _, per in pairs(DATA.lists or {}) do
+      for _, items in pairs(per) do
+        for _, o in ipairs(items) do
+          if o.id and not o.raid and not m[o.id] then
+            local k = GX.srcKind(o.src)
+            if k then m[o.id] = k end
+          end
+        end
+      end
+    end
+    GX.kindMap = m
+  end
+  return m[id]
+end
 function GX.dropLine(id)
   local DR = _G.FatchysDrops
   if not (DR and id) then return nil end
   local nm = itemInfo(id)
-  local p, boss = DR.best(nm)
-  if not p then return nil end
-  return "|cffe6b840" .. DR.fmt(p) .. " drop|r |cff8b93a7" .. tostring(boss) .. "|r"
+  local p, boss, _, cl = DR.best2(nm)
+  if not p then
+    local kd = GX.kindByID(id)
+    if kd then return "|cff8b93a7" .. kd .. "|r" end
+    return nil
+  end
+  return DR.col(cl) .. DR.fmt(p) .. " drop" .. DR.tag(cl) .. "|r |cff8b93a7" .. tostring(boss) .. "|r"
 end
 function GX.isCol(key)
   local v = collapsed[key]
