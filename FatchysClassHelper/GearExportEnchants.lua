@@ -61,7 +61,7 @@ GearExportEnchants = {
     main = {
       { name = "Weapon - Crusader", item = 273566, src = "Icy Veins, Method", spell = 20034, proc = true },
       { name = "Weapon - Fiery", src = "Method (cheaper)", spell = 13898, spellName = "Enchant Weapon - Fiery Weapon", proc = true },
-      { name = "Weapon - Spell Power", src = "Conquest Capped, Icy Veins", item = 273570, spell = 22749, web = { ["Spell Damage"] = 30 } }, -- 2 sources 2026-12-13
+      { name = "Weapon - Spell Power", src = "Conquest Capped, Icy Veins", item = 273570, spell = 22749, web = { ["Spell Power"] = 30 } }, -- 2 sources 2026-12-13; key fixed to Spell Power 2026-12-29 (outof.games, RankedBoost)
     },
     off = {
       { name = "Shield - Lesser Block", item = 273513, src = "Icy Veins, Method", spell = 13689, web = { ["Block %"] = 2 } }, -- 2 sources 2026-12-13

@@ -557,6 +557,7 @@ local function renderTalents(parent, width)
     local firstTree = G.SPECNAME[sk]
     local specName = string.upper(firstTree)
     local bl = builds()[sk] or {}
+    local cB = (#bl >= 3) and { math.floor(W * 0.40), math.floor(W * 0.58), math.floor(W * 0.76) } or cB
     local snap = snaps[sk]
     local mine = snap and snap.t or nil
     local boxTop = y
@@ -643,7 +644,7 @@ local function renderTalents(parent, width)
     put(parent, X0 + cYou, y + 3, "|cff8b93a7YOU HAVE|r")
     for bi, b in ipairs(bl) do
       local short = b.title:gsub("%s*%b()", "")
-      local f = put(parent, X0 + cB[bi], y + 3, "|cff8b93a7" .. string.upper(short) .. "|r", math.floor(W * 0.27))
+      local f = put(parent, X0 + cB[bi], y + 3, "|cff8b93a7" .. string.upper(short) .. "|r", math.floor(W * (#bl >= 3 and 0.17 or 0.27)))
       pcall(f.SetWordWrap, f, false)
     end
     y = y + 22
