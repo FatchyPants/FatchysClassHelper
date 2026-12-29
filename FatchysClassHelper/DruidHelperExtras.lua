@@ -1817,7 +1817,7 @@ end
       local cx = cf and cf.GetCenter and cf:GetCenter()
       local left
       if bx and cx then left = bx < cx else left = (slotId == 1 or slotId == 2 or slotId == 3 or slotId == 15 or slotId == 5 or slotId == 9) end
-      if left then fs:SetPoint("LEFT", btn, "RIGHT", 5, 0) else fs:SetPoint("RIGHT", btn, "LEFT", -5, 0) end
+      if left then fs:SetPoint("LEFT", btn, "RIGHT", 5, -13) else fs:SetPoint("RIGHT", btn, "LEFT", -5, -13) end
     end
     return fs
   end
