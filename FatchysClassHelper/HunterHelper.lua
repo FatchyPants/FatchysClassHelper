@@ -8,7 +8,7 @@ local SLOTS = {
   {"Wrist", 9}, {"Hands", 10}, {"Waist", 6}, {"Legs", 7}, {"Feet", 8},
   {"Ring 1", 11}, {"Ring 2", 12}, {"Trinket 1", 13}, {"Trinket 2", 14},
   {"Main Hand", 16}, {"Off Hand", 17}, {"Ranged", 18},
-  {"Quiver", 100}, -- virtual slot: the quiver sits in one of your four bag slots (inventory ids 20-23)
+  {"Quiver", 100}, -- virtual slot: the quiver sits in one of your four bag slots (inventory ids vary by client)
 }
 
 local GX = {}
@@ -74,7 +74,14 @@ function GX.realInv(id)
   local gl = _G.GetInventoryItemLink
   if type(gl) ~= "function" then return nil end
   local f = (C_Item and C_Item.GetItemInfoInstant) or _G.GetItemInfoInstant
-  for i = 20, 23 do
+  -- bag slots are numbered 20-23 in older clients and 30-34 in newer ones; ContainerIDToInventoryID knows the right ones
+  local cand, seen = {}, {}
+  local c2i = _G.ContainerIDToInventoryID or (C_Container and C_Container.ContainerIDToInventoryID)
+  if type(c2i) == "function" then
+    for b = 1, 5 do local okc, v = pcall(c2i, b); if okc and type(v) == "number" and not seen[v] then seen[v] = true; cand[#cand + 1] = v end end
+  end
+  for i = 20, 39 do if not seen[i] then seen[i] = true; cand[#cand + 1] = i end end
+  for _, i in ipairs(cand) do
     local ok, link = pcall(gl, "player", i)
     if ok and type(link) == "string" and not isSecret(link) then
       local iid = tonumber(link:match("item:(%d+)"))
