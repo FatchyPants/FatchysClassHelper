@@ -142,6 +142,7 @@ D.z = {
     ["withering grips"]={28.7,"Withermaw"},
   },
   ["Blackrock Depths"] = {
+    ["ribbly's quiver"]={20.8,"Ribbly Screwspigot"},
     ["angerforge's battle axe"]={16.5,"General Angerforge"},
     ["arbiter's blade"]={24.4,"Warder Stilgiss"},
     ["backroom bulwark"]={23.3,"Phalanx"},

@@ -187,6 +187,12 @@ HunterHelperData = {
         { id = 18388, name = "Stoneshatter", src = "Dire Maul - Prince Tortheldrin" },
         { id = 18680, name = "Ancient Bone Bow", src = "Scholomance - Instructor Malicia", scholo = true },
       },
+      quiver = {
+        { id = 19319, name = "Harpy Hide Quiver", src = "Frostwolf Clan (Revered) - Jekyll Flandring, Alterac Mountains" },
+        { id = 18714, name = "Ancient Sinew Wrapped Lamina", src = "Quest: Ancient Sinew Wrapped Lamina (Hastat the Ancient, Felwood) - chain starts with the Ancient Petrified Leaf from Molten Core, which is not in Forever yet" },
+        { id = 2662, name = "Ribbly's Quiver", src = "Blackrock Depths - Ribbly Screwspigot" },
+        { id = 8217, name = "Quickdraw Quiver", src = "Leatherworking (crafted)" },
+      },
     },
     mm = {
       head = {
@@ -362,6 +368,12 @@ HunterHelperData = {
         { id = 280020, name = "Deep Jungle Rifle", src = "The Shaper's Terrace - Thunderhoof" },
         { id = 13023, name = "Eaglehorn Long Bow", src = "World drop (Mushgog, Feralas)" },
       },
+      quiver = {
+        { id = 19319, name = "Harpy Hide Quiver", src = "Frostwolf Clan (Revered) - Jekyll Flandring, Alterac Mountains" },
+        { id = 18714, name = "Ancient Sinew Wrapped Lamina", src = "Quest: Ancient Sinew Wrapped Lamina (Hastat the Ancient, Felwood) - chain starts with the Ancient Petrified Leaf from Molten Core, which is not in Forever yet" },
+        { id = 2662, name = "Ribbly's Quiver", src = "Blackrock Depths - Ribbly Screwspigot" },
+        { id = 8217, name = "Quickdraw Quiver", src = "Leatherworking (crafted)" },
+      },
     },
     sv = {
       head = {
@@ -535,6 +547,12 @@ HunterHelperData = {
         { id = 19107, name = "Bloodseeker", src = "Quest: Korrak (Alterac Valley)" },
         { id = 13040, name = "Heartseeking Crossbow", src = "World drop (Lord Kazzak)" },
       },
+      quiver = {
+        { id = 19319, name = "Harpy Hide Quiver", src = "Frostwolf Clan (Revered) - Jekyll Flandring, Alterac Mountains" },
+        { id = 18714, name = "Ancient Sinew Wrapped Lamina", src = "Quest: Ancient Sinew Wrapped Lamina (Hastat the Ancient, Felwood) - chain starts with the Ancient Petrified Leaf from Molten Core, which is not in Forever yet" },
+        { id = 2662, name = "Ribbly's Quiver", src = "Blackrock Depths - Ribbly Screwspigot" },
+        { id = 8217, name = "Quickdraw Quiver", src = "Leatherworking (crafted)" },
+      },
     },
   },
   talentBuilds = {
@@ -565,6 +583,7 @@ HunterHelperData = {
     },
   },
   changes = {
+    "2026-12-28: Added a Quiver slot with BiS quivers (all three specs): Harpy Hide Quiver, Ancient Sinew Wrapped Lamina, Ribbly's Quiver, Quickdraw Quiver",
     "2026-12-19: Fatchy's Class Helper lists created for Hunter (pre-raid from Mobalytics, raid from Wowhead, MythicSim, LootGuard and Conquest Capped).",
     "2026-12-21: All specs: Beastmaster set ids updated to Forever versions; Wildstalker pieces now the raid tier tokens with correct bosses (Method, Conquest Capped)",
     "2026-12-21: Beast Mastery: Shoulder: added Darkspear Epaulets, removed Twin Fang Mantle. Ring: added Cutthroat's Signet, removed Nighthunt Signet (Mobalytics)",

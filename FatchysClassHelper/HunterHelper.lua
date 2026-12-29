@@ -8,6 +8,7 @@ local SLOTS = {
   {"Wrist", 9}, {"Hands", 10}, {"Waist", 6}, {"Legs", 7}, {"Feet", 8},
   {"Ring 1", 11}, {"Ring 2", 12}, {"Trinket 1", 13}, {"Trinket 2", 14},
   {"Main Hand", 16}, {"Off Hand", 17}, {"Ranged", 18},
+  {"Quiver", 100}, -- virtual slot: the quiver sits in one of your four bag slots (inventory ids 20-23)
 }
 
 local GX = {}
@@ -67,6 +68,40 @@ local function itemLevel(link)
 end
 
 -- Read the stat lines off an equipped item's tooltip.
+-- Quiver slot: slot id 100 is not a real inventory slot. It maps to whichever bag slot (20-23) holds a quiver or ammo pouch.
+function GX.realInv(id)
+  if id ~= 100 then return id end
+  local gl = _G.GetInventoryItemLink
+  if type(gl) ~= "function" then return nil end
+  local f = (C_Item and C_Item.GetItemInfoInstant) or _G.GetItemInfoInstant
+  for i = 20, 23 do
+    local ok, link = pcall(gl, "player", i)
+    if ok and type(link) == "string" and not isSecret(link) then
+      local iid = tonumber(link:match("item:(%d+)"))
+      if iid and type(f) == "function" then
+        local ok2, _, _, sub, _, _, cid = pcall(f, iid)
+        if ok2 and (cid == 11 or (type(sub) == "string" and (sub:find("Quiver") or sub:find("Ammo Pouch")))) then return i end
+      end
+    end
+  end
+  return nil
+end
+function GX.invLink(u, i)
+  i = GX.realInv(i)
+  if not i then return nil end
+  return _G.GetInventoryItemLink(u, i)
+end
+function GX.invID(u, i)
+  i = GX.realInv(i)
+  if not i then return nil end
+  return _G.GetInventoryItemID(u, i)
+end
+function GX.invTex(u, i)
+  i = GX.realInv(i)
+  if not i then return nil end
+  return _G.GetInventoryItemTexture(u, i)
+end
+
 local scanner
 local function tooltipLines(slot)
   local out = {}
@@ -78,7 +113,7 @@ local function tooltipLines(slot)
   pcall(function()
     scanner:SetOwner(UIParent, "ANCHOR_NONE")
     scanner:ClearLines()
-    scanner:SetInventoryItem("player", slot)
+    scanner:SetInventoryItem("player", GX.realInv(slot))
     for i = 2, scanner:NumLines() do
       local fs = _G["HunterHelperScannerTextLeft" .. i]
       local t = fs and fs:GetText()
@@ -208,7 +243,7 @@ local function buildReport()
   local current, gearDefense = {}, 0
   for _, s in ipairs(SLOTS) do
     local label, id = s[1], s[2]
-    local link = try(GetInventoryItemLink, "player", id)
+    local link = try(GX.invLink, "player", id)
     local nm = itemName(link)
     current[label] = nm
     local ilvl = itemLevel(link)
@@ -346,7 +381,7 @@ local KEYS = {
   Wrist = "wrist", Hands = "hands", Waist = "waist", Legs = "legs", Feet = "feet",
   ["Ring 1"] = "ring1", ["Ring 2"] = "ring2", ["Trinket 1"] = "trinket1",
   ["Trinket 2"] = "trinket2", ["Main Hand"] = "main", ["Off Hand"] = "off",
-  ["Ranged"] = "ranged",
+  ["Ranged"] = "ranged", ["Quiver"] = "quiver",
 }
 
 local LISTKEY = { ["Ring 1"] = "ring", ["Ring 2"] = "ring", ["Trinket 1"] = "trinket", ["Trinket 2"] = "trinket" }
@@ -415,9 +450,9 @@ local function findOpt(label, id)
   end
 end
 local KEYSTATS = {
-  bm = { "Agility", "Attack Power", "Ranged Attack Power", "Crit %", "Hit %", "Haste %", "Intellect", "Stamina", "Armor" },
-  mm = { "Agility", "Attack Power", "Ranged Attack Power", "Crit %", "Hit %", "Haste %", "Intellect", "Stamina", "Armor" },
-  sv = { "Agility", "Attack Power", "Ranged Attack Power", "Crit %", "Hit %", "Haste %", "Intellect", "Stamina", "Armor" },
+  bm = { "Agility", "Attack Power", "Ranged Attack Power", "Crit %", "Hit %", "Haste %", "Ranged Speed %", "Intellect", "Stamina", "Armor" },
+  mm = { "Agility", "Attack Power", "Ranged Attack Power", "Crit %", "Hit %", "Haste %", "Ranged Speed %", "Intellect", "Stamina", "Armor" },
+  sv = { "Agility", "Attack Power", "Ranged Attack Power", "Crit %", "Hit %", "Haste %", "Ranged Speed %", "Intellect", "Stamina", "Armor" },
 }
 local function hintFor(label)
   local partner = PARTNER_OF[label]
@@ -435,7 +470,7 @@ local SLOT_ICON = {
   Head = "Head", Neck = "Neck", Shoulder = "Shoulder", Back = "Chest", Chest = "Chest", Wrist = "Wrists",
   Hands = "Hands", Waist = "Waist", Legs = "Legs", Feet = "Feet", ["Ring 1"] = "Finger", ["Ring 2"] = "Finger",
   ["Trinket 1"] = "Trinket", ["Trinket 2"] = "Trinket", ["Main Hand"] = "MainHand", ["Off Hand"] = "SecondaryHand",
-  ["Ranged"] = "Ranged",
+  ["Ranged"] = "Ranged", Quiver = "Ammo",
 }
 local function slotIcon(label) return "Interface\\PaperDoll\\UI-PaperDoll-Slot-" .. (SLOT_ICON[label] or "Head") end
 local QCOL = { [0] = "9d9d9d", "ffffff", "1eff00", "0070dd", "a335ee", "ff8000", "e6cc80" }
@@ -445,9 +480,9 @@ local ENCH_SLOTS = { Head = true, Shoulder = true, Back = true, Chest = true, Wr
 local KIT_SLOTS = { Chest = true, Legs = true, Feet = true, Hands = true }
 -- rough stat weights for the "best next upgrade" ranking
 local WEIGHTS = {
-  bm = { Agility = 2.2, Strength = 0.5, Stamina = 0.25, Intellect = 0.15, ["Crit %"] = 18, ["Hit %"] = 25, ["Attack Power"] = 1, ["Ranged Attack Power"] = 1, Armor = 0.02, ["Haste %"] = 10 },
-  mm = { Agility = 2.2, Strength = 0.5, Stamina = 0.25, Intellect = 0.15, ["Crit %"] = 18, ["Hit %"] = 25, ["Attack Power"] = 1, ["Ranged Attack Power"] = 1, Armor = 0.02, ["Haste %"] = 10 },
-  sv = { Agility = 2.2, Strength = 0.5, Stamina = 0.25, Intellect = 0.15, ["Crit %"] = 18, ["Hit %"] = 25, ["Attack Power"] = 1, ["Ranged Attack Power"] = 1, Armor = 0.02, ["Haste %"] = 10 },
+  bm = { Agility = 2.2, Strength = 0.5, Stamina = 0.25, Intellect = 0.15, ["Crit %"] = 18, ["Hit %"] = 25, ["Attack Power"] = 1, ["Ranged Attack Power"] = 1, Armor = 0.02, ["Haste %"] = 10, ["Ranged Speed %"] = 10 },
+  mm = { Agility = 2.2, Strength = 0.5, Stamina = 0.25, Intellect = 0.15, ["Crit %"] = 18, ["Hit %"] = 25, ["Attack Power"] = 1, ["Ranged Attack Power"] = 1, Armor = 0.02, ["Haste %"] = 10, ["Ranged Speed %"] = 10 },
+  sv = { Agility = 2.2, Strength = 0.5, Stamina = 0.25, Intellect = 0.15, ["Crit %"] = 18, ["Hit %"] = 25, ["Attack Power"] = 1, ["Ranged Attack Power"] = 1, Armor = 0.02, ["Haste %"] = 10, ["Ranged Speed %"] = 10 },
 }
 
 local SLOT_BY_KEY = {}
@@ -492,9 +527,9 @@ local function cachedLines(key, setter)
   return lines
 end
 local function slotLines(invID)
-  local link = GetInventoryItemLink and GetInventoryItemLink("player", invID)
+  local link = GX.invLink("player", invID)
   if not link then return {} end
-  return cachedLines("slot" .. invID .. link, function(t) t:SetInventoryItem("player", invID) end)
+  return cachedLines("slot" .. invID .. link, function(t) t:SetInventoryItem("player", GX.realInv(invID)) end)
 end
 local function itemLines(id) return cachedLines("item" .. id, function(t) t:SetHyperlink("item:" .. id) end) end
 
@@ -582,6 +617,8 @@ local function parseLine(st, l)
     addStat(st, "Spell Damage", dp)
     return
   end
+  v = l:match("ranged attack speed by ([%d%.]+)%%")
+  if v then addStat(st, "Ranged Speed %", v) return end
   v = l:match("critical strike by ([%d%.]+)%%")
   if v then addStat(st, "Crit %", v) return end
   local what, pv = l:match("chance to (%a+)[^%d]-by ([%d%.]+)%%")
@@ -748,7 +785,7 @@ end
 local GROUPS = {
   { "ARMOR", { 1, 3, 4, 5, 6, 7, 8, 9, 10 } },
   { "JEWELRY AND TRINKETS", { 2, 11, 12, 13, 14 } },
-  { "WEAPONS AND LIBRAM", { 15, 16, 17 } },
+  { "WEAPONS AND LIBRAM", { 15, 16, 17, 18 } },
 }
 local GOLD, MUTED = "|cffffd100", "|cff8b90a0"
 
@@ -1370,7 +1407,7 @@ local function gatherSlots()
   local cur, tgt, loading = {}, {}, 0
   for _, s in ipairs(SLOTS) do
     local label, invID = s[1], s[2]
-    local link = try(GetInventoryItemLink, "player", invID)
+    local link = try(GX.invLink, "player", invID)
     local cs = {}
     if link then cs = (parseStats(slotLines(invID))) end
     cur[label] = cs
@@ -1640,7 +1677,7 @@ local function buildEntries()
   for _, sl in ipairs(SLOTS) do
     local label, invID = sl[1], sl[2]
     local tid = effectiveTarget(label, targetsNow)
-    local link = try(GetInventoryItemLink, "player", invID)
+    local link = try(GX.invLink, "player", invID)
     local curID = link and tonumber(link:match("item:(%d+)"))
     if tid and curID ~= tid then
       needed = needed + 1
@@ -2139,8 +2176,8 @@ local function createRow(idx, s)
 
   row.curIcon:SetScript("OnEnter", function(self)
     GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
-    if try(GetInventoryItemLink, "player", invID) then
-      GameTooltip:SetInventoryItem("player", invID)
+    if try(GX.invLink, "player", invID) then
+      GameTooltip:SetInventoryItem("player", GX.realInv(invID))
     else
       GameTooltip:SetText(label)
     end
@@ -2158,7 +2195,7 @@ local function createRow(idx, s)
   end)
   -- shift-click an icon or the item name to link it in chat
   local function linkOf(which)
-    if which == "cur" then return try(GetInventoryItemLink, "player", invID) end
+    if which == "cur" then return try(GX.invLink, "player", invID) end
     if row.targetID then local _, l = itemInfo(row.targetID); return l end
   end
   local function shiftLink(which)
@@ -2446,7 +2483,7 @@ saveSetNamed = function(nm, kind)
   local set = {}
   if kind == "equipped" then
     for _, sl in ipairs(SLOTS) do
-      local link = try(GetInventoryItemLink, "player", sl[2])
+      local link = try(GX.invLink, "player", sl[2])
       local id = link and tonumber(link:match("item:(%d+)"))
       if id then set[sl[1]] = id end
     end
@@ -3070,7 +3107,7 @@ local function bagUpgrades()
   local level = num(try(UnitLevel, "player"))
   local equippedScore, equippedId, equippedStats = {}, {}, {}
   for _, sl in ipairs(SLOTS) do
-    local link = try(GetInventoryItemLink, "player", sl[2])
+    local link = try(GX.invLink, "player", sl[2])
     equippedId[sl[1]] = link and tonumber(link:match("item:(%d+)")) or nil
     equippedStats[sl[1]] = link and (parseStats(slotLines(sl[2]))) or {}
     equippedScore[sl[1]] = scoreOfStats(equippedStats[sl[1]])
@@ -3185,12 +3222,12 @@ refresh = function()
   for idx, s in ipairs(needGear and SLOTS or {}) do
     local label, invID = s[1], s[2]
     local row = rows[idx]
-    local link = try(GetInventoryItemLink, "player", invID)
+    local link = try(GX.invLink, "player", invID)
     if #enchantList(label) > 0 then row.enchBtn:Show() else row.enchBtn:Hide() end
     local curStats, curFx = {}, {}
     row.warnings = {}
     row.curItemID = link and tonumber(link:match("item:(%d+)")) or nil
-    row.curIcon.tex:SetTexture(try(GetInventoryItemTexture, "player", invID) or slotIcon(label))
+    row.curIcon.tex:SetTexture(try(GX.invTex, "player", invID) or slotIcon(label))
     if link then
       local ilvl = itemLevel(link)
       -- colour from the item's real quality (the link text does not always carry a colour code on this client)
@@ -3706,7 +3743,7 @@ SlashCmdList["HUNTERSET"] = function(msg)
     else
       local slot = SLOT_BY_KEY[a]
       if not slot then
-        print("|cffff4040Fatchy's Class Helper:|r unknown slot '" .. a .. "'. Slots: head neck shoulder back chest wrist hands waist legs feet ring1 ring2 trinket1 trinket2 main off ranged")
+        print("|cffff4040Fatchy's Class Helper:|r unknown slot '" .. a .. "'. Slots: head neck shoulder back chest wrist hands waist legs feet ring1 ring2 trinket1 trinket2 main off ranged quiver")
         return
       end
       local id = (rest or ""):match("item:(%d+)") or (rest or ""):match("^(%d+)$")
@@ -3752,7 +3789,7 @@ local function snapshotGear(announce)
   db.log = db.log or {}
   local now = {}
   for _, sl in ipairs(SLOTS) do
-    local link = try(GetInventoryItemLink, "player", sl[2])
+    local link = try(GX.invLink, "player", sl[2])
     now[sl[1]] = link and itemName(link) or "(empty)"
   end
   local changes = {}
@@ -3894,7 +3931,7 @@ local seenBag, everEquipped = nil, {}
 local alertQueue, alertShowing, alertFrame = {}, false, nil
 local function noteEquipped()
   for slot = 1, 19 do
-    local link = try(GetInventoryItemLink, "player", slot)
+    local link = try(GX.invLink, "player", slot)
     local id = link and tonumber(link:match("item:(%d+)"))
     if id then everEquipped[id] = true end
   end
@@ -4157,7 +4194,7 @@ end
 ;(function()
   local SLOT_ORDER = { { "head", "Head" }, { "neck", "Neck" }, { "shoulder", "Shoulder" }, { "back", "Back" }, { "chest", "Chest" },
     { "wrist", "Wrist" }, { "hands", "Hands" }, { "waist", "Waist" }, { "legs", "Legs" }, { "feet", "Feet" }, { "ring", "Ring" },
-    { "trinket", "Trinket" }, { "main", "Main Hand" }, { "off", "Off Hand" }, { "ranged", "Ranged" } }
+    { "trinket", "Trinket" }, { "main", "Main Hand" }, { "off", "Off Hand" }, { "ranged", "Ranged" }, { "quiver", "Quiver" } }
   local SPEC_ORDER = { { "bm", "BM" }, { "mm", "MM" }, { "sv", "Surv" } }
 
   -- "Prot Head #2" for every dropdown list holding the item, plus any slot where you picked it as a target
@@ -4251,7 +4288,7 @@ end
     scanBags({ 0, 1, 2, 3, 4 }, mine)
     if mine[id] then return "in your bags" end
     for slot = 1, 19 do
-      if try(GetInventoryItemID, "player", slot) == id then return "you are wearing it" end
+      if try(GX.invID, "player", slot) == id then return "you are wearing it" end
     end
     if DB().bank and DB().bank[id] then return "in your bank" end
     noteEquipped()

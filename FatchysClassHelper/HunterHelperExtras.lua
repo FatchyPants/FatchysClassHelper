@@ -1983,7 +1983,7 @@ end)()
     shown[key] = now
     local SLOT_LABEL = { head = "Head", neck = "Neck", shoulder = "Shoulder", back = "Back", chest = "Chest", wrist = "Wrist",
       hands = "Hands", waist = "Waist", legs = "Legs", feet = "Feet", ring = "Ring", trinket = "Trinket",
-      main = "Main Hand", off = "Off Hand", ranged = "Ranged" }
+      main = "Main Hand", off = "Off Hand", ranged = "Ranged", quiver = "Quiver" }
     local function slotsOf(id)
       local out, seen = {}, {}
       for _, lists in pairs((HunterHelperData and HunterHelperData.lists) or {}) do
