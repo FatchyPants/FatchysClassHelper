@@ -298,6 +298,13 @@ HunterHelperQuests = {
     },
   },
   {
+    key = "rune_guard", title = "Job Opening: Guard Captain of Revantusk Village (Rune of the Guard Captain)", faction = "Horde", level = 51,
+    again = { text = "No other way found: the quest is a one-time reward." },
+    steps = {
+      { n = "Job Opening: Guard Captain of Revantusk Village", ids = { 7862 }, pick = { text = "The Call to Arms! notice in Revantusk Village, The Hinterlands" }, todo = "Elite quest: kill Primal Torntusk and the Vilebranch trolls, then turn in. Choose Rune of the Guard Captain.", gives = { 19120 } },
+    },
+  },
+  {
     key = "onyxia_attune_h", title = "Onyxia Attunement Quest", faction = "Horde", level = 55, always = true, bottom = true, section = "Helpful quests",
     note = "Gives the Drakefire Amulet, which you need to enter Onyxia's Lair. Bring a group for Emberstrife and the skull quests; someone in your party needs the Seal of Ascension to open the Upper Blackrock Spire door for the last quest.",
     steps = {
