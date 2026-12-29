@@ -511,6 +511,89 @@ local function statusText(mine, name, want)
   return RED .. "missing|r"
 end
 
+-- ===== Pets section (Talents tab, below the spec boxes). Data lives in HunterHelperData.pets =====
+local function renderPets(parent, X0, y, W)
+  local P = HunterHelperData and HunterHelperData.pets
+  if type(P) ~= "table" or type(P.tiers) ~= "table" then return y end
+  local tcol = { S = { 0.94, 0.75, 0.25 }, A = { 0.29, 0.87, 0.5 }, B = { 0.45, 0.65, 0.95 }, C = { 0.55, 0.57, 0.63 }, D = { 0.8, 0.35, 0.35 } }
+  local tstr = { S = GOLD, A = GREEN, B = "|cff7aa6f2", C = MUTED, D = RED }
+  -- header
+  rect(parent, X0, y, W, 26, 0.085, 0.10, 0.145, 1)
+  rect(parent, X0, y + 26, W, 2, 0.90, 0.72, 0.25, 1)
+  put(parent, X0 + 8, y + 5, GOLD .. "PETS|r     " .. MUTED .. "families ranked from " .. tostring(P.sources or "several guides") .. ", checked " .. tostring(P.updated or "?") .. "|r", W - 16)
+  y = y + 34
+  if P.note then
+    local f = put(parent, X0 + 8, y, MUTED .. P.note .. "|r", W - 16)
+    y = y + (tonumber(f:GetStringHeight()) or 16) + 8
+  end
+  -- best pets for each spec
+  do
+    local cw = math.floor((W - 16) / 3)
+    local nm = { bm = "BEAST MASTERY", mm = "MARKSMANSHIP", sv = "SURVIVAL" }
+    local top, hmax = y, 0
+    for i, sk in ipairs({ "bm", "mm", "sv" }) do
+      local cx = X0 + (i - 1) * (cw + 8)
+      local lst = P.specs and P.specs[sk] or {}
+      local yy = top
+      rect(parent, cx, yy, cw, 3, 0.30, 0.32, 0.38, 1)
+      put(parent, cx + 10, yy + 9, GOLD .. "BEST PETS: " .. nm[sk] .. "|r", cw - 20)
+      yy = yy + 28
+      for n, e in ipairs(lst) do
+        local tier
+        for _, t in ipairs(P.tiers) do if t.fam == e.fam then tier = t.tier break end end
+        local f = put(parent, cx + 10, yy, MUTED .. n .. "|r  " .. (tstr[tier or "C"] or TXT) .. e.fam .. "|r  " .. MUTED .. e.why .. "|r", cw - 20)
+        yy = yy + (tonumber(f:GetStringHeight()) or 14) + 5
+      end
+      if sk == "mm" and P.specs and P.specs.mmNote then
+        local f = put(parent, cx + 10, yy, ORANGE .. P.specs.mmNote .. "|r", cw - 20)
+        yy = yy + (tonumber(f:GetStringHeight()) or 14) + 5
+      end
+      hmax = math.max(hmax, yy - top + 6)
+    end
+    for i = 1, 3 do rect(parent, X0 + (i - 1) * (cw + 8), top, cw, hmax, 0.115, 0.135, 0.19, 0.55) end
+    y = top + hmax + 12
+  end
+  -- tier list
+  rect(parent, X0, y, W, 20, 0.105, 0.125, 0.175, 1)
+  local cR, cT, cF, cA, cM, cV = 14, 44, 84, math.floor(W * 0.20), math.floor(W * 0.62), math.floor(W * 0.74)
+  put(parent, X0 + cR, y + 3, "|cff8b93a7RANK|r"); put(parent, X0 + cT, y + 3, "|cff8b93a7TIER|r"); put(parent, X0 + cF, y + 3, "|cff8b93a7FAMILY|r")
+  put(parent, X0 + cA, y + 3, "|cff8b93a7UNIQUE ABILITY|r"); put(parent, X0 + cM, y + 3, "|cff8b93a7DAMAGE|r"); put(parent, X0 + cV, y + 3, "|cff8b93a7GUIDES (3)|r")
+  y = y + 22
+  for i, t in ipairs(P.tiers) do
+    if i % 2 == 0 then rect(parent, X0, y, W, 18, 1, 1, 1, 0.04) end
+    local c = tcol[t.tier] or tcol.C
+    rect(parent, X0 + cT - 2, y + 2, 22, 14, c[1], c[2], c[3], 0.28)
+    put(parent, X0 + cR + 6, y + 1, MUTED .. i .. "|r")
+    put(parent, X0 + cT + 4, y + 1, (tstr[t.tier] or TXT) .. t.tier .. "|r")
+    put(parent, X0 + cF, y + 1, TXT .. t.fam .. "|r")
+    local f = put(parent, X0 + cA, y + 1, MUTED .. t.ab .. "|r", cM - cA - 10)
+    pcall(f.SetWordWrap, f, false)
+    put(parent, X0 + cM, y + 1, TXT .. t.mod .. "|r")
+    put(parent, X0 + cV, y + 1, MUTED .. t.votes .. "|r")
+    y = y + 18
+  end
+  put(parent, X0 + 8, y + 4, MUTED .. "Guides column: Axeetech/Overgear, PlayHub, Leprestore (their own tier for the family).|r", W - 16)
+  y = y + 26
+  -- rare tames
+  if type(P.rares) == "table" and #P.rares > 0 then
+    rect(parent, X0, y, W, 20, 0.105, 0.125, 0.175, 1)
+    put(parent, X0 + cR, y + 3, "|cff8b93a7RARE PETS WORTH TAMING|r"); put(parent, X0 + cA, y + 3, "|cff8b93a7FAMILY|r")
+    put(parent, X0 + cM - 90, y + 3, "|cff8b93a7LEVEL|r"); put(parent, X0 + cM - 20, y + 3, "|cff8b93a7WHERE|r")
+    y = y + 22
+    for i, r in ipairs(P.rares) do
+      if i % 2 == 0 then rect(parent, X0, y, W, 18, 1, 1, 1, 0.04) end
+      put(parent, X0 + cR, y + 1, TXT .. r.name .. "|r")
+      put(parent, X0 + cA, y + 1, MUTED .. r.fam .. "|r")
+      put(parent, X0 + cM - 90, y + 1, MUTED .. r.lvl .. "|r")
+      local f = put(parent, X0 + cM - 20, y + 1, MUTED .. r.where .. ((r.note and r.note ~= "") and ("  -  " .. r.note) or "") .. "|r", W - (cM - 20) - 10)
+      pcall(f.SetWordWrap, f, false)
+      y = y + 18
+    end
+    y = y + 8
+  end
+  return y + 10
+end
+
 local function renderTalents(parent, width)
   hideRects()
   pcall(function() if G.snapshotTalents then G.snapshotTalents(false) end end)
@@ -686,6 +769,10 @@ local function renderTalents(parent, width)
     rect(parent, X0 + W - 2, boxTop, 2, y - boxTop, fr[1], fr[2], fr[3], fr[4])
     rect(parent, X0, y, W, 2, fr[1], fr[2], fr[3], fr[4])
     y = y + 22
+  end
+  do
+    local okP, yP = pcall(renderPets, parent, X0, y, W)
+    if okP and tonumber(yP) then y = yP end
   end
   local other = db.talents and not classify(db.talents)
   if other then
