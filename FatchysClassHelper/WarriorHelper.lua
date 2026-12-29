@@ -3211,7 +3211,8 @@ refresh = function()
         row.warnings[#row.warnings + 1] = "No enchant"
         needEnch = needEnch + 1
       end
-      if spec == "prot" and KIT_SLOTS[label] and not curStats["Bonus Armor"] then
+      -- Forever kits can add Defense and Stamina instead of armor, so an enchant id on the item counts as a kit too
+      if spec == "prot" and KIT_SLOTS[label] and not curStats["Bonus Armor"] and (ench == "" or ench == "0" or ench == nil) then
         row.warnings[#row.warnings + 1] = "No armor kit"
         needKit = needKit + 1
       end
@@ -3430,13 +3431,19 @@ refresh = function()
         if needEnch and not enIsKit then
           if en and en ~= "" then
             local fx = GX.enchFx(findEnchant(r.labelBase, en))
-            nl[#nl + 1] = "|cffff9a3cNeeds your target enchant:|r |cff66ccff" .. en .. "|r" .. (fx and ("  |cffb8c0d8(" .. fx .. ")|r") or "")
+            nl[#nl + 1] = "|cffff9a3cNeeds your target enchant:|r |cffff4040" .. en .. "|r" .. (fx and ("  |cffb8c0d8(" .. fx .. ")|r") or "")
           else nl[#nl + 1] = "|cffff9a3cNeeds your target enchant:|r |cff9a9a9anone selected|r" end
         end
         if needKit or (needEnch and enIsKit) then
           local ke = enIsKit and findEnchant(r.labelBase, en) or GX.kitFor(r.labelBase)
           local kfx = ke and GX.enchFx(ke)
-          nl[#nl + 1] = "|cffff9a3cNeeds your target armor kit|r" .. (ke and (":  |cff66ccff" .. ke.name .. "|r" .. (kfx and ("  |cffb8c0d8(" .. kfx .. ")|r") or "")) or "")
+          nl[#nl + 1] = "|cffff9a3cNeeds your target armor kit|r" .. (ke and (":  |cffff4040" .. ke.name .. "|r" .. (kfx and ("  |cffb8c0d8(" .. kfx .. ")|r") or "")) or "")
+        end
+        if #nl == 0 and r.curItemID and en and en ~= "" then
+          -- nothing missing: say which enchant or kit is on this slot, with what it does
+          local ce = findEnchant(r.labelBase, en)
+          local cfx = ce and GX.enchFx(ce)
+          nl[#nl + 1] = "|cff7fe08a" .. (enIsKit and "Target armor kit on item:" or "Target enchant on item:") .. "|r  |cff40ff60" .. en .. "|r" .. (cfx and ("  |cffb8c0d8(" .. cfx .. ")|r") or "")
         end
         if #nl == 0 and (r.targetID or r.curItemID) and (not ENCH_KEY[r.labelBase] or #enchantList(r.labelBase) == 0) then
           nl[#nl + 1] = "|cff8b93a7No kit or enchant available for item|r"
@@ -3451,7 +3458,7 @@ refresh = function()
       elseif r.targetID then tagTxt = "|cff9a9a9aNot equipped yet|r" end
       do
         local cr, cg, cb, ct
-        if r.equippedTarget then cr, cg, cb, ct = 0.2, 0.85, 0.3, "ON YOUR TARGET"
+        if r.equippedTarget then cr, cg, cb, ct = 0.2, 0.85, 0.3, "Wearing your target"
         elseif r.targetID then cr, cg, cb, ct = 0.9, 0.72, 0.25, "TARGET NOT WORN" end
         if ct and viewMode == "gear" then
           setColor(r.chip, cr * 0.28, cg * 0.28, cb * 0.28, 1); r.chip:Show()
@@ -4514,6 +4521,7 @@ end)()
       if acc < 1 then return end
       acc = 0
       local g = UnitGUID and UnitGUID("target")
+      if g and _G.issecretvalue and _G.issecretvalue(g) then g = nil end -- in combat the target id can be hidden
       if g ~= ui.bossGuid then ui.bossGuid = g; if g then look("target") end end
     end)
   end
