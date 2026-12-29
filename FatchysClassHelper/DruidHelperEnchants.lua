@@ -4,7 +4,7 @@ if select(2, UnitClass("player")) ~= "DRUID" and not FCH_PREVIEW then return end
 -- "web" = backup values from WoW Forever pages. The addon uses them only when the game gives no number, and labels them "web value". "proc" = triggered effect, never counted as stats.
 -- First lists start from the Mage, Priest and Rogue tables (same Forever enchants); the weekly full update replaces them with class guides.
 DruidHelperEnchants = {
-  updated = "2026-12-22",
+  updated = "2026-12-29",
   balance = {
     head = {
       { name = "Arcanum of Focus", item = 18330, src = "Conquest Capped, Method", web = { ["Spell Damage"] = 8 } }, -- 2 sources 2026-12-14
@@ -95,6 +95,7 @@ DruidHelperEnchants = {
   resto = {
     head = {
       { name = "Arcanum of Focus", item = 18330, src = "Icy Veins", web = { ["Spell Damage"] = 8 } }, -- Icy Veins 2026-12-18
+      { name = "Lesser Arcanum of Voracity (Spirit)", item = 11649, src = "MythicSim, Icy Veins, Method (as Lesser Arcane Amalgamation)", web = { ["Spirit"] = 8 } }, -- id and +8 Spirit confirmed 2026-12-29 (warcraft.wiki.gg, RankedBoost, MythicSim)
     },
     neck = {
       { name = "Enchant Necklace - Healing Power", src = "Icy Veins, Conquest Capped, Method", item = 273632, spell = 1249058, web = { ["Healing Power"] = 6 } },
@@ -127,7 +128,7 @@ DruidHelperEnchants = {
     },
     legs = {
       { name = "Arcanum of Focus", item = 18330, src = "Icy Veins", web = { ["Spell Damage"] = 8 } }, -- Icy Veins 2026-12-18
-      { name = "Lesser Arcanum of Voracity", item = 11649, src = "Icy Veins", web = {  } }, -- Icy Veins 2026-12-18
+      { name = "Lesser Arcanum of Voracity (Spirit)", item = 11649, src = "MythicSim, Icy Veins, Method", web = { ["Spirit"] = 8 } }, -- Icy Veins 2026-12-18
       { name = "Mystic Rugged Armor Kit", item = 252487, src = "Icy Veins", web = { ["Spell Power"] = 6, ["Bonus Armor"] = 40 } }, -- Icy Veins 2026-12-18
     },
     feet = {

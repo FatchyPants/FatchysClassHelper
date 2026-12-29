@@ -337,6 +337,14 @@ DruidHelperQuests = {
     },
   },
   {
+    key = "bloodthirst", title = "Breastplate of Bloodthirst", level = 57,
+    note = "Group quest (3 to 5 players is enough for the Skin of Shadow). Malyfous Darkhammer can also craft it again if you keep the materials.",
+    again = { buy = true, text = "The quest is repeatable: bring the materials to Malyfous Darkhammer again." },
+    steps = {
+      { n = "Breastplate of Bloodthirst", ids = { 5068 }, pick = { text = "Malyfous's Catalogue (turn in to Malyfous Darkhammer, Winterspring)" }, todo = "Bring 1 Pristine Hide of the Beast, 10 Frayed Abomination Stitching, 5 Arcanite Bar and 5 Skin of Shadow.", gives = { 12757 } },
+    },
+  },
+  {
     key = "onyxia_attune_h", title = "Onyxia Attunement Quest", faction = "Horde", level = 55, always = true, bottom = true, section = "Helpful quests",
     note = "Gives the Drakefire Amulet, which you need to enter Onyxia's Lair. Bring a group for Emberstrife and the skull quests; someone in your party needs the Seal of Ascension to open the Upper Blackrock Spire door for the last quest.",
     steps = {
