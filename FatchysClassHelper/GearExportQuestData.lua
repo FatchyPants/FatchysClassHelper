@@ -269,6 +269,22 @@ GearExportQuests = {
     },
   },
   {
+    key = "eldrethalas", title = "The Light and How To Swing It (Royal Seal of Eldre'Thalas)", level = 60,
+    note = "Both factions, requires level 54. You turn it in to Lorekeeper Mykos in Dire Maul. The reward is the Royal Seal of Eldre'Thalas (Holy trinket).",
+    again = { text = "No other way found: the quest is a one-time reward." },
+    steps = {
+      { n = "The Light and How To Swing It", ids = { 7501 }, pick = { text = "Check your quest log or ask in Dire Maul: the quest ends with Lorekeeper Mykos in Dire Maul" }, todo = "Complete the quest and hand it in to Lorekeeper Mykos in Dire Maul.", gives = { 18472 } },
+    },
+  },
+  {
+    key = "dyingancients", title = "The Dying Ancients (Sunderbark Vigil)", level = 56,
+    note = "Both factions, an elite quest in Mount Hyjal (requires level 55). The reward is Sunderbark Vigil (Holy off hand).",
+    again = { text = "No other way found: the quest is a one-time reward." },
+    steps = {
+      { n = "The Dying Ancients", ids = { 92959 }, pick = { text = "Fraxinus in Mount Hyjal" }, todo = "Bring a group: it is an elite quest. Hand it in to get Sunderbark Vigil.", gives = { 276754 } },
+    },
+  },
+  {
     key = "onyxia_attune_h", title = "Onyxia Attunement Quest", faction = "Horde", level = 55, always = true, bottom = true, section = "Helpful quests",
     note = "Gives the Drakefire Amulet, which you need to enter Onyxia's Lair. Bring a group for Emberstrife and the skull quests; someone in your party needs the Seal of Ascension to open the Upper Blackrock Spire door for the last quest.",
     steps = {

@@ -4,7 +4,7 @@ if select(2, UnitClass("player")) ~= "PALADIN" and not FCH_PREVIEW then return e
 -- "web" = backup values looked up 2026-12-11 on WoW Forever pages (mostly Wowhead Forever). The addon uses them only
 -- when the game gives no number, and labels them "web value". "proc" = triggered effect, never counted as stats.
 GearExportEnchants = {
-  updated = "2026-12-27",
+  updated = "2026-12-30",
   prot = {
     head = {
       { name = "Arcanum of Protection", item = 18331, src = "Dire Maul (Conquest Capped)", web = { ["Dodge %"] = 1 } }, -- 2 sources 2026-12-13
@@ -150,6 +150,7 @@ GearExportEnchants = {
     },
     main = {
       { name = "Weapon - Healing Power", src = "Icy Veins, Method", item = 273571, spell = 22750, web = { ["Healing Power"] = 55, ["Spell Damage"] = 19 } },
+      { name = "Weapon - Mighty Spirit", src = "Conquest Capped", spell = 23803, web = { ["Spirit"] = 20 } }, -- 1 source 2026-12-30 (classic value),
       { name = "Weapon - Mighty Intellect", src = "Icy Veins", item = 273577, web = { ["Intellect"] = 22 } }, -- 1 source 2026-12-27 (RankedBoost),
       { name = "Weapon - Revelation", src = "Icy Veins", item = 273629, proc = true }, -- triggered effect: next spell +100% crit chance,
       { name = "2H Weapon - Mighty Healing Power", src = "Icy Veins", item = 273622, web = { ["Healing Power"] = 100, ["Spell Damage"] = 34 } },
@@ -157,7 +158,7 @@ GearExportEnchants = {
     off = {
       { name = "Shield - Critical Strike", src = "Icy Veins, Method", item = 273605, spell = 1220623, web = { ["Crit %"] = 1 } }, -- 1 source 2026-12-27 (RankedBoost),
       { name = "Off-Hand - Wisdom", src = "Icy Veins", item = 273600, web = { ["Intellect"] = 6, ["Spirit"] = 5 } }, -- 1 source 2026-12-27 (RankedBoost),
-      { name = "Off-Hand - Superior Spirit", src = "Timesaver", web = { ["Spirit"] = 12 } }, -- 1 source 2026-12-27 (RankedBoost),
+      { name = "Off-Hand - Excellent Spirit", src = "Timesaver, Wowhead Forever", item = 273599, spell = 1219578, web = { ["Spirit"] = 12 } }, -- VERIFIED 2026-12-29 Wowhead Forever (renamed from Superior Spirit),
     },
   },
 }
