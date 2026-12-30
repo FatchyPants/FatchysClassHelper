@@ -1,4 +1,4 @@
-# Fatchy's Class Helper (Forever, Horde)
+# Fatchy's Gear & Class Helper (Forever, Horde)
 
 BiS gear, quest chains, enchants, talents and raid loot for every class in **World of Warcraft: Forever**.
 

@@ -1,4 +1,4 @@
--- Fatchy's Class Helper (Forever): shared launcher.
+-- Fatchy's Gear & Class Helper (Forever): shared launcher.
 -- One addon holds every class module (Paladin, Mage, Priest, Warrior, Rogue, Warlock, Shaman, Druid, Hunter). Each module only runs on its own class,
 -- so this file just gives one command (/fatchy) and a small class strip above the window that shows the
 -- other classes grayed out.
@@ -24,6 +24,7 @@ local mod = MODULES[class]
 FatchysClassHelper = { class = class, modules = MODULES }
 -- shared "app changes" shown at the top of every class's List changes view (newest 5 update days are kept)
 FatchysClassHelper.appChanges = {
+  "2026-12-29: Gear tab: the gains and losses line (like -3% Dodge, +18 Spell Power) now shows only after you press Compare, not before.",
   "2026-12-29: Fixed the Talents tab stopping part way for Hunter, Druid and Priest when a spec has three recommended builds (Marksmanship, Survival, Balance, Shadow). It now shows all three builds side by side, and the Hunter Pets section below them shows up.",
   "2026-12-29: Drop chances: 20 more dungeon and world drops now show a chance, in a duller color with (Classic) next to it, because it is the original Classic rate and Forever may have changed it. Items that do not drop now say what they are where a drop chance would be: Crafted, Quest, Vendor, Reputation, PvP, Darkmoon Faire, Tier token or World drop. Raid items of Hyjal Summit, Barrow Deeps and Onyxia still have no published chance, so the Raids tab now says \"not known yet\" instead of \"no data\".",
   "2026-12-29: Hunter: new PETS section at the bottom of the Talents tab. Best 5 pets for each spec, all 18 families ranked by tier with their unique ability and damage modifier, and rare pets worth taming with level and location. Ranks come from five guides, so close ranks are a tie.",
@@ -127,7 +128,7 @@ local function attachStrip(frame, owner)
           pw, ph = frame:GetWidth(), frame:GetHeight()
         end)
         if frame and frame.Hide then frame:Hide() end
-        if fn then fn("") else print("|cffff6060Fatchy's Class Helper:|r the " .. c[2] .. " module did not load.") end
+        if fn then fn("") else print("|cffff6060Fatchy's Gear & Class Helper:|r the " .. c[2] .. " module did not load.") end
         pcall(function()
           local tg = m and _G[m[1]]
           local tf = tg and tg.frame
@@ -167,7 +168,7 @@ local function attachStrip(frame, owner)
   s:SetScript("OnEnter", function(self)
     if GameTooltip then
       GameTooltip:SetOwner(self, "ANCHOR_BOTTOM")
-      GameTooltip:SetText("Fatchy's Class Helper (Forever, Horde)")
+      GameTooltip:SetText("Fatchy's Gear & Class Helper (Forever, Horde)")
       GameTooltip:AddLine("One addon for every class. The other classes' tools switch on when you log in on that class.", 1, 1, 1, true)
       GameTooltip:Show()
     end
@@ -195,11 +196,11 @@ end
 
 local function openHelper(msg)
   if not mod then
-    print("|cffffd100Fatchy's Class Helper:|r there is no helper for your class yet. " .. stripText())
+    print("|cffffd100Fatchy's Gear & Class Helper:|r there is no helper for your class yet. " .. stripText())
     return
   end
   local fn = SlashCmdList and SlashCmdList[mod[2]]
-  if fn then fn(msg or "") else print("|cffff6060Fatchy's Class Helper:|r the " .. class .. " module did not load.") end
+  if fn then fn(msg or "") else print("|cffff6060Fatchy's Gear & Class Helper:|r the " .. class .. " module did not load.") end
 end
 SLASH_FATCHYCLASSHELPER1 = "/fatchy"
 SLASH_FATCHYCLASSHELPER2 = "/fch"
@@ -273,7 +274,7 @@ local function playSlot(slot, force)
     if not ok or will == false then
       if not warned[slot] or force then
         warned[slot] = true
-        print("|cffff6060Fatchy's Class Helper:|r the game would not play " .. val .. ". Restart WoW fully so it finds new sound files.")
+        print("|cffff6060Fatchy's Gear & Class Helper:|r the game would not play " .. val .. ". Restart WoW fully so it finds new sound files.")
       end
       return false
     end
@@ -289,7 +290,7 @@ local function playSlot(slot, force)
     if not f then
       if not warned[slot] or force then
         warned[slot] = true
-        print("|cffffd100Fatchy's Class Helper:|r type a file name ending in .mp3, .ogg or .wav under 'Your own file' in Settings. The file goes in the addon's Sounds folder, then restart WoW once.")
+        print("|cffffd100Fatchy's Gear & Class Helper:|r type a file name ending in .mp3, .ogg or .wav under 'Your own file' in Settings. The file goes in the addon's Sounds folder, then restart WoW once.")
       end
       return false
     end
@@ -297,7 +298,7 @@ local function playSlot(slot, force)
     if not ok or will == false then
       if not warned[slot] or force then
         warned[slot] = true
-        print("|cffff6060Fatchy's Class Helper:|r the game would not play Sounds\\" .. f .. ". Check the file is in the addon's Sounds folder, then restart WoW fully.")
+        print("|cffff6060Fatchy's Gear & Class Helper:|r the game would not play Sounds\\" .. f .. ". Check the file is in the addon's Sounds folder, then restart WoW fully.")
       end
       return false
     end
@@ -593,7 +594,7 @@ nf:SetScript("OnEvent", function(self)
     local db = FatchysClassHelperDB
     if stamp and db.seenStamp ~= stamp then
       if db.seenStamp then
-        print("|cffffd100Fatchy's Class Helper (Horde):|r updated (" .. stamp .. "). Type /fatchy and click List changes to see what is new.")
+        print("|cffffd100Fatchy's Gear & Class Helper (Horde):|r updated (" .. stamp .. "). Type /fatchy and click List changes to see what is new.")
       end
       db.seenStamp = stamp
     end
