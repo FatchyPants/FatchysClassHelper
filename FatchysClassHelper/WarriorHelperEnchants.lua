@@ -4,7 +4,7 @@ if select(2, UnitClass("player")) ~= "WARRIOR" and not FCH_PREVIEW then return e
 -- "web" = backup values from WoW Forever pages. The addon uses them only when the game gives no number, and labels them "web value". "proc" = triggered effect, never counted as stats.
 -- These first lists start from the Paladin / Priest tables (same Forever enchants) with caster or melee-only entries removed; the nightly update replaces them with class guides.
 WarriorHelperEnchants = {
-  updated = "2026-12-24",
+  updated = "2026-12-31",
   arms = {
     head = {
       { name = "Arcanum of Rapidity", item = 18329, src = "Icy Veins", web = { ["Haste %"] = 1 } }, -- 2 sources 2026-12-13
@@ -85,8 +85,8 @@ WarriorHelperEnchants = {
   },
   prot = {
     head = {
+      { name = "Lesser Arcanum of Constitution", item = 11642, src = "Icy Veins, Mobalytics, Conquest Capped" }, -- 3 sources 2026-12-31
       { name = "Arcanum of Protection", item = 18331, src = "Dire Maul (Conquest Capped)", web = { ["Dodge %"] = 1 } }, -- 2 sources 2026-12-13
-      { name = "Lesser Arcanum of Constitution", item = 11642, src = "Icy Veins, Mobalytics" }, -- 2 sources 2026-12-24
       { name = "Arcanum of Rapidity", item = 18329, src = "Method", web = { ["Haste %"] = 1 } }, -- 2 sources 2026-12-13
       { name = "Lesser Arcanum of Tenacity", src = "RankedBoost (tank option)", item = 11643, web = { ["Bonus Armor"] = 125 } }, -- 2 sources 2026-12-13
     },
@@ -108,19 +108,19 @@ WarriorHelperEnchants = {
       { name = "Chest - Major Stamina", src = "Conquest Capped", spell = 20026, web = { ["Stamina"] = 10 } }, -- 2 sources 2026-12-12
     },
     wrist = {
-      { name = "Bracer - Superior Agility", src = "Timesaver" },
+      { name = "Bracer - Superior Stamina", src = "Mobalytics, Conquest Capped, Icy Veins", spell = 20011, web = { ["Stamina"] = 9 } }, -- 3 sources 2026-12-31
       { name = "Bracer - Superior Deflection", item = 273626, src = "Icy Veins, Method", spell = 1248665, web = { ["Defense"] = 9 } }, -- 2 sources 2026-12-11
-      { name = "Bracer - Superior Stamina", src = "Conquest Capped", spell = 20011, web = { ["Stamina"] = 9 } }, -- 2 sources 2026-12-12
       { name = "Bracer - Greater Stamina", src = "Method", spell = 13945, web = { ["Stamina"] = 7 } }, -- 2 sources 2026-12-12
+      { name = "Bracer - Superior Agility", src = "Timesaver" },
     },
     hands = {
+      { name = "Gloves - Superior Strength", item = 273623, src = "Icy Veins, Conquest Capped, Wowhead", spell = 1248640, web = { ["Strength"] = 15 } }, -- 3 sources 2026-12-31
       { name = "Gloves - Superior Agility", spell = 25080, src = "Timesaver", web = { ["Agility"] = 15 } },
-      { name = "Gloves - Superior Strength", item = 273623, src = "Wowhead", spell = 1248640, web = { ["Strength"] = 15 } }, -- 2 sources 2026-12-11
       { name = "Gloves - Greater Agility", src = "Wowhead", spell = 20012 },
     },
     legs = {
+      { name = "Lesser Arcanum of Constitution", item = 11642, src = "Icy Veins, Conquest Capped, MythicSim" }, -- 3 sources 2026-12-31
       { name = "Arcanum of Protection", item = 18331, src = "Conquest Capped", web = { ["Dodge %"] = 1 } }, -- 2 sources 2026-12-13
-      { name = "Lesser Arcanum of Constitution", item = 11642, src = "Icy Veins" }, -- 2026-12-24
       { name = "Arcanum of Rapidity", item = 18329, src = "Method", web = { ["Haste %"] = 1 } }, -- 2 sources 2026-12-13
     },
     feet = {
