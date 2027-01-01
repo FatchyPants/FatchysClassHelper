@@ -24,6 +24,7 @@ local mod = MODULES[class]
 FatchysClassHelper = { class = class, modules = MODULES }
 -- shared "app changes" shown at the top of every class's List changes view (newest 5 update days are kept)
 FatchysClassHelper.appChanges = {
+  "2027-01-01: Rogue lists updated: new head and shoulder picks, a trinket move and a main hand change, plus a new Assassination talent build. Log on a Rogue and open List changes to see the full list.",
   "2027-01-01: NEW Blacksmith tab (shown only if you have Blacksmithing). It hangs off the outside right edge of the window. It has three collapsible sections: Trainers, Quests and All Blacksmithing Recipes.",
   "2027-01-01: Blacksmith Trainers: every tier (Apprentice to Artisan) plus the Weaponsmith, Armorsmith, Axesmith, Hammersmith and Swordsmith specialization trainers, with where they are. A green > marks where your next tier is taught. Click a line with a place on it to set a TomTom waypoint.",
   "2027-01-01: Blacksmith Quests: every quest a Horde Blacksmith can do, grouped, with level, start place and reward. Green means you finished it, red means you have not, [in log] means it is in your quest log. Each group shows X of Y done.",
@@ -35,7 +36,6 @@ FatchysClassHelper.appChanges = {
   "2027-01-01: Raids tab: Onyxia's Lair now shows your attunement. Red \"Quest chain not complete, you cannot enter Onyxia's Lair\" until you finish the Drakefire Amulet chain (ends with Blood of the Black Dragon Champion), then green \"Quest chain is complete, you may enter the lair\", with a reminder to bring the Drakefire Amulet if it is not in your bags.",
   "2027-01-01: Raids and Dungeons: items that are one of your saved gear targets (and you are not already wearing) now show a green \"Your Target\" tag and a faint green row, next to the purple BiS tag.",
   "2027-01-01: Fixed the Talents tab drawing over itself when you opened and closed a spec, and a click on a Raids row redrawing Talents on top of it.",
-  "2027-01-01: Rogue weekly update: list data refreshed (updated 2027-01-01).",
   "2026-12-31: Raids tab: each of Hyjal Summit, Barrow Deeps and Onyxia's Lair now shows whether you can walk in: You can enter, Needs level 60, or (Onyxia only) Needs the Drakefire Amulet.",
   "2026-12-31: Stats tab: melee hit and spell hit now also count hit that comes from gear as a rating, like the 1.3% on the Horn of Ve'han, which the game's own hit number leaves out.",
   "2026-12-31: Items with no drop chance now say where they come from when it is known: Reputation (including Alterac Valley and Arathi Basin rewards) or Tribute chest. Hammer of the Grand Crusader shows its Classic 20% chance.",
