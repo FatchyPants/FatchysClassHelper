@@ -1335,7 +1335,7 @@ local function renderLoot(parent, width, cfg)
     if cfg.raid then
       local okE, ent = pcall(G.raidEntry, d.key)
       if okE and ent then
-        local ec = put(parent, 10 + w - 360, y + 11, ent, 190)
+        local ec = put(parent, 10 + w - 650, y + 11, ent, 480)
         ec:SetJustifyH("RIGHT")
       end
     end
@@ -1434,10 +1434,18 @@ function G.raidEntry(key)
   pcall(function() lvl = tonumber(UnitLevel("player")) or 0 end)
   if lvl < 60 then return "|cffe05050Needs level 60|r" end
   if key == "ony" then
-    local n = 0
+    -- attunement: done if the last quest of the chain (Blood of the Black Dragon Champion) is finished, or you hold the amulet
+    local n, done = 0, false
     pcall(function() n = (GetItemCount and GetItemCount("Drakefire Amulet")) or 0 end)
-    if n and n > 0 then return "|cff7fe08aYou can enter|r" end
-    return "|cffe6b840Needs the Drakefire Amulet|r"
+    pcall(function()
+      if C_QuestLog and C_QuestLog.IsQuestFlaggedCompleted then done = C_QuestLog.IsQuestFlaggedCompleted(6602) and true or false
+      elseif GetQuestsCompleted then local q = GetQuestsCompleted(); done = q and q[6602] and true or false end
+    end)
+    if done or (n and n > 0) then
+      if n and n > 0 then return "|cff7fe08aQuest chain is complete, you may enter the lair|r" end
+      return "|cff7fe08aQuest chain is complete, you may enter the lair|r  |cffe6b840(Don't forget the Drakefire Amulet)|r"
+    end
+    return "|cffe05050Quest chain not complete, you cannot enter Onyxia's Lair|r"
   end
   return "|cff7fe08aYou can enter|r"
 end

@@ -1,0 +1,6 @@
+
+# never publish photos, backups or scratch folders
+*xylr*
+_nightly/
+_to_delete/
+*.bak
