@@ -64,8 +64,8 @@ end
 -- ===== Settings panel =====
 local panel
 local function paintToggle(b, label, on)
-  b.base = { 0.105, 0.125, 0.175, 1 }
-  b.hover = { 0.17, 0.20, 0.28, 1 }
+  b.base = { 0.058, 0.070, 0.102, 1 }
+  b.hover = { 0.100, 0.120, 0.170, 1 }
   b:SetText("|cffe8eaf0" .. label .. "|r   " .. (on and "|cff7fe08aOn|r" or "|cff6b7080Off|r"))
   b.paint(false)
 end
@@ -91,7 +91,7 @@ local function buildPanel()
   panel:SetFrameStrata("FULLSCREEN_DIALOG"); panel:SetFrameLevel((tonumber(G.frame and G.frame:GetFrameLevel()) or 1) + 100); panel:EnableMouse(true) -- above the gear rows, and blocks clicks from reaching them
   panel.bg = panel:CreateTexture(nil, "BACKGROUND")
   panel.bg:SetAllPoints()
-  G.setColor(panel.bg, 0.085, 0.10, 0.145, 0.99)
+  G.setColor(panel.bg, 0.040, 0.048, 0.072, 0.99)
   panel.edge = panel:CreateTexture(nil, "BORDER")
   panel.edge:SetPoint("TOPLEFT"); panel.edge:SetPoint("TOPRIGHT"); panel.edge:SetHeight(2)
   G.setColor(panel.edge, 0.90, 0.72, 0.25, 1)
@@ -600,8 +600,68 @@ local function statusText(mine, name, want)
   return RED .. "missing|r"
 end
 
-local function renderTalents(parent, width)
+-- one raised header, the same look as the dungeon rows
+local function cardRect(parent, x, y, w, h, isOpen, sr, sg, sb)
+  rect(parent, x + 1, y + h + 1, w - 2, 2, 0, 0, 0, 0.30)
+  rect(parent, x, y, w, h + 1, 0, 0, 0, 0.92)
+  if isOpen then
+    rect(parent, x + 1, y + 1, w - 2, h - 1, 0.058, 0.070, 0.102, 1)
+    rect(parent, x + 1, y + 1, w - 2, 3, 0.90, 0.72, 0.25, 1)
+    rect(parent, x + 1, y + 4, w - 2, 1, 1, 1, 1, 0.10)
+    rect(parent, x + 1, y + 5, w - 2, math.floor(h / 2) - 3, 1, 1, 1, 0.05)
+  else
+    rect(parent, x + 1, y + 1, w - 2, h - 1, 0.030, 0.036, 0.054, 1)
+    rect(parent, x + 1, y + 1, w - 2, 1, 1, 1, 1, 0.22)
+    rect(parent, x + 1, y + 2, w - 2, math.floor(h / 2) - 1, 1, 1, 1, 0.075)
+  end
+  rect(parent, x + 1, y + h - 2, w - 2, 2, 0, 0, 0, 0.45)
+  rect(parent, x + 1, y + 1, 1, h - 1, 1, 1, 1, 0.06)
+  rect(parent, x + w - 2, y + 1, 1, h - 1, 0, 0, 0, 0.35)
+  rect(parent, x + 1, y + 1, 3, h - 1, sr or 0.25, sg or 0.28, sb or 0.34, 1)
+end
+
+-- click areas for the collapsible talent boxes
+local cpool, cused, chost = {}, 0, nil
+local function hideClicks() cused = 0; for _, b in ipairs(cpool) do b:Hide() end end
+do
+  local orig = G.hideExtra
+  G.hideExtra = function() if orig then orig() end; hideClicks() end
+end
+local function tclick(parent, x, y, w, h, fn)
+  if chost ~= parent then chost = parent; cpool = {}; cused = 0 end
+  cused = cused + 1
+  local b = cpool[cused]
+  if not b then
+    b = CreateFrame("Button", nil, parent)
+    b.hl = b:CreateTexture(nil, "HIGHLIGHT")
+    b.hl:SetAllPoints(b)
+    b.hl:SetColorTexture(1, 1, 1, 0.07)
+    cpool[cused] = b
+  end
+  b:ClearAllPoints()
+  b:SetPoint("TOPLEFT", parent, "TOPLEFT", x, -y)
+  b:SetSize(w, h)
+  b:SetScript("OnClick", fn)
+  b:Show()
+  return b
+end
+local function foldOpen(key, default)
+  local t = DB().talentFold
+  if type(t) == "table" and t[key] ~= nil then return t[key] and true or false end
+  return default
+end
+local function foldToggle(parent, key, default, redo)
+  local d = DB()
+  d.talentFold = d.talentFold or {}
+  d.talentFold[key] = not foldOpen(key, default)
+  redo()
+end
+
+local renderTalents
+function renderTalents(parent, width)
   hideRects()
+  hideClicks()
+  local redo = function() if not G.talentsShown then return end local ok, h = pcall(G.renderExtra, "talents", parent, width); if ok and parent.SetHeight and tonumber(h) then parent:SetHeight(h) end end
   pcall(function() if G.snapshotTalents then G.snapshotTalents(false) end end)
   pcall(saveSpecSnap)
   local okMap, map = pcall(buildTalentPos)
@@ -625,7 +685,7 @@ local function renderTalents(parent, width)
       if sn and sn.t then for _, rm in pairs(sn.t) do pts = pts + (tonumber(tostring(rm):match("^(%d+)/")) or 0) end end
       local act = db.talentsActive == sk
       local cx = X0 + (i - 1) * (cw + 8)
-      rect(parent, cx, y, cw, 58, 0.115, 0.135, 0.19, 1)
+      rect(parent, cx, y, cw, 58, 0.064, 0.076, 0.110, 1)
       rect(parent, cx, y, cw, 3, act and 0.94 or 0.30, act and 0.75 or 0.32, act and 0.25 or 0.38, 1)
       put(parent, cx + 10, y + 9, (act and GOLD or MUTED) .. (nm[sk] or string.upper((G.SPECNAME and G.SPECNAME[sk]) or sk)) .. (act and "   (active now)" or "") .. "|r", cw - 20)
       put(parent, cx + 10, y + 25, TXT .. (sn and (pts .. " points placed") or "not seen yet") .. "|r", cw - 20)
@@ -672,12 +732,16 @@ local function renderTalents(parent, width)
 
     -- header bar
     y = boxTop
-    rect(parent, X0, y, W, 26, 0.085, 0.10, 0.145, 1)
-    rect(parent, X0, y + 26, W, 2, 0.90, 0.72, 0.25, 1)
+    rect(parent, X0, y + 28, W, 3, 0, 0, 0, 0.35)
+    local so = foldOpen("spec:" .. sk, db.talentsActive == sk)
+    cardRect(parent, X0, y, W, 34, so, act and 0.94 or 0.30, act and 0.75 or 0.32, act and 0.25 or 0.38)
     local active = (db.talentsActive == sk) and ("   " .. GREEN .. "active now|r") or ""
     local seen = snap and (MUTED .. "your talents: " .. myTotal .. " points, last seen " .. tostring(snap.d) .. "|r") or (ORANGE .. "your talents not seen yet: switch to this spec once with the addon loaded|r")
-    put(parent, X0 + 8, y + 5, GOLD .. specName .. "|r" .. active .. "     " .. seen, W - 16)
-    y = y + 34
+    local specOpen = foldOpen("spec:" .. sk, db.talentsActive == sk)
+    put(parent, X0 + 12, y + 10, "|cffffffff" .. (specOpen and "[-]" or "[+]") .. "|r " .. GOLD .. specName .. "|r" .. active .. "     " .. seen, W - 16)
+    tclick(parent, X0, y, W, 34, function() foldToggle(parent, "spec:" .. sk, db.talentsActive == sk, redo) end)
+    y = y + 42
+    if specOpen then
     -- build notes
     if #bl == 0 then
       local f0 = put(parent, X0 + 8, y, MUTED .. "No recommended build is saved for this spec yet. The nightly update adds one once a guide gives the exact points. Your own talents are listed below.|r", W - 16)
@@ -696,7 +760,7 @@ local function renderTalents(parent, width)
       for i, st in ipairs(ord) do
         if have(st[2]) < st[3] then nextIdx = i break end
       end
-      rect(parent, X0, y, W, 22, 0.14, 0.165, 0.23, 1)
+      rect(parent, X0, y, W, 22, 0.074, 0.088, 0.126, 1)
       local head
       if not mine then head = MUTED .. "Switch to this spec once so the addon can see your talents and show your next point.|r"
       elseif nextIdx then
@@ -705,9 +769,12 @@ local function renderTalents(parent, width)
       else head = GREEN .. "Every point of this build is spent.|r" end
       put(parent, X0 + 8, y + 4, head, W - 16)
       y = y + 24
-      put(parent, X0 + 8, y + 2, "|cff8b93a7LEVEL BY LEVEL|r", W - 16)
-      y = y + 18
-      for i, st in ipairs(ord) do
+      local lvlOpen = foldOpen("lvl:" .. sk, true)
+      cardRect(parent, X0, y, W, 26, lvlOpen, 0.35, 0.55, 0.85)
+      put(parent, X0 + 12, y + 6, "|cffffffff" .. (lvlOpen and "[-]" or "[+]") .. "|r |cffe8eaf0LEVEL BY LEVEL|r", W - 16)
+      tclick(parent, X0, y, W, 26, function() foldToggle(parent, "lvl:" .. sk, true, redo) end)
+      y = y + 32
+      for i, st in ipairs(lvlOpen and ord or {}) do
         local got = have(st[2])
         local done = mine and got >= st[3]
         if i == nextIdx then rect(parent, X0, y, W, ROW, 0.90, 0.72, 0.25, 0.16)
@@ -723,7 +790,7 @@ local function renderTalents(parent, width)
       y = y + 8
     end
     -- column headings
-    rect(parent, X0, y, W, 20, 0.105, 0.125, 0.175, 1)
+    rect(parent, X0, y, W, 20, 0.058, 0.070, 0.102, 1)
     put(parent, X0 + cName, y + 3, "|cff8b93a7TALENT|r")
     put(parent, X0 + cYou, y + 3, "|cff8b93a7YOU HAVE|r")
     for bi, b in ipairs(bl) do
@@ -733,7 +800,7 @@ local function renderTalents(parent, width)
     end
     y = y + 22
     -- rows, one tree at a time
-    local lastTree, zebra = nil, 0
+    local lastTree, zebra, treeOpen = nil, 0, true
     local sumYou, sumB = {}, {}
     for _, r in ipairs(rows) do
       sumYou[r.tree] = (sumYou[r.tree] or 0) + (r.rank or 0)
@@ -742,17 +809,22 @@ local function renderTalents(parent, width)
     for _, r in ipairs(rows) do
       if r.tree ~= lastTree then
         lastTree = r.tree; zebra = 0
+        treeOpen = true
         if map or r.tree ~= "Other" then
-          rect(parent, X0, y, W, 20, 0.14, 0.165, 0.23, 1)
-          local info = string.upper(r.tree) .. "   " .. MUTED .. "you: " .. (sumYou[r.tree] or 0) .. " points|r"
-          put(parent, X0 + 8, y + 3, TXT .. info .. "|r", W)
+          local tkey = "tree:" .. sk .. ":" .. tostring(r.tree)
+          treeOpen = foldOpen(tkey, true)
+          cardRect(parent, X0, y, W, 26, treeOpen, 0.35, 0.55, 0.85)
+          local info = (treeOpen and "|cffffffff[-]|r " or "|cffffffff[+]|r ") .. string.upper(r.tree) .. "   " .. MUTED .. "you: " .. (sumYou[r.tree] or 0) .. " points|r"
+          put(parent, X0 + 12, y + 6, TXT .. info .. "|r", W)
+          tclick(parent, X0, y, W, 26, function() foldToggle(parent, tkey, true, redo) end)
           for bi, b in ipairs(bl) do
             local sb = sumB[r.tree] and sumB[r.tree][bi]
-            if sb then put(parent, X0 + cB[bi], y + 3, MUTED .. "build: " .. sb .. " points|r") end
+            if sb then put(parent, X0 + cB[bi], y + 6, MUTED .. "build: " .. sb .. " points|r") end
           end
-          y = y + 22
+          y = y + 32
         end
       end
+      if treeOpen then
       zebra = zebra + 1
       if zebra % 2 == 0 then rect(parent, X0, y, W, ROW, 1, 1, 1, 0.04) end
       local inAny = r.inb[1] or r.inb[2]
@@ -768,6 +840,8 @@ local function renderTalents(parent, width)
         end
       end
       y = y + ROW
+      end
+    end
     end
     -- frame around the box
     -- gold outline for the spec you are in now, quiet grey for the other
@@ -954,6 +1028,7 @@ local function rbtn(parent, x, y, w, h)
     bpool[bused] = b
   end
   b.itemID, b.action = nil, nil
+  if b.wantBg then b.wantBg:Hide() end
   b:SetScript("OnEnter", nil); b:SetScript("OnLeave", nil); b:SetScript("OnClick", nil)
   b.icon:Hide()
   b.fs:SetText(""); b.fs:Hide()
@@ -990,8 +1065,14 @@ local function itemInfoOf(id)
   return name, link, quality, icon
 end
 
-local function itemRow(parent, x, y, w, id, fallbackName, listed, zoneName)
+local function itemRow(parent, x, y, w, id, fallbackName, listed, zoneName, wanted)
   local b = rbtn(parent, x, y, w, 24)
+  if not b.wantBg then
+    b.wantBg = b:CreateTexture(nil, "BACKGROUND")
+    b.wantBg:SetAllPoints(b)
+    b.wantBg:SetColorTexture(0.37, 0.82, 0.41, 0.10)
+  end
+  if wanted then b.wantBg:Show() else b.wantBg:Hide() end
   local name, link, quality, icon = itemInfoOf(id)
   b.icon:SetTexture(icon or "Interface\\Icons\\INV_Misc_QuestionMark")
   b.icon:Show()
@@ -1000,7 +1081,7 @@ local function itemRow(parent, x, y, w, id, fallbackName, listed, zoneName)
   b.fs:ClearAllPoints()
   b.fs:SetPoint("LEFT", b, "LEFT", 30, 0)
   b.fs:SetWidth(w - 94)
-  b.fs:SetText(col .. (name or fallbackName or ("item " .. id)) .. "|r" .. (listed and "  |cffa335eeBiS|r" or ""))
+  b.fs:SetText(col .. (name or fallbackName or ("item " .. id)) .. "|r" .. (listed and "  |cffa335eeBiS|r" or "") .. (wanted and "  |cff5fd068Your Target|r" or ""))
   b.fs:Show()
   if b.pct then
     local D = _G.FatchysDrops
@@ -1194,7 +1275,7 @@ local function renderLoot(parent, width, cfg)
     for i, c in ipairs(cards) do
       local cx = 10 + (i - 1) * (cw + gap)
       rect(parent, cx, y, cw, 58, 0.15, 0.18, 0.25, 1)
-      rect(parent, cx + 1, y + 1, cw - 2, 56, 0.085, 0.10, 0.145, 1)
+      rect(parent, cx + 1, y + 1, cw - 2, 56, 0.040, 0.048, 0.072, 1)
       local lab = put(parent, cx + 14, y + 10, "|cff8b93a7" .. c[1] .. "|r", cw - 28)
       local val = put(parent, cx + 14, y + 28, c[2], cw - 28)
       if _G.GameFontNormalLarge then val:SetFontObject(_G.GameFontNormalLarge) end
@@ -1226,8 +1307,24 @@ local function renderLoot(parent, width, cfg)
     local n = tonumber(r.counts[d.key]) or 0
     local isOpen = open[d.key]
     local col = cfg.color
-    rect(parent, 10, y, w, 34, 0.15, 0.18, 0.25, 1)
-    rect(parent, 11, y + 1, w - 2, 32, 0.085, 0.10, 0.145, 1)
+    -- exactly the tab look: black outline, body, bright top edge, dark 2px bottom edge, shine over the upper half
+    rect(parent, 11, y + 37, w - 2, 2, 0, 0, 0, 0.30)
+    rect(parent, 10, y, w, 35, 0, 0, 0, 0.92)
+    if isOpen then
+      rect(parent, 11, y + 1, w - 2, 33, 0.058, 0.070, 0.102, 1)
+      rect(parent, 11, y + 1, w - 2, 3, 0.90, 0.72, 0.25, 1)
+      rect(parent, 11, y + 4, w - 2, 1, 1, 1, 1, 0.10)
+      rect(parent, 11, y + 5, w - 2, 15, 1, 1, 1, 0.05)
+    else
+      rect(parent, 11, y + 1, w - 2, 33, 0.030, 0.036, 0.054, 1)
+      rect(parent, 11, y + 1, w - 2, 1, 1, 1, 1, 0.22)
+      rect(parent, 11, y + 2, w - 2, 16, 1, 1, 1, 0.075)
+    end
+    rect(parent, 11, y + 32, w - 2, 2, 0, 0, 0, 0.45)
+    rect(parent, 11, y + 1, 1, 33, 1, 1, 1, 0.06)
+    rect(parent, 10 + w - 2, y + 1, 1, 33, 0, 0, 0, 0.35)
+    rect(parent, 11, y + 1, 3, 33, n > 0 and col[1] or 0.25, n > 0 and col[2] or 0.28, n > 0 and col[3] or 0.34, 1)
+
     rect(parent, 11, y + 1, 3, 32, n > 0 and col[1] or 0.25, n > 0 and col[2] or 0.28, n > 0 and col[3] or 0.34, 1)
     rect(parent, 14, y + 30, w - 5, 3, 0.13, 0.15, 0.21, 1)
     if n > 0 then rect(parent, 14, y + 30, math.max(2, (w - 5) * n / most), 3, 0.90, 0.72, 0.25, 1) end
@@ -1260,6 +1357,11 @@ local function renderLoot(parent, width, cfg)
     if _G.GameFontNormalLarge then c:SetFontObject(_G.GameFontNormalLarge) end
     c:SetJustifyH("RIGHT")
     local hb = rbtn(parent, 10, y, w, 34)
+    if not hb.hov then
+      hb.hov = hb:CreateTexture(nil, "HIGHLIGHT")
+      hb.hov:SetAllPoints(hb)
+      hb.hov:SetColorTexture(1, 1, 1, 0.07)
+    end
     local key = d.key
     hb:SetScript("OnClick", function() open[key] = not open[key] or nil; if G.refresh then pcall(G.refresh) end end)
     y = y + 38
@@ -1297,7 +1399,7 @@ local function renderLoot(parent, width, cfg)
         for _, t in ipairs({ pend, done, other }) do for _, bo in ipairs(t) do bosses[#bosses + 1] = bo end end
       end
       for _, bo in ipairs(bosses) do
-        rect(parent, 20, y, w - 20, 22, 0.065, 0.075, 0.11, 1)
+        rect(parent, 20, y, w - 20, 22, 0.030, 0.036, 0.054, 1)
         local realTag = ""
         if eligible[bo.n] then realTag = gotMap[bo.n] and "   |cff7fe08aReal gathered today|r" or "   |cffe6b840Real not yet|r" end
         put(parent, 30, y + 4, GOLD .. bo.n .. "|r  |cff8b90a0(" .. #bo.items .. " item" .. (#bo.items == 1 and "" or "s") .. ")|r" .. realTag, w - 60)
@@ -1306,7 +1408,7 @@ local function renderLoot(parent, width, cfg)
         for i, it in ipairs(bo.items) do
           local cx = 24 + ((i - 1) % 2) * (colW + 8)
           local cy = y + math.floor((i - 1) / 2) * 24
-          itemRow(parent, cx, cy, colW, it[1], it[2], listed[it[1]] and true or false, d.name)
+          itemRow(parent, cx, cy, colW, it[1], it[2], listed[it[1]] and true or false, d.name, wantedSet[it[1]] and true or false)
         end
         y = y + rows * 24 + 8
       end
@@ -1353,6 +1455,8 @@ end
 
 function G.renderExtra(view, parent, width)
   hideRects()
+  hideClicks()
+  G.talentsShown = (view == "talents")
   host = nil -- reset the pool for this parent
   host = parent; pool = pool; used = 0
   for _, f in ipairs(pool) do f:Hide() end

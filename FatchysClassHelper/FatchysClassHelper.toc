@@ -8,6 +8,7 @@
 
 FatchysClassHelperPreview.lua
 FatchysDrops.lua
+FatchysBlacksmithing.lua
 GearExportData.lua
 GearExportEnchants.lua
 GearExportQuestData.lua

@@ -688,16 +688,41 @@ end
 local function flatButton(parent, w, h, text, small)
   local b = CreateFrame("Button", nil, parent)
   b:SetSize(w, h)
-  b.bg = b:CreateTexture(nil, "BACKGROUND")
-  b.bg:SetAllPoints()
+  -- depth: dark outline, body, light top edge, dark bottom edge, soft sheen on the upper half
+  b.edge = b:CreateTexture(nil, "BACKGROUND", nil, -2)
+  b.edge:SetAllPoints()
+  setColor(b.edge, 0, 0, 0, 0.9)
+  b.bg = b:CreateTexture(nil, "BACKGROUND", nil, -1)
+  b.bg:SetPoint("TOPLEFT", 1, -1)
+  b.bg:SetPoint("BOTTOMRIGHT", -1, 1)
+  b.sheen = b:CreateTexture(nil, "BORDER")
+  b.sheen:SetPoint("TOPLEFT", 1, -1)
+  b.sheen:SetPoint("TOPRIGHT", -1, -1)
+  b.sheen:SetHeight(math.max(4, math.floor(h / 2)))
+  b.hi = b:CreateTexture(nil, "ARTWORK")
+  b.hi:SetPoint("TOPLEFT", 1, -1)
+  b.hi:SetPoint("TOPRIGHT", -1, -1)
+  b.hi:SetHeight(1)
+  b.lo = b:CreateTexture(nil, "ARTWORK")
+  b.lo:SetPoint("BOTTOMLEFT", 1, 1)
+  b.lo:SetPoint("BOTTOMRIGHT", -1, 1)
+  b.lo:SetHeight(2)
   b.fs = b:CreateFontString(nil, "OVERLAY", small and "GameFontHighlightSmall" or "GameFontHighlight")
   b.fs:SetPoint("CENTER", 0, 0)
-  b.base = { 0.105, 0.125, 0.175, 1 }
-  b.hover = { 0.17, 0.20, 0.28, 1 }
+  b.base = { 0.058, 0.070, 0.102, 1 }
+  b.hover = { 0.100, 0.120, 0.170, 1 }
   b.locked = false
+  b.pressed = false
   local function paint(over)
     local c = (b.locked and (b.lockc or { 0.20, 0.22, 0.28, 1 })) or (over and b.hover) or b.base
     setColor(b.bg, c[1], c[2], c[3], c[4])
+    if b.pressed and not b.locked then
+      setColor(b.hi, 0, 0, 0, 0.35); setColor(b.lo, 1, 1, 1, 0.08); setColor(b.sheen, 0, 0, 0, 0.12)
+    elseif b.locked then
+      setColor(b.hi, 1, 1, 1, 0.10); setColor(b.lo, 0, 0, 0, 0.10); setColor(b.sheen, 1, 1, 1, 0.03)
+    else
+      setColor(b.hi, 1, 1, 1, over and 0.30 or 0.20); setColor(b.lo, 0, 0, 0, 0.45); setColor(b.sheen, 1, 1, 1, over and 0.11 or 0.08)
+    end
   end
   b.paint = paint
   b.SetText = function(self, t) self.fs:SetText(t or "") end
@@ -705,11 +730,14 @@ local function flatButton(parent, w, h, text, small)
   b.LockHighlight = function(self) self.locked = true; paint(false) end
   b.UnlockHighlight = function(self) self.locked = false; paint(false) end
   b:SetScript("OnEnter", function() paint(true) end)
-  b:SetScript("OnLeave", function() paint(false) end)
+  b:SetScript("OnLeave", function() b.pressed = false; b.fs:SetPoint("CENTER", 0, 0); paint(false) end)
+  b:SetScript("OnMouseDown", function() b.pressed = true; b.fs:SetPoint("CENTER", 0, -1); paint(true) end)
+  b:SetScript("OnMouseUp", function() b.pressed = false; b.fs:SetPoint("CENTER", 0, 0); paint(true) end)
   paint(false)
   if text then b:SetText(text) end
   return b
 end
+
 
 local frame, content, rows, cmpScroll, repScroll, editBox, summary, copyBtn, summaryCells, upText, warnText, bagText
 local showingReport = false
@@ -791,7 +819,7 @@ local function buildMenu()
       insets = { left = 4, right = 4, top = 4, bottom = 4 },
     })
   end
-  if menu.SetBackdropColor then menu:SetBackdropColor(0.055, 0.06, 0.08, 1) end
+  if menu.SetBackdropColor then menu:SetBackdropColor(0.024, 0.027, 0.038, 1) end
   if menu.SetBackdropBorderColor then menu:SetBackdropBorderColor(0.62, 0.52, 0.18, 1) end
   menu:SetScript("OnHide", function() if catcher then catcher:Hide() end end)
 
@@ -904,7 +932,7 @@ function ui.showMenu(anchor, title, note, rows, foot)
     local b, d = menu.foot[i], foot[i]
     if d then
       b:SetWidth(wide); b:ClearAllPoints(); b:SetPoint("TOPLEFT", 7, y)
-      setColor(b.bg, 0.055, 0.06, 0.08, 1)
+      setColor(b.bg, 0.024, 0.027, 0.038, 1)
       b.text:SetText(d.text)
       b:SetScript("OnClick", d.click)
       b:Show()
@@ -956,7 +984,7 @@ local function buildCustom()
       tile = true, tileSize = 16, edgeSize = 14,
       insets = { left = 4, right = 4, top = 4, bottom = 4 },
     })
-    if customFrame.SetBackdropColor then customFrame:SetBackdropColor(0.08, 0.08, 0.10, 1) end
+    if customFrame.SetBackdropColor then customFrame:SetBackdropColor(0.035, 0.035, 0.045, 1) end
     if customFrame.SetBackdropBorderColor then customFrame:SetBackdropBorderColor(0.5, 0.5, 0.55, 1) end
   end
   customFrame.title = customFrame:CreateFontString(nil, "OVERLAY", "GameFontNormal")
@@ -1868,7 +1896,7 @@ local function renderPanel(y0)
       for _, c in ipairs(L.cx) do c.bg:Hide(); c.top:Hide(); c.t:Hide(); c.big:Hide(); c.sub:Hide(); c.barbg:Hide(); c.bar:Hide() end
     end
     if e.cards then
-      setColor(L.bg, 0.05, 0.055, 0.075, 1)
+      setColor(L.bg, 0.022, 0.026, 0.038, 1)
       L.name:SetText(""); L.cur:SetText(""); L.proj:SetText(""); L.chg:SetText(""); L.note:SetText("")
       L.cx = L.cx or {}
       local cw = math.floor((730 + extra - 16) / 3)
@@ -1887,7 +1915,7 @@ local function renderPanel(y0)
           L.cx[ci] = c
         end
         local x = 4 + (ci - 1) * (cw + 4)
-        c.bg:ClearAllPoints(); c.bg:SetPoint("TOPLEFT", panel, "TOPLEFT", x, -y - 3); c.bg:SetSize(cw, 78); setColor(c.bg, 0.115, 0.135, 0.19, 1); c.bg:Show()
+        c.bg:ClearAllPoints(); c.bg:SetPoint("TOPLEFT", panel, "TOPLEFT", x, -y - 3); c.bg:SetSize(cw, 78); setColor(c.bg, 0.064, 0.076, 0.110, 1); c.bg:Show()
         c.top:ClearAllPoints(); c.top:SetPoint("TOPLEFT", panel, "TOPLEFT", x, -y - 3); c.top:SetSize(cw, 3); setColor(c.top, cd.col[1], cd.col[2], cd.col[3], 1); c.top:Show()
         c.t:ClearAllPoints(); c.t:SetPoint("TOPLEFT", panel, "TOPLEFT", x + 8, -y - 10); c.t:SetWidth(cw - 16)
         c.t:SetText(string.format("|cff%02x%02x%02x%s|r", math.floor(cd.col[1] * 255), math.floor(cd.col[2] * 255), math.floor(cd.col[3] * 255), cd.status)); c.t:Show()
@@ -1918,12 +1946,12 @@ local function renderPanel(y0)
       else
         if e.header:find("^NOW: ") then setColor(L.bg, 0.08, 0.15, 0.27, 1); setColor(L.edge, 0.42, 0.72, 1, 1)
         elseif e.header:find("^TARGETS: ") then setColor(L.bg, 0.08, 0.20, 0.12, 1); setColor(L.edge, 0.4, 1, 0.55, 1)
-        else setColor(L.bg, 0.105, 0.125, 0.175, 1); setColor(L.edge, 1, 0.82, 0, 1) end
+        else setColor(L.bg, 0.058, 0.070, 0.102, 1); setColor(L.edge, 1, 0.82, 0, 1) end
         L.name:SetText("|cffffd100" .. mark .. e.header .. "|r")
       end
       L.edge:Show()
     elseif e.cols then
-      setColor(L.bg, 0.12, 0.145, 0.205, 1)
+      setColor(L.bg, 0.066, 0.080, 0.114, 1)
       L.name:SetWidth(COLW.name)
       if L.cur.SetWordWrap then L.cur:SetWordWrap(true); L.proj:SetWordWrap(true) end
       if e.cols == "now" then
@@ -1941,10 +1969,10 @@ local function renderPanel(y0)
     elseif e.cards then
       L.btn:Hide()
     elseif e.text then
-      setColor(L.bg, 0.08, 0.08, 0.10, 1)
+      setColor(L.bg, 0.035, 0.035, 0.045, 1)
       L.name:SetText(e.item and e.text or ("|cffbbbbbb" .. e.text .. "|r"))
     else
-      if used % 2 == 0 then setColor(L.bg, 0.085, 0.10, 0.145, 1) else setColor(L.bg, 0.07, 0.082, 0.118, 1) end
+      if used % 2 == 0 then setColor(L.bg, 0.040, 0.048, 0.072, 1) else setColor(L.bg, 0.032, 0.038, 0.056, 1) end
       L.name:SetText(e.name)
       L.cur:SetText(fmtVal(e.cur, e.o))
       L.proj:SetText(e.only and "" or fmtVal(e.proj, e.o))
@@ -2040,9 +2068,9 @@ local function createRow(idx, s)
   row.bg:SetPoint("TOPLEFT", 0, -3)
   row.bg:SetPoint("BOTTOMRIGHT", 0, 3)
   if idx % 2 == 0 then
-    setColor(row.bg, 0.085, 0.10, 0.145, 1)
+    setColor(row.bg, 0.040, 0.048, 0.072, 1)
   else
-    setColor(row.bg, 0.07, 0.082, 0.118, 1)
+    setColor(row.bg, 0.032, 0.038, 0.056, 1)
   end
   row.stripe = row:CreateTexture(nil, "ARTWORK")
   row.stripe:SetPoint("TOPLEFT", 0, -3)
@@ -2234,7 +2262,7 @@ local function applyLayout()
   if not frame then return end
   local gear = viewMode == "gear" and not showingReport
   local top = gear and -246 or -100
-  for _, w in ipairs({ ui.card, ui.colbar, summary, upText, bagText, warnText, ui.swapLbl }) do
+  for _, w in ipairs({ ui.card, ui.cardEdge, ui.cardHi, ui.cardLo, ui.colbar, summary, upText, bagText, warnText, ui.swapLbl }) do
     if gear then w:Show() else w:Hide() end
   end
   if not gear then for _, c in ipairs(summaryCells) do c:Hide() end for _, t in ipairs(ui.tiles or {}) do t:Hide() end end
@@ -2242,6 +2270,11 @@ local function applyLayout()
     sc:ClearAllPoints()
     sc:SetPoint("TOPLEFT", 14, top)
     sc:SetPoint("BOTTOMRIGHT", -32, 40)
+  end
+  if ui.inset then
+    ui.inset:ClearAllPoints()
+    ui.inset:SetPoint("TOPLEFT", 11, top + 3)
+    ui.inset:SetPoint("BOTTOMRIGHT", -11, 37)
   end
 end
 
@@ -2455,7 +2488,7 @@ function CV.show()
     CV.scroll:SetPoint("BOTTOMRIGHT", -32, 40)
     CV.scroll.bg = CV.scroll:CreateTexture(nil, "BACKGROUND")
     CV.scroll.bg:SetAllPoints()
-    setColor(CV.scroll.bg, 0.05, 0.06, 0.08, 0.9)
+    setColor(CV.scroll.bg, 0.022, 0.027, 0.040, 0.9)
     CV.child = CreateFrame("Frame", nil, CV.scroll)
     CV.child:SetSize(800, 100)
     CV.scroll:SetScrollChild(CV.child)
@@ -2540,7 +2573,7 @@ local function openSets(anchor)
         tile = true, tileSize = 16, edgeSize = 14,
         insets = { left = 4, right = 4, top = 4, bottom = 4 },
       })
-      if setsMenu.SetBackdropColor then setsMenu:SetBackdropColor(0.08, 0.08, 0.10, 1) end
+      if setsMenu.SetBackdropColor then setsMenu:SetBackdropColor(0.035, 0.035, 0.045, 1) end
       if setsMenu.SetBackdropBorderColor then setsMenu:SetBackdropBorderColor(0.5, 0.5, 0.55, 1) end
     end
     setsMenu:SetScript("OnHide", function() if setsCatcher then setsCatcher:Hide() end end)
@@ -2604,8 +2637,12 @@ local function updateTabs()
     if b.fs and b.fs.SetShadowOffset then if k == spec then b.fs:SetShadowOffset(0, 0) else b.fs:SetShadowOffset(1, -1) end end
     if k == spec then b:LockHighlight() else b:UnlockHighlight() end
   end
-  local names = { gear = "Gear", stats = "Stats", quests = "Quests", talents = "Talents", runs = "Dungeons", raids = "Raids" }
+  local names = { gear = "Gear", stats = "Stats", quests = "Quests", talents = "Talents", runs = "Dungeons", raids = "Raids", smith = "Blacksmith" }
   for k, b in pairs(viewBtns) do
+    if k == "smith" then
+      local okS, hasS = pcall(function() return FatchysSmith and FatchysSmith.has() end)
+      if okS and hasS then b:Show() else b:Hide() end
+    end
     b:SetText((k == viewMode and "|cffffffff" or "|cff8b93a7") .. names[k] .. "|r")
     if k == viewMode then b:LockHighlight(); b.mark:Show() else b:UnlockHighlight(); b.mark:Hide() end
   end
@@ -2665,7 +2702,7 @@ local function createFrame()
       tile = true, tileSize = 16, edgeSize = 14,
       insets = { left = 4, right = 4, top = 4, bottom = 4 },
     })
-    if frame.SetBackdropColor then frame:SetBackdropColor(0.055, 0.067, 0.094, 1) end
+    if frame.SetBackdropColor then frame:SetBackdropColor(0.022, 0.027, 0.040, 1) end
     if frame.SetBackdropBorderColor then frame:SetBackdropBorderColor(0.15, 0.18, 0.25, 1) end
   end
 
@@ -2685,8 +2722,22 @@ local function createFrame()
   end
 
   -- header: logo, name, spec switch
-  strip("BACKGROUND", 4, -4, -4, 56, 0.085, 0.10, 0.145, 1)
+  strip("BACKGROUND", 4, -4, -4, 56, 0.040, 0.048, 0.072, 1)
   strip("ARTWORK", 4, -60, -4, 1, 0.15, 0.18, 0.25, 1)
+  -- depth: light edge on top of the header, shadow under it, a soft drop shadow around the whole window
+  strip("ARTWORK", 4, -5, -4, 1, 1, 1, 1, 0.08)
+  strip("ARTWORK", 4, -61, -4, 3, 0, 0, 0, 0.35)
+  do
+    local sh = CreateFrame("Frame", nil, frame)
+    sh:SetAllPoints(frame)
+    sh:SetFrameLevel(math.max(0, (tonumber(frame:GetFrameLevel()) or 1) - 1))
+    for i, o in ipairs({ 3, 6, 9, 12 }) do
+      local t = sh:CreateTexture(nil, "BACKGROUND")
+      t:SetPoint("TOPLEFT", frame, "TOPLEFT", -o, o - 4)
+      t:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", o, -o - 4)
+      setColor(t, 0, 0, 0, 0.13)
+    end
+  end
   local logoEdge = frame:CreateTexture(nil, "ARTWORK")
   logoEdge:SetSize(48, 48)
   logoEdge:SetPoint("TOPLEFT", 12, -8)
@@ -2710,20 +2761,32 @@ local function createFrame()
     b:SetPoint(point, x, y)
     b:SetScript("OnClick", function() onclick(key) end)
     b.mark = b:CreateTexture(nil, "OVERLAY")
-    b.mark:SetPoint("BOTTOMLEFT", 6, 2)
-    b.mark:SetPoint("BOTTOMRIGHT", -6, 2)
-    b.mark:SetHeight(3)
     setColor(b.mark, 0.90, 0.72, 0.25, 1)
     if tbl == viewBtns then
-      b.base = { 0.055, 0.067, 0.094, 1 }; b.hover = { 0.105, 0.125, 0.175, 1 }; b.lockc = { 0.085, 0.10, 0.145, 1 }
+      -- real tabs: the open one is taller, lit, and joins the panel below; the others sit lower and darker
+      b.mark:SetPoint("TOPLEFT", 1, -1)
+      b.mark:SetPoint("TOPRIGHT", -1, -1)
+      b.mark:SetHeight(3)
+      b.base = { 0.018, 0.022, 0.034, 1 }; b.hover = { 0.050, 0.060, 0.088, 1 }; b.lockc = { 0.058, 0.070, 0.102, 1 }
+      local function place(active)
+        b:ClearAllPoints()
+        if active then b:SetPoint(point, x, y + 4); b:SetHeight(31) else b:SetPoint(point, x, y); b:SetHeight(27) end
+      end
+      local lock, unlock = b.LockHighlight, b.UnlockHighlight
+      b.LockHighlight = function(self) place(true); lock(self) end
+      b.UnlockHighlight = function(self) place(false); unlock(self) end
+      place(false)
     else
-      b.base = { 0.105, 0.125, 0.175, 1 }; b.hover = { 0.17, 0.20, 0.28, 1 }; b.lockc = { 0.90, 0.72, 0.25, 1 }
+      b.mark:SetPoint("BOTTOMLEFT", 6, 2)
+      b.mark:SetPoint("BOTTOMRIGHT", -6, 2)
+      b.mark:SetHeight(3)
+      b.base = { 0.058, 0.070, 0.102, 1 }; b.hover = { 0.100, 0.120, 0.170, 1 }; b.lockc = { 0.90, 0.72, 0.25, 1 }
       b.mark:Hide()
     end
     b.paint(false)
     tbl[key] = b
   end
-  local function setSpec(k)
+    local function setSpec(k)
     if spec == k then return end
     spec = k
     DB().spec = k
@@ -2747,12 +2810,29 @@ local function createFrame()
   tab("TOPRIGHT", -44, -18, 112, "sub", specBtns, setSpec)
 
   -- navigation row: views on the left, gear options on the right
-  tab("TOPLEFT", 14, -68, 96, "gear", viewBtns, setView)
-  tab("TOPLEFT", 114, -68, 96, "stats", viewBtns, setView)
-  tab("TOPLEFT", 214, -68, 96, "quests", viewBtns, setView)
-  tab("TOPLEFT", 314, -68, 96, "talents", viewBtns, setView)
-  tab("TOPLEFT", 414, -68, 96, "runs", viewBtns, setView)
-  tab("TOPLEFT", 514, -68, 96, "raids", viewBtns, setView)
+  tab("TOPLEFT", 14, -68, 82, "gear", viewBtns, setView)
+  tab("TOPLEFT", 100, -68, 82, "stats", viewBtns, setView)
+  tab("TOPLEFT", 186, -68, 82, "quests", viewBtns, setView)
+  tab("TOPLEFT", 272, -68, 82, "talents", viewBtns, setView)
+  tab("TOPLEFT", 358, -68, 82, "runs", viewBtns, setView)
+  tab("TOPLEFT", 444, -68, 82, "raids", viewBtns, setView)
+  -- the Blacksmith tab hangs off the outside right edge of the window, like a folder tab
+  do
+    local b = flatButton(frame, 94, 30, nil, true)
+    b:SetPoint("TOPLEFT", frame, "TOPRIGHT", -1, -150)
+    b:SetScript("OnClick", function() setView("smith") end)
+    b.mark = b:CreateTexture(nil, "OVERLAY")
+    b.mark:SetPoint("TOPRIGHT", -1, -1)
+    b.mark:SetPoint("BOTTOMRIGHT", -1, 1)
+    b.mark:SetWidth(3)
+    setColor(b.mark, 0.90, 0.72, 0.25, 1)
+    b.base = { 0.018, 0.022, 0.034, 1 }; b.hover = { 0.050, 0.060, 0.088, 1 }; b.lockc = { 0.058, 0.070, 0.102, 1 }
+    local lock, unlock = b.LockHighlight, b.UnlockHighlight
+    b.LockHighlight = function(self) self:SetWidth(102); lock(self) end
+    b.UnlockHighlight = function(self) self:SetWidth(94); unlock(self) end
+    b.paint(false)
+    viewBtns.smith = b
+  end
 
   local setsBtn = flatButton(frame, 76, 26, "Sets v")
   setsBtn:SetPoint("TOPRIGHT", -14, -68)
@@ -2834,8 +2914,8 @@ local function createFrame()
   local tipBtn = switch("ROGUETIP", "tipOff", alertBtn, "BiS tooltip line", "Shows where an item ranks on your lists when you hover it.")
   -- the whole button turns green when on, red when off
   local function paintSwitch(btn, name, off)
-    btn.base = { 0.105, 0.125, 0.175, 1 }
-    btn.hover = { 0.17, 0.20, 0.28, 1 }
+    btn.base = { 0.058, 0.070, 0.102, 1 }
+    btn.hover = { 0.100, 0.120, 0.170, 1 }
     btn:SetText("|cffe8eaf0" .. name .. "|r  " .. (off and "|cff6b7080Off|r" or "|cff7fe08aOn|r"))
     btn.paint(false)
   end
@@ -2851,7 +2931,21 @@ local function createFrame()
   ui.card:SetPoint("TOPLEFT", 14, -98)
   ui.card:SetPoint("TOPRIGHT", -14, -98)
   ui.card:SetHeight(126)
-  setColor(ui.card, 0.085, 0.10, 0.145, 1)
+  setColor(ui.card, 0.040, 0.048, 0.072, 1)
+  ui.cardEdge = frame:CreateTexture(nil, "BACKGROUND")
+  ui.cardEdge:SetPoint("TOPLEFT", ui.card, "TOPLEFT", -1, 1)
+  ui.cardEdge:SetPoint("BOTTOMRIGHT", ui.card, "BOTTOMRIGHT", 1, -2)
+  setColor(ui.cardEdge, 0, 0, 0, 0.85)
+  ui.cardHi = frame:CreateTexture(nil, "ARTWORK")
+  ui.cardHi:SetPoint("TOPLEFT", ui.card, "TOPLEFT", 0, 0)
+  ui.cardHi:SetPoint("TOPRIGHT", ui.card, "TOPRIGHT", 0, 0)
+  ui.cardHi:SetHeight(1)
+  setColor(ui.cardHi, 1, 1, 1, 0.10)
+  ui.cardLo = frame:CreateTexture(nil, "ARTWORK")
+  ui.cardLo:SetPoint("BOTTOMLEFT", ui.card, "BOTTOMLEFT", 0, 0)
+  ui.cardLo:SetPoint("BOTTOMRIGHT", ui.card, "BOTTOMRIGHT", 0, 0)
+  ui.cardLo:SetHeight(2)
+  setColor(ui.cardLo, 0, 0, 0, 0.4)
 
   summary = text(frame, "GameFontHighlightSmall", "TOPLEFT", 22, -104)
   summary:SetWidth(660); summary:SetWordWrap(false) -- one line: wide enough for all five counts
@@ -2864,7 +2958,7 @@ local function createFrame()
     c:SetPoint("TOPLEFT", 22 + (i - 1) * 92, -160)
     c.bg = c:CreateTexture(nil, "BACKGROUND")
     c.bg:SetAllPoints()
-    setColor(c.bg, 0.105, 0.125, 0.175, 1)
+    setColor(c.bg, 0.058, 0.070, 0.102, 1)
     c.label = c:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
     c.label:SetPoint("TOP", 0, -4)
     c.label:SetWidth(84)
@@ -2881,7 +2975,7 @@ local function createFrame()
     t:SetPoint("TOPLEFT", 22 + (i - 1) * 234, -102)
     t.bg = t:CreateTexture(nil, "BACKGROUND")
     t.bg:SetAllPoints()
-    setColor(t.bg, 0.115, 0.135, 0.19, 1)
+    setColor(t.bg, 0.064, 0.076, 0.110, 1)
     t.edge = t:CreateTexture(nil, "ARTWORK")
     t.edge:SetPoint("TOPLEFT"); t.edge:SetPoint("BOTTOMLEFT"); t.edge:SetWidth(3)
     t.val = t:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
@@ -2911,7 +3005,7 @@ local function createFrame()
   ui.colbar:SetHeight(18)
   local colBg = ui.colbar:CreateTexture(nil, "BACKGROUND")
   colBg:SetAllPoints()
-  setColor(colBg, 0.105, 0.125, 0.175, 1)
+  setColor(colBg, 0.058, 0.070, 0.102, 1)
   for i, name in ipairs({ "SLOT", "WHAT YOU WEAR", "YOUR TARGET", "WHAT CHANGES" }) do
     ui.cols[i] = ui.colbar:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
     ui.cols[i]:SetText(name)
@@ -3012,6 +3106,19 @@ local function createFrame()
     ui.colbar:SetScript("OnEvent", function() tick = 1 end)
   end
 
+  -- the list area is a sunken panel: dark well, dark lip on top and left, light lip on the bottom and right
+  ui.inset = CreateFrame("Frame", nil, frame)
+  do
+    local p = ui.inset
+    local function tx(layer, r, g, b, a) local t = p:CreateTexture(nil, layer); setColor(t, r, g, b, a); return t end
+    local well = tx("BACKGROUND", 0.030, 0.037, 0.055, 1); well:SetAllPoints()
+    local top = tx("BORDER", 0, 0, 0, 0.8); top:SetPoint("TOPLEFT"); top:SetPoint("TOPRIGHT"); top:SetHeight(2)
+    local left = tx("BORDER", 0, 0, 0, 0.6); left:SetPoint("TOPLEFT"); left:SetPoint("BOTTOMLEFT"); left:SetWidth(2)
+    local bot = tx("BORDER", 1, 1, 1, 0.09); bot:SetPoint("BOTTOMLEFT"); bot:SetPoint("BOTTOMRIGHT"); bot:SetHeight(1)
+    local right = tx("BORDER", 1, 1, 1, 0.07); right:SetPoint("TOPRIGHT"); right:SetPoint("BOTTOMRIGHT"); right:SetWidth(1)
+  end
+  ui.inset:SetPoint("TOPLEFT", 11, -243)
+  ui.inset:SetPoint("BOTTOMRIGHT", -11, 37)
   cmpScroll = CreateFrame("ScrollFrame", "RogueHelperCompareScroll", frame, "UIPanelScrollFrameTemplate")
   cmpScroll:SetPoint("TOPLEFT", 14, -246)
   cmpScroll:SetPoint("BOTTOMRIGHT", -32, 40)
@@ -3181,7 +3288,7 @@ local function createMini()
   end)
   mini.bg = mini:CreateTexture(nil, "BACKGROUND")
   mini.bg:SetAllPoints()
-  setColor(mini.bg, 0.05, 0.06, 0.08, 0.85)
+  setColor(mini.bg, 0.022, 0.027, 0.040, 0.85)
   mini.cells = {}
   for i = 1, 8 do
     local c = {}
@@ -3578,6 +3685,7 @@ refresh = function()
     end
   end
   if viewMode ~= "quests" and RogueHelperQuestUI then RogueHelperQuestUI.hide() end
+  if viewMode ~= "smith" and FatchysSmith then pcall(FatchysSmith.hide) end
   if viewMode ~= "talents" and viewMode ~= "runs" and viewMode ~= "raids" and GX.hideExtra then pcall(GX.hideExtra) end
   if viewMode == "gear" then
     content:SetHeight(y)
@@ -3587,6 +3695,12 @@ refresh = function()
     if GX.renderExtra then
       local okE, extraH = pcall(GX.renderExtra, viewMode, content, content:GetWidth())
       if okE and tonumber(extraH) then content:SetHeight(extraH) else print("|cffff4040Fatchy's Gear & Class Helper " .. viewMode .. " tab error:|r " .. tostring(extraH)) end
+    end
+  elseif viewMode == "smith" then
+    if panel then panel:Hide() end
+    if FatchysSmith then
+      local okB, smithH = pcall(FatchysSmith.render, content, content:GetWidth(), function(h) content:SetHeight(h) end)
+      if okB and tonumber(smithH) then content:SetHeight(smithH) else print("|cffff4040Fatchy's Gear & Class Helper blacksmith tab error:|r " .. tostring(smithH)) end
     end
   elseif viewMode == "quests" then
     if panel then panel:Hide() end
@@ -3932,6 +4046,7 @@ local function migrateDB()
   end
   if db.spec and SPECS[db.spec] then spec = db.spec end
   if db.view == "gear" or db.view == "stats" or db.view == "quests" or db.view == "talents" or db.view == "runs" or db.view == "raids" then viewMode = db.view end
+  if db.view == "smith" and FatchysSmith and FatchysSmith.has and FatchysSmith.has() then viewMode = "smith" end
 end
 
 local bankOpen = false

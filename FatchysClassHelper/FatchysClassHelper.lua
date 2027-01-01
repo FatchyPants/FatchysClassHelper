@@ -24,6 +24,16 @@ local mod = MODULES[class]
 FatchysClassHelper = { class = class, modules = MODULES }
 -- shared "app changes" shown at the top of every class's List changes view (newest 5 update days are kept)
 FatchysClassHelper.appChanges = {
+  "2027-01-01: NEW Blacksmith tab (shown only if you have Blacksmithing). It hangs off the outside right edge of the window. It has three collapsible sections: Trainers, Quests and All Blacksmithing Recipes.",
+  "2027-01-01: Blacksmith Trainers: every tier (Apprentice to Artisan) plus the Weaponsmith, Armorsmith, Axesmith, Hammersmith and Swordsmith specialization trainers, with where they are. A green > marks where your next tier is taught. Click a line with a place on it to set a TomTom waypoint.",
+  "2027-01-01: Blacksmith Quests: every quest a Horde Blacksmith can do, grouped, with level, start place and reward. Green means you finished it, red means you have not, [in log] means it is in your quest log. Each group shows X of Y done.",
+  "2027-01-01: Blacksmith Recipes: a list of every Horde Blacksmithing recipe (skill 1 to 300), in four skill groups. A green check means you know it, a red X means you do not. The name is yellow, or purple for an epic. The right side says where you get it: trainer, vendor (with the reputation needed), quest, or world drop. Alliance-only recipes are left out. 71 recipes still say \"Source not confirmed\" because no Forever source listed them.",
+  "2027-01-01: Hover any recipe to see its item, Shift-click to link it in chat. About 50 recipes show the plan item straight away; the addon also scans the game's item list once, quietly, to find more. Open your Blacksmithing window once so it can read which recipes you know and show the finished item's tooltip. Recipes with no item data yet show a small tooltip with where to get them.",
+  "2027-01-01: Collapsible headers everywhere: Blacksmith sections and groups, each Talents spec box, Level by level and each talent tree, each quest chain and its steps on the Quests tab, and the Dungeons and Raids rows. They all share one raised look: dark and closed, lighter with a gold bar on top when open, with a colored stripe on the left. Open and closed choices are remembered. Blacksmith and Talents groups start closed, except the spec you are in.",
+  "2027-01-01: New look across the whole window: much darker background and panels, real folder-style tabs (the open one rises, lights up and joins the panel), raised buttons that press in, a shine over the top half of buttons, tabs and headers, a sunken list area and a soft shadow behind the window. The Blacksmith tab is a normal horizontal tab with the word Blacksmith.",
+  "2027-01-01: Raids and Dungeons: items that are one of your saved gear targets (and you are not already wearing) now show a green \"Your Target\" tag and a faint green row, next to the purple BiS tag.",
+  "2027-01-01: Fixed the Talents tab drawing over itself when you opened and closed a spec, and a click on a Raids row redrawing Talents on top of it.",
+  "2027-01-01: Rogue weekly update: list data refreshed (updated 2027-01-01).",
   "2026-12-31: Raids tab: each of Hyjal Summit, Barrow Deeps and Onyxia's Lair now shows whether you can walk in: You can enter, Needs level 60, or (Onyxia only) Needs the Drakefire Amulet.",
   "2026-12-31: Stats tab: melee hit and spell hit now also count hit that comes from gear as a rating, like the 1.3% on the Horn of Ve'han, which the game's own hit number leaves out.",
   "2026-12-31: Items with no drop chance now say where they come from when it is known: Reputation (including Alterac Valley and Arathi Basin rewards) or Tribute chest. Hammer of the Grand Crusader shows its Classic 20% chance.",
@@ -424,7 +434,7 @@ function FatchysClassHelper.buildSettingsPanel(G, prefix, DB, applyScale)
   panel:SetClampedToScreen(true)
   panel.bg = panel:CreateTexture(nil, "BACKGROUND")
   panel.bg:SetAllPoints()
-  G.setColor(panel.bg, 0.085, 0.10, 0.145, 0.99)
+  G.setColor(panel.bg, 0.040, 0.048, 0.072, 0.99)
   panel.edge = panel:CreateTexture(nil, "BORDER")
   panel.edge:SetPoint("TOPLEFT"); panel.edge:SetPoint("TOPRIGHT"); panel.edge:SetHeight(2)
   G.setColor(panel.edge, 0.90, 0.72, 0.25, 1)
@@ -475,8 +485,8 @@ function FatchysClassHelper.buildSettingsPanel(G, prefix, DB, applyScale)
     local b = G.flatButton(pg, CW, 26, "", true)
     b:SetPoint("TOPLEFT", 0, cur.y)
     b.sync = function()
-      b.base = { 0.105, 0.125, 0.175, 1 }
-      b.hover = { 0.17, 0.20, 0.28, 1 }
+      b.base = { 0.058, 0.070, 0.102, 1 }
+      b.hover = { 0.100, 0.120, 0.170, 1 }
       b:SetText("|cffe8eaf0" .. label .. "|r      " .. (isOn() and "|cff7fe08aON|r" or "|cff6b7080OFF|r"))
       b.paint(false)
     end

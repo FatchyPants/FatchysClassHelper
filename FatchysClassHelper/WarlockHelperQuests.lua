@@ -220,6 +220,7 @@ local function line()
   L.stripe:Hide()
   L.bar:Hide()
   L.bg:Hide()
+  if L.c then for _, t in pairs(L.c) do t:Hide() end end
   L.icon:Hide()
   L:ClearAllPoints()
   L:Show()
@@ -256,6 +257,40 @@ local function put(y, width, text, opt)
     h = math.max(h, 28)
     L.fs:ClearAllPoints()
     L.fs:SetPoint("LEFT", L, "LEFT", textX + 4, 1)
+  end
+  if opt.card then
+    -- the same raised look as the dungeon rows: outline, body, shine, bright top edge, dark bottom edge, shadow
+    h = opt.cardH or 34
+    local c = L.c
+    if not c then
+      c = {}
+      L.c = c
+      c.sh = L:CreateTexture(nil, "BACKGROUND", nil, -8)
+      c.edge = L:CreateTexture(nil, "BACKGROUND", nil, -7)
+      c.sheen = L:CreateTexture(nil, "BORDER", nil, 0)
+      c.hi = L:CreateTexture(nil, "BORDER", nil, 1)
+      c.lo = L:CreateTexture(nil, "BORDER", nil, 1)
+      c.gold = L:CreateTexture(nil, "BORDER", nil, 2)
+    end
+    local open = opt.open
+    local function place(t, p1, x1, y1, p2, x2, y2, r, g, b, a)
+      t:ClearAllPoints(); t:SetPoint(p1, L, p1, x1, y1); t:SetPoint(p2, L, p2, x2, y2); setColor(t, r, g, b, a); t:Show()
+    end
+    place(c.sh, "TOPLEFT", 1, -h, "BOTTOMRIGHT", -1, -h, 0, 0, 0, 0.30); c.sh:ClearAllPoints(); c.sh:SetPoint("TOPLEFT", L, "TOPLEFT", 1, -h); c.sh:SetPoint("TOPRIGHT", L, "TOPRIGHT", -1, -h); c.sh:SetHeight(2)
+    place(c.edge, "TOPLEFT", -1, 1, "BOTTOMRIGHT", 1, -1, 0, 0, 0, 0.92)
+    if open then setColor(L.bg, 0.058, 0.070, 0.102, 1) else setColor(L.bg, 0.030, 0.036, 0.054, 1) end
+    L.bg:Show()
+    place(c.sheen, "TOPLEFT", 0, 0, "TOPRIGHT", 0, 0, 1, 1, 1, open and 0.05 or 0.075); c.sheen:SetHeight(math.floor(h / 2))
+    if open then
+      place(c.gold, "TOPLEFT", 0, 0, "TOPRIGHT", 0, 0, 0.90, 0.72, 0.25, 1); c.gold:SetHeight(3)
+      place(c.hi, "TOPLEFT", 0, -3, "TOPRIGHT", 0, -3, 1, 1, 1, 0.10); c.hi:SetHeight(1)
+    else
+      c.gold:Hide()
+      place(c.hi, "TOPLEFT", 0, 0, "TOPRIGHT", 0, 0, 1, 1, 1, 0.22); c.hi:SetHeight(1)
+    end
+    place(c.lo, "BOTTOMLEFT", 0, 0, "BOTTOMRIGHT", 0, 0, 0, 0, 0, 0.45); c.lo:SetHeight(2)
+    L.fs:ClearAllPoints()
+    L.fs:SetPoint("LEFT", L, "LEFT", textX + 8, 1)
   end
   if opt.progress and opt.progress > 0 then
     setColor(L.bar, opt.stripe[1], opt.stripe[2], opt.stripe[3], 1)
@@ -295,7 +330,7 @@ local function drawCard(y, width, card, faction, level)
   cdb.questFold = cdb.questFold or {}
   local folded = cdb.questFold[chain.key]
   y = put(y, width, "|cff66ccff" .. (folded and "[+]" or "[-]") .. "|r |cffffffff" .. chain.title .. "|r    " .. state,
-    { bg = { 0.085, 0.10, 0.145, 1 }, stripe = color, progress = card.finished and 1 or doneSteps / #steps,
+    { card = true, open = not folded, stripe = color, progress = card.finished and 1 or doneSteps / #steps,
       action = function() cdb.questFold[chain.key] = not folded or nil; redraw() end })
   if folded then return y + 6 end
 
@@ -430,7 +465,7 @@ local function drawCard(y, width, card, faction, level)
   if #steps > 1 then
     local open = db().questOpen[chain.key]
     y = put(y, width, "|cff66ccff" .. (open and "[-] Hide steps" or "[+] Show all " .. #steps .. " steps") .. "|r",
-      { indent = 14, action = function() db().questOpen[chain.key] = not open; redraw() end })
+      { indent = 14, card = true, cardH = 24, open = open, stripe = { 0.35, 0.55, 0.85 }, action = function() db().questOpen[chain.key] = not open; redraw() end })
     if open then
       for i, s in ipairs(steps) do
         local mark, col
@@ -470,7 +505,7 @@ local function draw()
     local gap = 8
     local cw = math.floor((width - 2 * gap) / 3)
     local function sum(i, label, n, col)
-      local h = put(y, cw, "|cff8b93a7" .. label .. "|r\n|cff" .. col .. n .. "|r", { x = (i - 1) * (cw + gap), indent = 10, bg = { 0.085, 0.10, 0.145, 1 } })
+      local h = put(y, cw, "|cff8b93a7" .. label .. "|r\n|cff" .. col .. n .. "|r", { x = (i - 1) * (cw + gap), indent = 10, bg = { 0.040, 0.048, 0.072, 1 } })
       return h
     end
     local h1 = sum(1, "CHAINS FINISHED", nDone, "7fe08a")
