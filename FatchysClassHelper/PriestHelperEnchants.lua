@@ -23,7 +23,7 @@ PriestHelperEnchants = {
     chest = {
       { name = "Chest - Greater Stats", src = "Icy Veins", item = 273558, spell = 20025, web = { ["Stamina"] = 4, ["Intellect"] = 4, ["Spirit"] = 4 } }, -- Icy Veins 2026-12-18
       { name = "Mystic Rugged Armor Kit", item = 252487, src = "Icy Veins", web = { ["Spell Power"] = 6, ["Bonus Armor"] = 40 } }, -- Icy Veins 2026-12-18
-      { name = "Chest - Major Intellect", src = "Icy Veins (raid), Timesaver", web = { ["Intellect"] = 10 } },
+      { name = "Chest - Major Intellect", item = 273560, spell = 20028, src = "Icy Veins (raid), Timesaver", web = { ["Intellect"] = 10 } },
     },
     wrist = {
       { name = "Bracer - Healing Power", src = "Icy Veins", item = 273575, spell = 23802, web = { ["Healing Power"] = 16 } }, -- Icy Veins 2026-12-18
@@ -52,7 +52,7 @@ PriestHelperEnchants = {
     off = {
       { name = "Off-Hand - Excellent Spirit", spell = 1219578, spellName = "Enchant Off-Hand - Excellent Spirit", src = "Method" },
       { name = "Off-Hand - Superior Intellect", spell = 1219577, spellName = "Enchant Off-Hand - Superior Intellect", src = "Method, RankedBoost", web = { ["Intellect"] = 9 } },
-      { name = "Off-Hand - Wisdom", src = "Timesaver" },
+      { name = "Off-Hand - Wisdom", item = 273600, spell = 1219579, src = "Timesaver", web = { ["Intellect"] = 6, ["Spirit"] = 5 } },
     },
   },
   disc = {
@@ -74,7 +74,7 @@ PriestHelperEnchants = {
     chest = {
       { name = "Chest - Greater Stats", src = "Icy Veins", item = 273558, spell = 20025, web = { ["Stamina"] = 4, ["Intellect"] = 4, ["Spirit"] = 4 } }, -- Icy Veins 2026-12-18
       { name = "Mystic Rugged Armor Kit", item = 252487, src = "Icy Veins", web = { ["Spell Power"] = 6, ["Bonus Armor"] = 40 } }, -- Icy Veins 2026-12-18
-      { name = "Chest - Major Intellect", src = "Icy Veins (raid), Timesaver", web = { ["Intellect"] = 10 } },
+      { name = "Chest - Major Intellect", item = 273560, spell = 20028, src = "Icy Veins (raid), Timesaver", web = { ["Intellect"] = 10 } },
     },
     wrist = {
       { name = "Bracer - Healing Power", src = "Icy Veins", item = 273575, spell = 23802, web = { ["Healing Power"] = 16 } }, -- Icy Veins 2026-12-18
@@ -103,7 +103,7 @@ PriestHelperEnchants = {
     off = {
       { name = "Off-Hand - Excellent Spirit", spell = 1219578, spellName = "Enchant Off-Hand - Excellent Spirit", src = "Method" },
       { name = "Off-Hand - Superior Intellect", spell = 1219577, spellName = "Enchant Off-Hand - Superior Intellect", src = "Method, RankedBoost", web = { ["Intellect"] = 9 } },
-      { name = "Off-Hand - Wisdom", src = "Timesaver" },
+      { name = "Off-Hand - Wisdom", item = 273600, spell = 1219579, src = "Timesaver", web = { ["Intellect"] = 6, ["Spirit"] = 5 } },
     },
   },
   shadow = {
@@ -126,7 +126,7 @@ PriestHelperEnchants = {
     chest = {
       { name = "Mystic Rugged Armor Kit", item = 252487, src = "Icy Veins", web = { ["Spell Power"] = 6, ["Bonus Armor"] = 40 } }, -- Icy Veins 2026-12-18
       { name = "Chest - Greater Stats", src = "Icy Veins", item = 273558, spell = 20025, web = { ["Stamina"] = 4, ["Intellect"] = 4, ["Spirit"] = 4 } }, -- Icy Veins 2026-12-18
-      { name = "Chest - Major Intellect", src = "Timesaver", web = { ["Intellect"] = 10 } }, -- Timesaver 2026-12-28
+      { name = "Chest - Major Intellect", item = 273560, spell = 20028, src = "Timesaver", web = { ["Intellect"] = 10 } }, -- Timesaver 2026-12-28
     },
     wrist = {
       { name = "Bracer - Greater Spellpower", src = "Icy Veins", item = 273606, spell = 1220624, web = { ["Spell Power"] = 16 } }, -- Icy Veins 2026-12-18
@@ -152,7 +152,7 @@ PriestHelperEnchants = {
     },
     off = {
       { name = "Off-Hand - Superior Intellect", spell = 1219577, spellName = "Enchant Off-Hand - Superior Intellect", src = "Method, RankedBoost", web = { ["Intellect"] = 9 } },
-      { name = "Off-Hand - Wisdom", src = "Timesaver" },
+      { name = "Off-Hand - Wisdom", item = 273600, spell = 1219579, src = "Timesaver", web = { ["Intellect"] = 6, ["Spirit"] = 5 } },
     },
   },
 }

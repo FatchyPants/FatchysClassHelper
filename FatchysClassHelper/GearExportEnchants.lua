@@ -130,7 +130,7 @@ GearExportEnchants = {
       { name = "Cloak - Greater Resistance", src = "Icy Veins", item = 273551, web = { ["All Resistances"] = 5 } },
     },
     chest = {
-      { name = "Chest - Major Intellect", src = "Icy Veins", item = 273560, web = { ["Intellect"] = 10 } }, -- 1 source 2026-12-27 (RankedBoost),
+      { name = "Chest - Major Intellect", item = 273560, spell = 20028, src = "Icy Veins", web = { ["Intellect"] = 10 } }, -- 1 source 2026-12-27 (RankedBoost),
     },
     wrist = {
       { name = "Bracer - Healing Power", src = "Icy Veins, Wowhead Forever", item = 273575, web = { ["Healing Power"] = 24, ["Spell Damage"] = 8 } }, -- 2 sources 2026-12-27 (Wowhead: healing 24, damage 8)
@@ -157,7 +157,7 @@ GearExportEnchants = {
     },
     off = {
       { name = "Shield - Critical Strike", src = "Icy Veins, Method", item = 273605, spell = 1220623, web = { ["Crit %"] = 1 } }, -- 1 source 2026-12-27 (RankedBoost),
-      { name = "Off-Hand - Wisdom", src = "Icy Veins", item = 273600, web = { ["Intellect"] = 6, ["Spirit"] = 5 } }, -- 1 source 2026-12-27 (RankedBoost),
+      { name = "Off-Hand - Wisdom", item = 273600, spell = 1219579, src = "Icy Veins", web = { ["Intellect"] = 6, ["Spirit"] = 5 } }, -- 1 source 2026-12-27 (RankedBoost),
       { name = "Off-Hand - Excellent Spirit", src = "Timesaver, Wowhead Forever", item = 273599, spell = 1219578, web = { ["Spirit"] = 12 } }, -- VERIFIED 2026-12-29 Wowhead Forever (renamed from Superior Spirit),
     },
   },

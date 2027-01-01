@@ -50,7 +50,7 @@ MageHelperEnchants = {
     },
     off = {
       { name = "Off-Hand - Superior Intellect", spell = 1219577, spellName = "Enchant Off-Hand - Superior Intellect", src = "Method, RankedBoost", web = { ["Intellect"] = 9 } },
-      { name = "Off-Hand - Wisdom", src = "Timesaver, Conquest Capped, Icy Veins" },
+      { name = "Off-Hand - Wisdom", item = 273600, spell = 1219579, src = "Timesaver, Conquest Capped, Icy Veins", web = { ["Intellect"] = 6, ["Spirit"] = 5 } },
     },
   },
   frost = {
@@ -99,7 +99,7 @@ MageHelperEnchants = {
     },
     off = {
       { name = "Off-Hand - Superior Intellect", spell = 1219577, spellName = "Enchant Off-Hand - Superior Intellect", src = "Method, RankedBoost", web = { ["Intellect"] = 9 } },
-      { name = "Off-Hand - Wisdom", src = "Timesaver, Conquest Capped, Icy Veins" },
+      { name = "Off-Hand - Wisdom", item = 273600, spell = 1219579, src = "Timesaver, Conquest Capped, Icy Veins", web = { ["Intellect"] = 6, ["Spirit"] = 5 } },
     },
   },
   arcane = {
@@ -129,7 +129,7 @@ MageHelperEnchants = {
     hands = {
       { name = "Mystic Rugged Armor Kit", item = 252487, src = "Conquest Capped, Method", web = { ["Spell Power"] = 6, ["Bonus Armor"] = 40 } }, -- 2 sources 2026-12-14
       { name = "Gloves - Minor Haste", src = "Conquest Capped, Method", spell = 13948, web = { ["Haste %"] = 1 } }, -- 2 sources 2026-12-14
-      { name = "Gloves - Arcane Power", src = "Icy Veins, Mobalytics, Timesaver" },
+      { name = "Gloves - Arcane Power", item = 273595, spell = 1213626, src = "Icy Veins, Mobalytics, Timesaver", web = { ["Arcane Damage"] = 20 } },
     },
     legs = {
       { name = "Arcanum of Focus", item = 18330, src = "Conquest Capped, Method", web = { ["Spell Damage"] = 8 } }, -- 2 sources 2026-12-14
@@ -148,7 +148,7 @@ MageHelperEnchants = {
     },
     off = {
       { name = "Off-Hand - Superior Intellect", spell = 1219577, spellName = "Enchant Off-Hand - Superior Intellect", src = "Method, RankedBoost", web = { ["Intellect"] = 9 } },
-      { name = "Off-Hand - Wisdom", src = "Timesaver, Conquest Capped, Icy Veins" },
+      { name = "Off-Hand - Wisdom", item = 273600, spell = 1219579, src = "Timesaver, Conquest Capped, Icy Veins", web = { ["Intellect"] = 6, ["Spirit"] = 5 } },
     },
   },
 }

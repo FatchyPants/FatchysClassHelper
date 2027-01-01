@@ -1578,9 +1578,12 @@ local function buildEntries()
   local scC = num(try(GetSpellCritChance, 4))
   row("Spell crit", scC, scC + d("Spell Crit %"), { pct = true })
   local hC = num(try(GetHitModifier))
+  -- gear that gives hit as a rating (like the Horn of Ve'han, +1.3%) is not part of GetHitModifier on this client
+  do local rb = num(try(GetCombatRatingBonus, 6)); if rb > 0 then hC = hC + rb end end
   local hP = hC + d("Hit %")
   row("Melee hit", hC, hP, { pct = true, cap = CFG.hitCapMelee, note = capNote(hC, hP, CFG.hitCapMelee, "%", "Cap") })
   local shC = num(try(GetSpellHitModifier))
+  do local rb = num(try(GetCombatRatingBonus, 8)); if rb > 0 then shC = shC + rb end end
   local shP = shC + d("Spell Hit %")
   if not tank then
   row("Spell hit", shC, shP, { pct = true, cap = CFG.hitCapSpell, note = capNote(shC, shP, CFG.hitCapSpell, "%", "Cap") })
@@ -1739,7 +1742,8 @@ function GX.srcKind(s)
   if has("Leatherworking", "Blacksmithing", "Tailoring", "Engineering", "Alchemy", "Enchanting", "rafted") then return "Crafted" end
   if has("uest") then return "Quest" end
   if has("PvP", "Honor", "honor", "Rank") then return "PvP" end
-  if has("Exalted", "Revered", "Honored", "Friendly", "eputation") then return "Reputation" end
+  if has("xalted", "Revered", "Honored", "Friendly", "eputation", "uartermaster", "Frostwolf Clan", "The Defilers") then return "Reputation" end
+  if has("ribute") then return "Tribute chest" end
   if has("Darkmoon") then return "Darkmoon Faire" end
   if has("endor", "Undermine Real") then return "Vendor" end
   if has("oken") then return "Tier token" end

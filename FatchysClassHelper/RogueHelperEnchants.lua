@@ -22,12 +22,12 @@ RogueHelperEnchants = {
       { name = "Forceful Rugged Armor Kit", item = 252488, src = "MMONerds" },
     },
     wrist = {
-      { name = "Bracer - Superior Agility", src = "Mobalytics, Conquest Capped, MMONerds, Timesaver", spell = 1248599, web = { ["Agility"] = 9 } },
+      { name = "Bracer - Superior Agility", item = 273620, spell = 1248599, src = "Mobalytics, Conquest Capped, MMONerds, Timesaver", web = { ["Agility"] = 9 } },
       { name = "Bracer - Greater Agility", src = "Conquest Capped", spell = 1248500, web = { ["Agility"] = 7 } },
     },
     hands = {
       { name = "Gloves - Greater Agility", src = "Mobalytics, Conquest Capped, MMONerds", spell = 20012, web = { ["Agility"] = 10 } },
-      { name = "Gloves - Superior Agility", src = "Timesaver, HC Helper (+15 Agility)", web = { ["Agility"] = 15 } },
+      { name = "Gloves - Superior Agility", item = 273583, spell = 25080, src = "Timesaver, HC Helper (+15 Agility)", web = { ["Agility"] = 15 } },
     },
     legs = {
       { name = "Arcanum of Rapidity", item = 18329, src = "Conquest Capped, HC Helper", web = { ["Haste %"] = 1 } },
@@ -65,12 +65,12 @@ RogueHelperEnchants = {
       { name = "Forceful Rugged Armor Kit", item = 252488, src = "MMONerds" },
     },
     wrist = {
-      { name = "Bracer - Superior Agility", src = "Mobalytics, Conquest Capped, MMONerds, Timesaver", spell = 1248599, web = { ["Agility"] = 9 } },
+      { name = "Bracer - Superior Agility", item = 273620, spell = 1248599, src = "Mobalytics, Conquest Capped, MMONerds, Timesaver", web = { ["Agility"] = 9 } },
       { name = "Bracer - Greater Agility", src = "Conquest Capped", spell = 1248500, web = { ["Agility"] = 7 } },
     },
     hands = {
       { name = "Gloves - Greater Agility", src = "Mobalytics, Conquest Capped, MMONerds", spell = 20012, web = { ["Agility"] = 10 } },
-      { name = "Gloves - Superior Agility", src = "Timesaver, HC Helper (+15 Agility)", web = { ["Agility"] = 15 } },
+      { name = "Gloves - Superior Agility", item = 273583, spell = 25080, src = "Timesaver, HC Helper (+15 Agility)", web = { ["Agility"] = 15 } },
     },
     legs = {
       { name = "Arcanum of Rapidity", item = 18329, src = "Conquest Capped, HC Helper", web = { ["Haste %"] = 1 } },
@@ -108,12 +108,12 @@ RogueHelperEnchants = {
       { name = "Forceful Rugged Armor Kit", item = 252488, src = "MMONerds" },
     },
     wrist = {
-      { name = "Bracer - Superior Agility", src = "Mobalytics, Conquest Capped, MMONerds, Timesaver", spell = 1248599, web = { ["Agility"] = 9 } },
+      { name = "Bracer - Superior Agility", item = 273620, spell = 1248599, src = "Mobalytics, Conquest Capped, MMONerds, Timesaver", web = { ["Agility"] = 9 } },
       { name = "Bracer - Greater Agility", src = "Conquest Capped", spell = 1248500, web = { ["Agility"] = 7 } },
     },
     hands = {
       { name = "Gloves - Greater Agility", src = "Mobalytics, Conquest Capped, MMONerds", spell = 20012, web = { ["Agility"] = 10 } },
-      { name = "Gloves - Superior Agility", src = "Timesaver, HC Helper (+15 Agility)", web = { ["Agility"] = 15 } },
+      { name = "Gloves - Superior Agility", item = 273583, spell = 25080, src = "Timesaver, HC Helper (+15 Agility)", web = { ["Agility"] = 15 } },
     },
     legs = {
       { name = "Arcanum of Rapidity", item = 18329, src = "Conquest Capped, HC Helper", web = { ["Haste %"] = 1 } },

@@ -29,7 +29,7 @@ DruidHelperEnchants = {
       { name = "Bracer - Superior Intellect", src = "Conquest Capped, Method", spell = 1248661, web = { ["Intellect"] = 9 } }, -- 2 sources 2026-12-14
     },
     hands = {
-      { name = "Gloves - Arcane Power", src = "Conquest Capped, Method, Warcraft Tavern", spell = 1213626 }, -- 3 sources 2026-12-22
+      { name = "Gloves - Arcane Power", item = 273595, spell = 1213626, src = "Conquest Capped, Method, Warcraft Tavern", web = { ["Arcane Damage"] = 20 } }, -- 3 sources 2026-12-22
       { name = "Gloves - Natural Power", src = "Warcraft Tavern (4+ targets)", spell = 1248645 }, -- spell verified on Wowhead 2026-12-20
       { name = "Mystic Rugged Armor Kit", item = 252487, src = "Conquest Capped, Method", web = { ["Spell Power"] = 6, ["Bonus Armor"] = 40 } }, -- 2 sources 2026-12-14
     },
@@ -50,7 +50,7 @@ DruidHelperEnchants = {
     },
     off = {
       { name = "Off-Hand - Superior Intellect", spell = 1219577, spellName = "Enchant Off-Hand - Superior Intellect", src = "Conquest Capped, Method, RankedBoost", web = { ["Intellect"] = 9 } },
-      { name = "Off-Hand - Wisdom", src = "Conquest Capped, Warcraft Tavern", spell = 1219579 },
+      { name = "Off-Hand - Wisdom", item = 273600, spell = 1219579, src = "Conquest Capped, Warcraft Tavern", web = { ["Intellect"] = 6, ["Spirit"] = 5 } },
     },
   },
   feral = {
@@ -83,13 +83,13 @@ DruidHelperEnchants = {
       { name = "Forceful Rugged Armor Kit", item = 252488, src = "Conquest Capped" },
     },
     wrist = {
-      { name = "Bracer - Superior Agility", src = "Icy Veins, Timesaver, Conquest Capped", spell = 1248599, web = { ["Agility"] = 9 } },
+      { name = "Bracer - Superior Agility", item = 273620, spell = 1248599, src = "Icy Veins, Timesaver, Conquest Capped", web = { ["Agility"] = 9 } },
       { name = "Bracer - Superior Strength", src = "Conquest Capped, LootGuard", spell = 20010, web = { ["Strength"] = 9 } },
       { name = "Bracer - Greater Agility", src = "Conquest Capped", spell = 1248500, web = { ["Agility"] = 7 } },
     },
     hands = {
       { name = "Gloves - Superior Strength", item = 273623, src = "Icy Veins, Conquest Capped, Method", spell = 1248640, web = { ["Strength"] = 15 } },
-      { name = "Gloves - Superior Agility", spell = 25080, src = "Timesaver, Conquest Capped", web = { ["Agility"] = 15 } },
+      { name = "Gloves - Superior Agility", item = 273583, spell = 25080, src = "Timesaver, Conquest Capped", web = { ["Agility"] = 15 } },
     },
   },
   resto = {
@@ -112,7 +112,7 @@ DruidHelperEnchants = {
       { name = "Cloak - Superior Defense", src = "Icy Veins (not re-found 2026-12-22)", item = 273552, spell = 20015, web = { ["Armor"] = 70 } },
     },
     chest = {
-      { name = "Chest - Major Intellect", item = 273560, src = "Conquest Capped, Method, Mobalytics", spell = 20028, web = { ["Intellect"] = 10 } },
+      { name = "Chest - Major Intellect", item = 273560, spell = 20028, src = "Conquest Capped, Method, Mobalytics", web = { ["Intellect"] = 10 } },
       { name = "Chest - Greater Stats", src = "Conquest Capped, Method, Icy Veins", item = 273558, spell = 20025, web = { ["Stamina"] = 4, ["Intellect"] = 4, ["Spirit"] = 4 } },
       { name = "Mystic Rugged Armor Kit", item = 252487, src = "Icy Veins", web = { ["Spell Power"] = 6, ["Bonus Armor"] = 40 } },
     },
@@ -145,7 +145,7 @@ DruidHelperEnchants = {
     },
     off = {
       { name = "Off-Hand - Excellent Spirit", spell = 1219578, spellName = "Enchant Off-Hand - Excellent Spirit", src = "Method, Conquest Capped" },
-      { name = "Off-Hand - Wisdom", src = "Conquest Capped, Timesaver", spell = 1219579 },
+      { name = "Off-Hand - Wisdom", item = 273600, spell = 1219579, src = "Conquest Capped, Timesaver", web = { ["Intellect"] = 6, ["Spirit"] = 5 } },
       { name = "Off-Hand - Superior Intellect", spell = 1219577, spellName = "Enchant Off-Hand - Superior Intellect", src = "RankedBoost (not on Method/CC resto lists)", web = { ["Intellect"] = 9 } },
     },
   },

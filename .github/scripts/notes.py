@@ -41,7 +41,7 @@ for line in diff.splitlines():
                 seen.add(key)
                 by_class.setdefault(cur, []).append((tag_, body))
 
-out = [f"# Fatchy's Class Helper (Horde) {version}", f"*{date}*", ""]
+out = [f"# Fatchy's Gear & Class Helper (Horde) {version}", f"*{date}*", ""]
 if by_class:
     out += ["## Highlights", ""]
     for c in ORDER:

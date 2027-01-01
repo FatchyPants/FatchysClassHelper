@@ -111,11 +111,11 @@ WarriorHelperEnchants = {
       { name = "Bracer - Superior Stamina", src = "Mobalytics, Conquest Capped, Icy Veins", spell = 20011, web = { ["Stamina"] = 9 } }, -- 3 sources 2026-12-31
       { name = "Bracer - Superior Deflection", item = 273626, src = "Icy Veins, Method", spell = 1248665, web = { ["Defense"] = 9 } }, -- 2 sources 2026-12-11
       { name = "Bracer - Greater Stamina", src = "Method", spell = 13945, web = { ["Stamina"] = 7 } }, -- 2 sources 2026-12-12
-      { name = "Bracer - Superior Agility", src = "Timesaver" },
+      { name = "Bracer - Superior Agility", item = 273620, spell = 1248599, src = "Timesaver", web = { ["Agility"] = 9 } },
     },
     hands = {
       { name = "Gloves - Superior Strength", item = 273623, src = "Icy Veins, Conquest Capped, Wowhead", spell = 1248640, web = { ["Strength"] = 15 } }, -- 3 sources 2026-12-31
-      { name = "Gloves - Superior Agility", spell = 25080, src = "Timesaver", web = { ["Agility"] = 15 } },
+      { name = "Gloves - Superior Agility", item = 273583, spell = 25080, src = "Timesaver", web = { ["Agility"] = 15 } },
       { name = "Gloves - Greater Agility", src = "Wowhead", spell = 20012 },
     },
     legs = {

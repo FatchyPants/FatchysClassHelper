@@ -273,7 +273,7 @@ GearExportQuests = {
     note = "Both factions, requires level 54. You turn it in to Lorekeeper Mykos in Dire Maul. The reward is the Royal Seal of Eldre'Thalas (Holy trinket).",
     again = { text = "No other way found: the quest is a one-time reward." },
     steps = {
-      { n = "The Light and How To Swing It", ids = { 7501 }, pick = { text = "Check your quest log or ask in Dire Maul: the quest ends with Lorekeeper Mykos in Dire Maul" }, todo = "Complete the quest and hand it in to Lorekeeper Mykos in Dire Maul.", gives = { 18472 } },
+      { n = "The Light and How To Swing It", ids = { 7501 }, pick = { text = "The book The Light and How to Swing It drops from every Dire Maul boss and from Dusty Tomes inside Dire Maul (or buy it on the Auction House). Using the book starts the quest (level 54)" }, todo = "Take the book to Lorekeeper Mykos in the Athenaeum, the library in Dire Maul West, and hand it in for the Royal Seal of Eldre'Thalas.", gives = { 18472 } },
     },
   },
   {

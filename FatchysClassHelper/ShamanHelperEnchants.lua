@@ -87,7 +87,7 @@ ShamanHelperEnchants = {
       { name = "Cloak - Greater Resistance", item = 273551, src = "Mobalytics (Icy Veins: Lesser Shadow Resistance)", spell = 20014, web = { ["All Resistances"] = 5 } }, -- Icy Veins, Mobalytics 2026-12-20
     },
     chest = {
-      { name = "Chest - Major Intellect", item = 273560, src = "Icy Veins, Mobalytics", web = { ["Intellect"] = 10 } }, -- Icy Veins, Mobalytics 2026-12-20
+      { name = "Chest - Major Intellect", item = 273560, spell = 20028, src = "Icy Veins, Mobalytics", web = { ["Intellect"] = 10 } }, -- Icy Veins, Mobalytics 2026-12-20
       { name = "Chest - Greater Stats", item = 273558, src = "Icy Veins", spell = 20025, web = { ["Stamina"] = 4, ["Intellect"] = 4, ["Spirit"] = 4 } }, -- Icy Veins, Mobalytics 2026-12-20
     },
     wrist = {

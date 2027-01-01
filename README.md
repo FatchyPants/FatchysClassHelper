@@ -14,7 +14,7 @@ Or add this repo to WowUp (Install from URL) and it will update from the latest 
 - `/fatchy` or `/fch` opens the helper for your class
 - `/paladin` `/mage` `/priest` `/warrior` `/rogue` `/warlock` `/shaman` `/druid` `/hunter` open a specific class
 
-Gear lists are refreshed by a nightly check.
+Gear lists are refreshed every week (one class each day), and the addon checks for game patches nightly.
 
 ## Updates
 See the Releases page for what changed in each version.

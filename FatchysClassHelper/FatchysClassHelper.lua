@@ -24,6 +24,11 @@ local mod = MODULES[class]
 FatchysClassHelper = { class = class, modules = MODULES }
 -- shared "app changes" shown at the top of every class's List changes view (newest 5 update days are kept)
 FatchysClassHelper.appChanges = {
+  "2026-12-31: Raids tab: each of Hyjal Summit, Barrow Deeps and Onyxia's Lair now shows whether you can walk in: You can enter, Needs level 60, or (Onyxia only) Needs the Drakefire Amulet.",
+  "2026-12-31: Stats tab: melee hit and spell hit now also count hit that comes from gear as a rating, like the 1.3% on the Horn of Ve'han, which the game's own hit number leaves out.",
+  "2026-12-31: Items with no drop chance now say where they come from when it is known: Reputation (including Alterac Valley and Arathi Basin rewards) or Tribute chest. Hammer of the Grand Crusader shows its Classic 20% chance.",
+  "2026-12-31: Enchants: Off-Hand Wisdom, Gloves - Arcane Power, Bracer - Superior Agility, Gloves - Superior Agility and Chest - Major Intellect now have their item and spell numbers and stat values filled in.",
+  "2026-12-31: Paladin quests: The Light and How To Swing It now says where the book comes from (every Dire Maul boss and Dusty Tomes) and where to hand it in (Lorekeeper Mykos in the Athenaeum, Dire Maul West).",
   "2026-12-29: Gear tab: the gains and losses line (like -3% Dodge, +18 Spell Power) now shows only after you press Compare, not before.",
   "2026-12-29: Fixed the Talents tab stopping part way for Hunter, Druid and Priest when a spec has three recommended builds (Marksmanship, Survival, Balance, Shadow). It now shows all three builds side by side, and the Hunter Pets section below them shows up.",
   "2026-12-29: Drop chances: 20 more dungeon and world drops now show a chance, in a duller color with (Classic) next to it, because it is the original Classic rate and Forever may have changed it. Items that do not drop now say what they are where a drop chance would be: Crafted, Quest, Vendor, Reputation, PvP, Darkmoon Faire, Tier token or World drop. Raid items of Hyjal Summit, Barrow Deeps and Onyxia still have no published chance, so the Raids tab now says \"not known yet\" instead of \"no data\".",

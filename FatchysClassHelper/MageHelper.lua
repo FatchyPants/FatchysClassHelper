@@ -1574,6 +1574,7 @@ local function buildEntries()
   local scC = num(try(GetSpellCritChance, schoolIdx))
   row("Spell crit", scC, scC + d("Spell Crit %"), { pct = true })
   local shC = num(try(GetSpellHitModifier))
+  do local rb = num(try(GetCombatRatingBonus, 8)); if rb > 0 then shC = shC + rb end end
   local shP = shC + d("Spell Hit %")
   row("Spell hit", shC, shP, { pct = true, cap = CFG.hitCapSpell, note = capNote(shC, shP, CFG.hitCapSpell, "%", "Cap") })
   local hsC = num(try(GetHaste))
@@ -1712,7 +1713,8 @@ function GX.srcKind(s)
   if has("Leatherworking", "Blacksmithing", "Tailoring", "Engineering", "Alchemy", "Enchanting", "rafted") then return "Crafted" end
   if has("uest") then return "Quest" end
   if has("PvP", "Honor", "honor", "Rank") then return "PvP" end
-  if has("Exalted", "Revered", "Honored", "Friendly", "eputation") then return "Reputation" end
+  if has("xalted", "Revered", "Honored", "Friendly", "eputation", "uartermaster", "Frostwolf Clan", "The Defilers") then return "Reputation" end
+  if has("ribute") then return "Tribute chest" end
   if has("Darkmoon") then return "Darkmoon Faire" end
   if has("endor", "Undermine Real") then return "Vendor" end
   if has("oken") then return "Tier token" end

@@ -17,7 +17,7 @@ WarlockHelperEnchants = {
     },
     chest = {
       { name = "Mystic Rugged Armor Kit", src = "Conquest Capped, Icy Veins", item = 252487, web = { ["Spell Power"] = 6, ["Bonus Armor"] = 40 } },
-      { name = "Chest - Major Intellect", src = "Method", web = { ["Intellect"] = 10 } },
+      { name = "Chest - Major Intellect", item = 273560, spell = 20028, src = "Method", web = { ["Intellect"] = 10 } },
       { name = "Chest - Greater Stats", src = "Conquest Capped, Method", spell = 20025, web = { ["Stamina"] = 4, ["Strength"] = 4, ["Agility"] = 4, ["Intellect"] = 4, ["Spirit"] = 4 } },
     },
     wrist = {
@@ -46,7 +46,7 @@ WarlockHelperEnchants = {
     },
     off = {
       { name = "Off-Hand - Superior Intellect", src = "Conquest Capped", spell = 1219577, spellName = "Enchant Off-Hand - Superior Intellect", web = { ["Intellect"] = 9 } },
-      { name = "Off-Hand - Wisdom", src = "Icy Veins", web = { ["Intellect"] = 6, ["Spirit"] = 5 } },
+      { name = "Off-Hand - Wisdom", item = 273600, spell = 1219579, src = "Icy Veins", web = { ["Intellect"] = 6, ["Spirit"] = 5 } },
     },
   },
   demo = {
@@ -62,7 +62,7 @@ WarlockHelperEnchants = {
     },
     chest = {
       { name = "Mystic Rugged Armor Kit", src = "Conquest Capped, Icy Veins", item = 252487, web = { ["Spell Power"] = 6, ["Bonus Armor"] = 40 } },
-      { name = "Chest - Major Intellect", src = "Method", web = { ["Intellect"] = 10 } },
+      { name = "Chest - Major Intellect", item = 273560, spell = 20028, src = "Method", web = { ["Intellect"] = 10 } },
       { name = "Chest - Greater Stats", src = "Conquest Capped, Method", spell = 20025, web = { ["Stamina"] = 4, ["Strength"] = 4, ["Agility"] = 4, ["Intellect"] = 4, ["Spirit"] = 4 } },
     },
     wrist = {
@@ -91,7 +91,7 @@ WarlockHelperEnchants = {
     },
     off = {
       { name = "Off-Hand - Superior Intellect", src = "Conquest Capped", spell = 1219577, spellName = "Enchant Off-Hand - Superior Intellect", web = { ["Intellect"] = 9 } },
-      { name = "Off-Hand - Wisdom", src = "Icy Veins", web = { ["Intellect"] = 6, ["Spirit"] = 5 } },
+      { name = "Off-Hand - Wisdom", item = 273600, spell = 1219579, src = "Icy Veins", web = { ["Intellect"] = 6, ["Spirit"] = 5 } },
     },
   },
   destro = {
@@ -107,7 +107,7 @@ WarlockHelperEnchants = {
     },
     chest = {
       { name = "Mystic Rugged Armor Kit", src = "Conquest Capped, Icy Veins", item = 252487, web = { ["Spell Power"] = 6, ["Bonus Armor"] = 40 } },
-      { name = "Chest - Major Intellect", src = "Method", web = { ["Intellect"] = 10 } },
+      { name = "Chest - Major Intellect", item = 273560, spell = 20028, src = "Method", web = { ["Intellect"] = 10 } },
       { name = "Chest - Greater Stats", src = "Conquest Capped, Method", spell = 20025, web = { ["Stamina"] = 4, ["Strength"] = 4, ["Agility"] = 4, ["Intellect"] = 4, ["Spirit"] = 4 } },
     },
     wrist = {
@@ -137,7 +137,7 @@ WarlockHelperEnchants = {
     },
     off = {
       { name = "Off-Hand - Superior Intellect", src = "Conquest Capped", spell = 1219577, spellName = "Enchant Off-Hand - Superior Intellect", web = { ["Intellect"] = 9 } },
-      { name = "Off-Hand - Wisdom", src = "Icy Veins", web = { ["Intellect"] = 6, ["Spirit"] = 5 } },
+      { name = "Off-Hand - Wisdom", item = 273600, spell = 1219579, src = "Icy Veins", web = { ["Intellect"] = 6, ["Spirit"] = 5 } },
     },
   },
 }

@@ -1333,6 +1333,7 @@ end
 -- Classic (1.12) drop chances from pfQuest data (github.com/shagu/pfQuest, best single mob per item). Used ONLY when no Forever rate is known above.
 -- Forever may have changed these. Raid items of Hyjal Summit, Barrow Deeps and Onyxia are never filled from here.
 D.classic = {
+  ["hammer of the grand crusader"]={20,"Balnazzar"}, -- rankedboost.com, original game rate
   ["battlechaser's greaves"]={0.92,"Dark Keeper Vorfalk"},
   ["belt of the ordained"]={0.02,"Risen Bonewarder"},
   ["book of the dead"]={1.37,"Balnazzar"},

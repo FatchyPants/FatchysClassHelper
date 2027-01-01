@@ -24,7 +24,7 @@ HunterHelperEnchants = {
       { name = "Chest - Greater Stats", item = 273558, spell = 20025, src = "Mobalytics", web = { ["Strength"] = 4, ["Agility"] = 4, ["Stamina"] = 4, ["Intellect"] = 4, ["Spirit"] = 4 } },
     },
     wrist = {
-      { name = "Bracer - Superior Agility", spell = 1248599, src = "Mobalytics", web = { ["Agility"] = 9 } },
+      { name = "Bracer - Superior Agility", item = 273620, spell = 1248599, src = "Mobalytics", web = { ["Agility"] = 9 } },
     },
     hands = {
       { name = "Gloves - Greater Agility", spell = 20012, src = "Mobalytics", web = { ["Agility"] = 7 } },
@@ -58,7 +58,7 @@ HunterHelperEnchants = {
       { name = "Chest - Greater Stats", item = 273558, spell = 20025, src = "Mobalytics", web = { ["Strength"] = 4, ["Agility"] = 4, ["Stamina"] = 4, ["Intellect"] = 4, ["Spirit"] = 4 } },
     },
     wrist = {
-      { name = "Bracer - Superior Agility", spell = 1248599, src = "Mobalytics", web = { ["Agility"] = 9 } },
+      { name = "Bracer - Superior Agility", item = 273620, spell = 1248599, src = "Mobalytics", web = { ["Agility"] = 9 } },
     },
     hands = {
       { name = "Gloves - Greater Agility", spell = 20012, src = "Mobalytics", web = { ["Agility"] = 7 } },
@@ -92,7 +92,7 @@ HunterHelperEnchants = {
       { name = "Chest - Greater Stats", item = 273558, spell = 20025, src = "Mobalytics", web = { ["Strength"] = 4, ["Agility"] = 4, ["Stamina"] = 4, ["Intellect"] = 4, ["Spirit"] = 4 } },
     },
     wrist = {
-      { name = "Bracer - Superior Agility", spell = 1248599, src = "Mobalytics", web = { ["Agility"] = 9 } },
+      { name = "Bracer - Superior Agility", item = 273620, spell = 1248599, src = "Mobalytics", web = { ["Agility"] = 9 } },
     },
     hands = {
       { name = "Gloves - Greater Agility", spell = 20012, src = "Mobalytics", web = { ["Agility"] = 7 } },

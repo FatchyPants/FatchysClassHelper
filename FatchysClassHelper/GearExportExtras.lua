@@ -1199,6 +1199,13 @@ local function renderLoot(parent, width, cfg)
     if _G.GameFontNormal then nm:SetFontObject(_G.GameFontNormal) end
     local lr = put(parent, 10 + w - 160, y + 11, MUTED .. (r.last[d.key] or "") .. "|r", 90)
     lr:SetJustifyH("RIGHT")
+    if cfg.raid then
+      local okE, ent = pcall(G.raidEntry, d.key)
+      if okE and ent then
+        local ec = put(parent, 10 + w - 360, y + 11, ent, 190)
+        ec:SetJustifyH("RIGHT")
+      end
+    end
     if not cfg.raid then
       local list = G.realBosses(d.key)
       if #list > 0 then
@@ -1280,6 +1287,21 @@ local function renderLoot(parent, width, cfg)
     y = y + 34
   end
   return y + 20
+end
+
+-- can you walk into this raid right now? (level 60 for all three; Onyxia also needs the Drakefire Amulet in your bags)
+function G.raidEntry(key)
+  if key ~= "hyjal" and key ~= "barrow" and key ~= "ony" then return nil end
+  local lvl = 0
+  pcall(function() lvl = tonumber(UnitLevel("player")) or 0 end)
+  if lvl < 60 then return "|cffe05050Needs level 60|r" end
+  if key == "ony" then
+    local n = 0
+    pcall(function() n = (GetItemCount and GetItemCount("Drakefire Amulet")) or 0 end)
+    if n and n > 0 then return "|cff7fe08aYou can enter|r" end
+    return "|cffe6b840Needs the Drakefire Amulet|r"
+  end
+  return "|cff7fe08aYou can enter|r"
 end
 
 local function renderRuns(parent, width)
