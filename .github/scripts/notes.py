@@ -55,10 +55,8 @@ if app_lines:
     out += ["## App changes (all classes)", ""]
     out += [f"- {t}" for t in app_lines]
     out.append("")
-if code_changed:
-    out += ["## Fixes", ""]
-    out += [f"- {c}: addon code updated" for c in ORDER if c in code_changed]
-    out.append("")
+if code_changed and not app_lines and not by_class:
+    out += ["## Fixes", "", "- Addon code updated for: " + ", ".join(c for c in ORDER if c in code_changed), ""]
 out += [
     "## Classes",
     "",
