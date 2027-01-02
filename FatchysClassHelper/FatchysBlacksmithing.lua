@@ -177,9 +177,9 @@ local QUESTS = {
       todo = "Listen to Lorax, then kill Goraluk Anvilcrack in Upper Blackrock Spire and bring Lorax the Soul Stained Pike and the Unforged Rune Covered Breastplate.", reward = "Plans: Demon Forged Breastplate" },
   } },
   { title = "New in Forever  (quest ids not found, so done is judged by the recipe)", list = {
-    { ids = {}, recipes = { "Rough Copper Chain Boots" }, n = "This Is Spinal Axe", lvl = 10, who = "Ug'thok", zone = "Orgrimmar", x = 80.8, y = 23.7,
+    { ids = { 96874 }, recipes = { "Rough Copper Chain Boots" }, n = "This Is Spinal Axe", lvl = 10, who = "Ug'thok", zone = "Orgrimmar", x = 80.8, y = 23.7,
       todo = "Bring Ug'thok the items he asks for.", reward = "Plans: Rough Copper Chain Boots" },
-    { ids = {}, recipes = { "Iron Morningstar", "Hard Gold Gauntlet" }, n = "Big, No, MASSIVE Iron Axes", lvl = 35, start = "Start: Desolace (the giver is not confirmed)", who = "Desolace", zone = "Desolace", noway = true,
+    { ids = { 92818 }, recipes = { "Iron Morningstar", "Hard Gold Gauntlet" }, n = "Big, No, MASSIVE Iron Axes", lvl = 35, start = "Start: Grolkar, Magram Village (Desolace). Needs Friendly with the Magram Clan Centaur and 2 Massive Iron Axes", who = "Grolkar", zone = "Desolace", noway = true,
       todo = "You pick one plan as the reward. Both plans are also sold in Desolace for Carved Centaur Totems, by Gorhak (15 totems) and Molkar (60 totems).", reward = "Plans: Iron Morningstar or Plans: Hard Gold Gauntlet" },
   } },
   { title = "Dungeon quests  (level 60)", list = {
@@ -196,7 +196,7 @@ local QUESTS = {
 -- one per line: name (what the crafting window calls it) | skill | where you get it | 1 if epic
 -- List and sources: Warcraft Wiki "Forever blacksmithing plans", Warcraft Tavern (Forever plans guide), Wowhead Forever. Purple = marked Epic on RankedBoost (Forever). Quality changed in Forever, so no Classic guesses: any recipe you open in your crafting window also turns purple if the game itself says it is epic.
 local RECIPE_DATA = [==[
-Copper Rod|1|Source not confirmed|0
+Copper Rod|1|Learned automatically|0
 Rough Copper Vest|1|Trainer (you start with it)|0
 Rough Sharpening Stone|1|Trainer (you start with it)|0
 Rough Weightstone|15|Trainer|0
@@ -259,10 +259,10 @@ Protector's Gloves|80|Vendor: Merchant's Favor, Gor'mak (Barrens)|0
 Veteran's Gloves|80|Vendor: Merchant's Favor, Gor'mak (Barrens)|0
 Rough Bronze Cuirass|80|Trainer|0
 Rough Bronze Leggings|80|Trainer|0
-Acolyte's Chain Shirt|85|Source not confirmed|0
-Crusader's Chain Shirt|85|Source not confirmed|0
-Protector's Chain Shirt|85|Source not confirmed|0
-Veteran's Chain Shirt|85|Source not confirmed|0
+Acolyte's Chain Shirt|85|Drop: Fel Steed|0
+Crusader's Chain Shirt|85|Drop: Sneed or Deviate Faerie Dragon|0
+Protector's Chain Shirt|85|Drop: Sneed or Deviate Faerie Dragon|0
+Veteran's Chain Shirt|85|Drop: Lord Cobrahn or Deviate Faerie Dragon|0
 Acolyte's Boots|85|Vendor: Merchant's Favor, Gor'mak (Barrens)|0
 Bronze Mace|85|Trainer|0
 Crusader's Boots|85|Vendor: Merchant's Favor, Gor'mak (Barrens)|0
@@ -280,11 +280,11 @@ Guard's Silvered Chain Helm|95|Vendor: Merchant's Favor, Gor'mak (Barrens)|0
 Patterned Bronze Bracers|95|Trainer|0
 Protector's Silvered Chain Helm|95|Vendor: Merchant's Favor, Gor'mak (Barrens)|0
 Veteran's Silvered Chain Helm|95|Vendor: Merchant's Favor, Gor'mak (Barrens)|0
-Acolyte's Chain Leggings|100|Source not confirmed|0
-Crusader's Chain Leggings|100|Source not confirmed|0
-Guard's Chain Leggings|100|Source not confirmed|0
-Protector's Chain Leggings|100|Source not confirmed|0
-Veteran's Chain Leggings|100|Source not confirmed|0
+Acolyte's Chain Leggings|100|Drop: Edwin VanCleef, The Deadmines|0
+Crusader's Chain Leggings|100|Drop: Edwin VanCleef, The Deadmines|0
+Guard's Chain Leggings|100|Drop (Wowhead does not list the mob)|0
+Protector's Chain Leggings|100|Drop (Wowhead does not list the mob)|0
+Veteran's Chain Leggings|100|Drop: Edwin VanCleef, The Deadmines|0
 Blackfathom Sharpening Stone|100|Source not confirmed|0
 Heavy Sharpening Stone|100|Trainer|0
 Heavy Weightstone|100|Trainer|0
@@ -317,11 +317,11 @@ Guard's Silvered Chain Leggings|125|Vendor: Merchant's Favor, Gor'mak (Barrens)|
 Protector's Silvered Chain Leggings|125|Vendor: Merchant's Favor, Gor'mak (Barrens)|0
 Sterling Silver Breastplate|125|World drop|0
 Veteran's Silvered Chain Leggings|125|Vendor: Merchant's Favor, Gor'mak (Barrens)|0
-Acolyte's Chain Helm|130|Source not confirmed|0
-Crusader's Chain Helm|130|Source not confirmed|0
-Guard's Chain Helm|130|Source not confirmed|0
-Protector's Chain Helm|130|Source not confirmed|0
-Veteran's Chain Helm|130|Source not confirmed|0
+Acolyte's Chain Helm|130|Drop: Baron Aquanis|0
+Crusader's Chain Helm|130|Drop: Baron Aquanis|0
+Guard's Chain Helm|130|Drop: Dextren Ward|0
+Protector's Chain Helm|130|Drop: Baron Aquanis|0
+Veteran's Chain Helm|130|Drop: Baron Aquanis|0
 Silvered Bronze Breastplate|130|World drop|0
 Green Iron Leggings|130|Trainer|0
 Iron Fists|130|World drop|0
@@ -350,10 +350,10 @@ Barbaric Iron Shoulders|160|Quest: Orokk Omosh, Orgrimmar|0
 Green Iron Shoulders|160|World drop|0
 Hardened Iron Shortsword|160|Vendor|0
 Golden Scale Bracers|160|Trainer|0
-Hard Gold Bracers|160|Source not confirmed|0
+Hard Gold Bracers|160|Drop: Slitherblade Naga|0
 Steel Spear|160|World drop|0
 Iron Counterweight|165|World drop|0
-Hard Gold Leggings|165|Source not confirmed|0
+Hard Gold Leggings|165|Drop: Kurzen Jungle Fighter|0
 Iron Morningstar|165|Quest: Desolace (or centaur vendors)|0
 Golden Iron Destroyer|170|World drop|0
 Golden Scale Leggings|170|World drop|0
@@ -396,19 +396,19 @@ Steel Plate Helm|190|Trainer|0
 Golden Scale Cuirass|195|World drop|0
 Mithril Blacksmith Hammer|195|Vendor: Merchant's Favor, Gor'mak (Barrens), Friendly|0
 Mithril Claws|195|World drop|0
-Mithril Claymore|195|Source not confirmed|0
+Mithril Claymore|195|Drop: Woodpaw Mongrel|0
 Ornate Mithril Pants|195|Quest: Galvan the Ancient, Stranglethorn|0
-Shining Mithril Breastplate|195|Source not confirmed|0
-Shining Mithril Pauldrons|195|Source not confirmed|0
+Shining Mithril Breastplate|195|Drop: Outcast Necromancer|0
+Shining Mithril Pauldrons|195|Drop: Daggerspine Sorceress|0
 Low-Background Truesilver Plates|200|Vendor|0
 Frost Tiger Blade|200|World drop|0
 Golden Scale Boots|200|World drop|0
 Inlaid Mithril Cylinder|200|Made by a blacksmith|0
 Shadow Crescent Axe|200|World drop|0
-Justicar's Boots|200|Source not confirmed|0
-Officer's Boots|200|Source not confirmed|0
-Prefect's Boots|200|Source not confirmed|0
-Warder's Boots|200|Source not confirmed|0
+Justicar's Boots|200|Drop: Herod, High Inquisitor Whitemane, Sandarr Dunereaver or Theka the Martyr|0
+Officer's Boots|200|Drop: Herod, High Inquisitor Whitemane or Sandarr Dunereaver|0
+Prefect's Boots|200|Drop: High Inquisitor Whitemane or Sandarr Dunereaver|0
+Warder's Boots|200|Drop: High Inquisitor Whitemane or Obsidian Sentinel|0
 Shining Mithril Boots|200|World drop|0
 Truesilver Gauntlets|200|Trainer|0
 Golden Scale Gauntlets|205|Quest|0
@@ -425,11 +425,11 @@ Sentinel's Pauldrons|210|Vendor: Merchant's Favor, Gor'mak (Barrens), Friendly|0
 Warder's Pauldrons|210|Vendor: Merchant's Favor, Gor'mak (Barrens), Friendly|0
 Mithril Plate Bracers|215|Vendor|0
 Mithril Shield Spike|215|World drop|0
-Charged Mithril Battleaxe|215|Source not confirmed|0
+Charged Mithril Battleaxe|215|Drop: Gordunni Brute|0
 Ornate Mithril Gloves|220|Quest: Galvan the Ancient, Stranglethorn|0
 Blue Glittering Axe|220|World drop|0
-Shining Mithril Gauntlet|220|Source not confirmed|0
-Shining Mithril Pants|220|Source not confirmed|0
+Shining Mithril Gauntlet|220|Drop: Southsea Pirate|0
+Shining Mithril Pants|220|Drop: Witherbark Sadist|0
 Truesilver Breastplate|220|Trainer|0
 Ornate Mithril Shoulders|225|Quest: Galvan the Ancient, Stranglethorn|0
 Reflective Truesilver Braincage|225|Vendor|0
@@ -446,12 +446,12 @@ Warder's Wristguards|225|Vendor: Merchant's Favor, Gor'mak (Barrens), Honored|0
 Orcish War Leggings|230|Quest: Aturk the Anvil, Orgrimmar|0
 Mithril Plate Shoulders|235|World drop|0
 Mithril Spurs|235|World drop|0
-Shining Mithril Helm|235|Source not confirmed|0
+Shining Mithril Helm|235|Drop: Naga Explorer|0
 The Shatterer|235|Trainer|0
 Ornate Mithril Breastplate|240|Quest: Trenton Lighthammer, Tanaris|0
 Dazzling Mithril Rapier|240|World drop|0
-Blessed Plate Boots|240|Source not confirmed|0
-Blessed Plate Pauldrons|240|Source not confirmed|0
+Blessed Plate Boots|240|Drop: Dark Iron Taskmaster (Searing Gorge)|0
+Blessed Plate Pauldrons|240|Drop: any mob in Azshara|0
 Justicar's Sabatons|240|Vendor: Merchant's Favor, Gor'mak (Barrens), Honored|0
 Officer's Sabatons|240|Vendor: Merchant's Favor, Gor'mak (Barrens), Honored|0
 Prefect's Sabatons|240|Vendor: Merchant's Favor, Gor'mak (Barrens), Honored|0
@@ -462,7 +462,7 @@ Ornate Mithril Boots|245|Quest: Trenton Lighthammer, Tanaris|0
 Ornate Mithril Helm|245|Quest: Trenton Lighthammer, Tanaris|0
 Phantom Blade|245|Source not confirmed|0
 Runed Mithril Hammer|245|World drop|0
-Blessed Plate Gauntlet|245|Source not confirmed|0
+Blessed Plate Gauntlet|245|Drop: Deadwood Warrior (Felwood)|0
 Baleful Pauldrons|250|Source not confirmed|0
 Fearmonger's Shoulderguards|250|Source not confirmed|0
 Shoulderplates of Dread|250|Source not confirmed|0
@@ -471,11 +471,11 @@ Thorium Belt|250|World drop|0
 Arcanite Rod|250|Trainer|0
 Arcanite Skeleton Key|250|Trainer|0
 Blight|250|Source not confirmed|0
-Justicar's Gloves|250|Source not confirmed|0
-Officer's Gloves|250|Source not confirmed|0
-Prefect's Gloves|250|Source not confirmed|0
-Sentinel's Gloves|250|Source not confirmed|0
-Warder's Gloves|250|Source not confirmed|0
+Justicar's Gloves|250|Drop: Ruuzlu or Witch Doctor Zum'rah, Zul'Farrak|0
+Officer's Gloves|250|Drop: Chief Ukorz Sandscalp, Zul'Farrak|0
+Prefect's Gloves|250|Drop: Witch Doctor Zum'rah or Theka the Martyr, Zul'Farrak|0
+Sentinel's Gloves|250|Drop: Archaedas, Ruuzlu or Chief Ukorz Sandscalp|0
+Warder's Gloves|250|Drop: Ruuzlu, Zul'Farrak|0
 Scarlet Soldier's Protectors|250|World drop|0
 Scarlet Soldier's Waistguard|250|World drop|0
 Justicar's Waistguard|250|Vendor: Merchant's Favor, Gor'mak (Barrens), Honored|0
@@ -486,13 +486,13 @@ Thorium Greatmace|250|Vendor: Merchant's Favor, Gor'mak (Barrens), Honored|0
 Warder's Waistguard|250|Vendor: Merchant's Favor, Gor'mak (Barrens), Honored|0
 Thorium Bracers|255|World drop|0
 Ebon Shiv|255|Vendor|0
-Blessed Plate Bracers|255|Source not confirmed|0
-Imperial Plate Gauntlets|255|Source not confirmed|0
+Blessed Plate Bracers|255|Drop: any mob in Felwood|0
+Imperial Plate Gauntlets|255|Drop: Blood Elf Reclaimer, Azshara|0
 Radiant Belt|260|World drop|0
 Truesilver Champion|260|Trainer|0
 Scarlet Soldier's Grips|260|World drop|0
 Scarlet Soldier's Stompers|260|World drop|0
-Thorium Poleaxe|260|Source not confirmed|0
+Thorium Poleaxe|260|Drop: Anvilrage Soldier, Blackrock Depths|0
 Dark Iron Pulverizer|265|Drop: Grizzle, Blackrock Depths|0
 Imperial Plate Belt|265|Quest: Derotain Mudsipper, Tanaris|0
 Imperial Plate Shoulders|265|Quest: Derotain Mudsipper, Tanaris|0
@@ -502,14 +502,14 @@ Radiant Breastplate|270|World drop|0
 Prefect's Waistguard|270|Vendor: Merchant's Favor, Gor'mak (Barrens), Honored|0
 Arcanite Blacksmith Hammer|270|Vendor: Merchant's Favor, Gor'mak (Barrens), Honored|0
 Scarlet Soldier's Legplates|270|World drop|0
-Blessed Plate Belt|270|Source not confirmed|0
-Blessed Plate Leggings|270|Source not confirmed|0
+Blessed Plate Belt|270|Drop: Plaguehound Runt|0
+Blessed Plate Leggings|270|Drop: Raging Owlbeast (Winterspring)|0
 Bold Dirk|270|Vendor|0
 Dark Iron Sunderer|275|World drop|0
 Thorium Shield Spike|275|World drop|0
 Dawn's Edge|275|Quest: Master Axesmith, Kilram|0
 Ornate Thorium Handaxe|275|Vendor|0
-Blessed Plate Helm|275|Source not confirmed|0
+Blessed Plate Helm|275|Drop: Scarlet Sentinel (Western Plaguelands)|0
 Dark Iron Shoulders|280|World drop|0
 Thorium Boots|280|World drop|0
 Thorium Helm|280|World drop|0
@@ -519,8 +519,8 @@ Huge Thorium Battleaxe|280|Vendor|0
 Scarlet Soldier's Chestplate|280|World drop|0
 Scarlet Soldier's Helmet|280|World drop|0
 Scarlet Soldier's Spaulders|280|World drop|0
-Blessed Plate Chest|280|Source not confirmed|0
-Finely-Enchanted Battlehammer|280|Source not confirmed|0
+Blessed Plate Chest|280|Drop: Wormwing Harpy (Mount Hyjal)|0
+Finely-Enchanted Battlehammer|280|Wowhead says this plan is not available to players (needs Master Hammersmith)|0
 Dark Iron Plate|285|World drop|0
 Demon Forged Breastplate|285|Quest: Lorax, Winterspring (Armorsmith)|0
 Radiant Gloves|285|World drop|0
@@ -559,13 +559,13 @@ Radiant Leggings|300|World drop|0
 Runic Plate Helm|300|World drop|0
 Runic Breastplate|300|World drop|0
 Runic Plate Leggings|300|World drop|0
-Azerothium Legplates|300|Source not confirmed|1
-Depleted Thorium Sabatons|300|Source not confirmed|0
-Evergreen Shield|300|Source not confirmed|0
-Forest Defender's Axe|300|Source not confirmed|1
-Greenhammer|300|Source not confirmed|0
-Heavy Thorium Gauntlets|300|Source not confirmed|0
-Ironwood Blade|300|Source not confirmed|0
+Azerothium Legplates|300|Drop (Wowhead does not list the mob)|1
+Depleted Thorium Sabatons|300|Drop: Steelbark Ancient|0
+Evergreen Shield|300|Drop: Steelbark Ancient|0
+Forest Defender's Axe|300|Drop: Druid of the Claw|1
+Greenhammer|300|Drop: Druid of the Claw|0
+Heavy Thorium Gauntlets|300|Drop (Wowhead does not list the mob)|0
+Ironwood Blade|300|Drop: Druid of the Claw|0
 Whitesoul Helm|300|World drop|0
 Gauntlets of Glory|300|Vendor: Guardians of Hyjal|1
 Greaves of Glory|300|Vendor: Guardians of Hyjal|1
@@ -596,7 +596,7 @@ Blackfury|300|Vendor: Thorium Brotherhood, Revered|0
 Bloodsoul Breastplate|300|Vendor|0
 Bloodsoul Gauntlets|300|Vendor|0
 Bloodsoul Shoulders|300|Vendor|0
-Breastplate of Salvation|300|Source not confirmed|0
+Breastplate of Salvation|300|Drop: Legashi Summoner, Blackmaw Hold|0
 Champion's Legplates|300|Source not confirmed|0
 Dark Iron Boots|300|Vendor: Thorium Brotherhood, Exalted|0
 Dark Iron Destroyer|300|Vendor: Thorium Brotherhood, Honored|0
@@ -623,18 +623,18 @@ Hammer of the Titans|300|World drop|0
 Hardened Frostguard|300|World drop|0
 Heartseeker|300|World drop|0
 Heavy Obsidian Belt|300|Source not confirmed|0
-Icebane Bracers|300|Source not confirmed|0
-Icebane Breastplate|300|Source not confirmed|0
+Icebane Bracers|300|Vendor: needs Hydraxian Waterlords Revered|0
+Icebane Breastplate|300|Vendor: needs Argent Dawn Exalted|0
 Icebane Gauntlets|300|Source not confirmed|0
 Invincible Mail|300|World drop|0
 Ironvine Belt|300|Source not confirmed|0
-Ironvine Breastplate|300|Source not confirmed|0
+Ironvine Breastplate|300|Vendor: Vargus, Silithus (needs Cenarion Circle Revered)|0
 Ironvine Gloves|300|Source not confirmed|0
 Jagged Obsidian Shield|300|Vendor|0
 Legionite Glaive|300|Vendor: Merchant's Favor, Gor'mak (Barrens), Honored|0
 Light Obsidian Belt|300|Source not confirmed|0
 Lionheart Helm|300|World drop|1
-Martyr's Legplates|300|Source not confirmed|1
+Martyr's Legplates|300|Drop: Gordok Brute, Dire Maul|1
 Masterwork Stormhammer|300|World drop|0
 Obsidian Mail Tunic|300|Vendor|0
 Persuader|300|World drop|1
@@ -643,7 +643,7 @@ Refined Arcanite Reaper|300|World drop|0
 Sageblade|300|World drop|1
 Sageblade of the Archmagus|300|World drop|0
 Skyrider's Masterwork Stormhammer|300|World drop|0
-Stalwart Helm|300|Source not confirmed|1
+Stalwart Helm|300|Drop: Bloodaxe Veteran, Blackrock Spire|1
 Stormcarver|300|Vendor: Timbermaw Hold, Revered|0
 Stronger-hold Gauntlets|300|World drop|0
 Stronghold Gauntlets|300|World drop|1

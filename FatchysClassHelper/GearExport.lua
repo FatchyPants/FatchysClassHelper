@@ -2666,11 +2666,23 @@ local function updateTabs()
     if b.fs and b.fs.SetShadowOffset then if k == spec then b.fs:SetShadowOffset(0, 0) else b.fs:SetShadowOffset(1, -1) end end
     if k == spec then b:LockHighlight() else b:UnlockHighlight() end
   end
-  local names = { gear = "Gear", stats = "Stats", quests = "Quests", talents = "Talents", runs = "Dungeons", raids = "Raids", smith = "Blacksmith" }
+  local names = { gear = "Gear", stats = "Stats", quests = "Quests", talents = "Talents", runs = "Dungeons", raids = "Raids", smith = "Blacksmith", mine = "Mining", leather = "Leather", skin = "Skinning", ench = "Enchanting", alch = "Alchemy", tail = "Tailoring", eng = "Engineering", cook = "Cooking", faid = "First Aid", herb = "Herbalism", fish = "Fishing" }
   for k, b in pairs(viewBtns) do
     if k == "smith" then
       local okS, hasS = pcall(function() return FatchysSmith and FatchysSmith.has() end)
       if okS and hasS then b:Show() else b:Hide() end
+    end
+    if k == "mine" or k == "leather" or k == "skin" or k == "ench" or k == "alch" or k == "tail" or k == "eng" or k == "cook" or k == "faid" or k == "herb" or k == "fish" then
+      local order = { "smith", "mine", "leather", "skin", "ench", "alch", "tail", "eng", "cook", "faid", "herb", "fish" }
+      local mods = { smith = FatchysSmith, mine = FatchysMine, leather = FatchysLeather, skin = FatchysSkin, ench = FatchysEnchant, alch = FatchysAlch, tail = FatchysTailor, eng = FatchysEngineer, cook = FatchysCook, faid = FatchysFirstAid, herb = FatchysHerb, fish = FatchysFish }
+      local off, shown = 150, false
+      for _, key in ipairs(order) do
+        local m = mods[key]
+        local okH, has = pcall(function() return m and m.has() end)
+        if key == k then shown = (okH and has) and true or false; break end
+        if okH and has then off = off + 34 end
+      end
+      if shown then b:ClearAllPoints(); b:SetPoint("TOPLEFT", frame, "TOPRIGHT", -1, -off); b:Show() else b:Hide() end
     end
     b:SetText((k == viewMode and "|cffffffff" or "|cff8b93a7") .. names[k] .. "|r")
     if k == viewMode then b:LockHighlight(); b.mark:Show() else b:UnlockHighlight(); b.mark:Hide() end
@@ -2861,6 +2873,193 @@ local function createFrame()
     b.UnlockHighlight = function(self) self:SetWidth(94); unlock(self) end
     b.paint(false)
     viewBtns.smith = b
+  end
+  -- the Mining tab hangs under the Blacksmith tab (or takes its place when there is no Blacksmithing)
+  do
+    local b = flatButton(frame, 94, 30, nil, true)
+    b:SetPoint("TOPLEFT", frame, "TOPRIGHT", -1, -184)
+    b:SetScript("OnClick", function() setView("mine") end)
+    b.mark = b:CreateTexture(nil, "OVERLAY")
+    b.mark:SetPoint("TOPRIGHT", -1, -1)
+    b.mark:SetPoint("BOTTOMRIGHT", -1, 1)
+    b.mark:SetWidth(3)
+    setColor(b.mark, 0.90, 0.72, 0.25, 1)
+    b.base = { 0.018, 0.022, 0.034, 1 }; b.hover = { 0.050, 0.060, 0.088, 1 }; b.lockc = { 0.058, 0.070, 0.102, 1 }
+    local lock, unlock = b.LockHighlight, b.UnlockHighlight
+    b.LockHighlight = function(self) self:SetWidth(102); lock(self) end
+    b.UnlockHighlight = function(self) self:SetWidth(94); unlock(self) end
+    b.paint(false)
+    viewBtns.mine = b
+  end
+  -- the Leather tab hangs under the other profession tabs
+  do
+    local b = flatButton(frame, 94, 30, nil, true)
+    b:SetPoint("TOPLEFT", frame, "TOPRIGHT", -1, -184)
+    b:SetScript("OnClick", function() setView("leather") end)
+    b.mark = b:CreateTexture(nil, "OVERLAY")
+    b.mark:SetPoint("TOPRIGHT", -1, -1)
+    b.mark:SetPoint("BOTTOMRIGHT", -1, 1)
+    b.mark:SetWidth(3)
+    setColor(b.mark, 0.90, 0.72, 0.25, 1)
+    b.base = { 0.018, 0.022, 0.034, 1 }; b.hover = { 0.050, 0.060, 0.088, 1 }; b.lockc = { 0.058, 0.070, 0.102, 1 }
+    local lock, unlock = b.LockHighlight, b.UnlockHighlight
+    b.LockHighlight = function(self) self:SetWidth(102); lock(self) end
+    b.UnlockHighlight = function(self) self:SetWidth(94); unlock(self) end
+    b.paint(false)
+    viewBtns.leather = b
+  end
+  -- the Skin tab hangs under the other profession tabs
+  do
+    local b = flatButton(frame, 94, 30, nil, true)
+    b:SetPoint("TOPLEFT", frame, "TOPRIGHT", -1, -184)
+    b:SetScript("OnClick", function() setView("skin") end)
+    b.mark = b:CreateTexture(nil, "OVERLAY")
+    b.mark:SetPoint("TOPRIGHT", -1, -1)
+    b.mark:SetPoint("BOTTOMRIGHT", -1, 1)
+    b.mark:SetWidth(3)
+    setColor(b.mark, 0.90, 0.72, 0.25, 1)
+    b.base = { 0.018, 0.022, 0.034, 1 }; b.hover = { 0.050, 0.060, 0.088, 1 }; b.lockc = { 0.058, 0.070, 0.102, 1 }
+    local lock, unlock = b.LockHighlight, b.UnlockHighlight
+    b.LockHighlight = function(self) self:SetWidth(102); lock(self) end
+    b.UnlockHighlight = function(self) self:SetWidth(94); unlock(self) end
+    b.paint(false)
+    viewBtns.skin = b
+  end
+  -- the Enchanting tab hangs under the other profession tabs
+  do
+    local b = flatButton(frame, 94, 30, nil, true)
+    b:SetPoint("TOPLEFT", frame, "TOPRIGHT", -1, -184)
+    b:SetScript("OnClick", function() setView("ench") end)
+    b.mark = b:CreateTexture(nil, "OVERLAY")
+    b.mark:SetPoint("TOPRIGHT", -1, -1)
+    b.mark:SetPoint("BOTTOMRIGHT", -1, 1)
+    b.mark:SetWidth(3)
+    setColor(b.mark, 0.90, 0.72, 0.25, 1)
+    b.base = { 0.018, 0.022, 0.034, 1 }; b.hover = { 0.050, 0.060, 0.088, 1 }; b.lockc = { 0.058, 0.070, 0.102, 1 }
+    local lock, unlock = b.LockHighlight, b.UnlockHighlight
+    b.LockHighlight = function(self) self:SetWidth(102); lock(self) end
+    b.UnlockHighlight = function(self) self:SetWidth(94); unlock(self) end
+    b.paint(false)
+    viewBtns.ench = b
+  end
+  -- the Alchemy tab hangs under the other profession tabs
+  do
+    local b = flatButton(frame, 94, 30, nil, true)
+    b:SetPoint("TOPLEFT", frame, "TOPRIGHT", -1, -184)
+    b:SetScript("OnClick", function() setView("alch") end)
+    b.mark = b:CreateTexture(nil, "OVERLAY")
+    b.mark:SetPoint("TOPRIGHT", -1, -1)
+    b.mark:SetPoint("BOTTOMRIGHT", -1, 1)
+    b.mark:SetWidth(3)
+    setColor(b.mark, 0.90, 0.72, 0.25, 1)
+    b.base = { 0.018, 0.022, 0.034, 1 }; b.hover = { 0.050, 0.060, 0.088, 1 }; b.lockc = { 0.058, 0.070, 0.102, 1 }
+    local lock, unlock = b.LockHighlight, b.UnlockHighlight
+    b.LockHighlight = function(self) self:SetWidth(102); lock(self) end
+    b.UnlockHighlight = function(self) self:SetWidth(94); unlock(self) end
+    b.paint(false)
+    viewBtns.alch = b
+  end
+  -- the Tailoring tab hangs under the other profession tabs
+  do
+    local b = flatButton(frame, 94, 30, nil, true)
+    b:SetPoint("TOPLEFT", frame, "TOPRIGHT", -1, -184)
+    b:SetScript("OnClick", function() setView("tail") end)
+    b.mark = b:CreateTexture(nil, "OVERLAY")
+    b.mark:SetPoint("TOPRIGHT", -1, -1)
+    b.mark:SetPoint("BOTTOMRIGHT", -1, 1)
+    b.mark:SetWidth(3)
+    setColor(b.mark, 0.90, 0.72, 0.25, 1)
+    b.base = { 0.018, 0.022, 0.034, 1 }; b.hover = { 0.050, 0.060, 0.088, 1 }; b.lockc = { 0.058, 0.070, 0.102, 1 }
+    local lock, unlock = b.LockHighlight, b.UnlockHighlight
+    b.LockHighlight = function(self) self:SetWidth(102); lock(self) end
+    b.UnlockHighlight = function(self) self:SetWidth(94); unlock(self) end
+    b.paint(false)
+    viewBtns.tail = b
+  end
+  -- the Engineering tab hangs under the other profession tabs
+  do
+    local b = flatButton(frame, 94, 30, nil, true)
+    b:SetPoint("TOPLEFT", frame, "TOPRIGHT", -1, -184)
+    b:SetScript("OnClick", function() setView("eng") end)
+    b.mark = b:CreateTexture(nil, "OVERLAY")
+    b.mark:SetPoint("TOPRIGHT", -1, -1)
+    b.mark:SetPoint("BOTTOMRIGHT", -1, 1)
+    b.mark:SetWidth(3)
+    setColor(b.mark, 0.90, 0.72, 0.25, 1)
+    b.base = { 0.018, 0.022, 0.034, 1 }; b.hover = { 0.050, 0.060, 0.088, 1 }; b.lockc = { 0.058, 0.070, 0.102, 1 }
+    local lock, unlock = b.LockHighlight, b.UnlockHighlight
+    b.LockHighlight = function(self) self:SetWidth(102); lock(self) end
+    b.UnlockHighlight = function(self) self:SetWidth(94); unlock(self) end
+    b.paint(false)
+    viewBtns.eng = b
+  end
+  -- the Cooking tab hangs under the other profession tabs
+  do
+    local b = flatButton(frame, 94, 30, nil, true)
+    b:SetPoint("TOPLEFT", frame, "TOPRIGHT", -1, -184)
+    b:SetScript("OnClick", function() setView("cook") end)
+    b.mark = b:CreateTexture(nil, "OVERLAY")
+    b.mark:SetPoint("TOPRIGHT", -1, -1)
+    b.mark:SetPoint("BOTTOMRIGHT", -1, 1)
+    b.mark:SetWidth(3)
+    setColor(b.mark, 0.90, 0.72, 0.25, 1)
+    b.base = { 0.018, 0.022, 0.034, 1 }; b.hover = { 0.050, 0.060, 0.088, 1 }; b.lockc = { 0.058, 0.070, 0.102, 1 }
+    local lock, unlock = b.LockHighlight, b.UnlockHighlight
+    b.LockHighlight = function(self) self:SetWidth(102); lock(self) end
+    b.UnlockHighlight = function(self) self:SetWidth(94); unlock(self) end
+    b.paint(false)
+    viewBtns.cook = b
+  end
+  -- the First Aid tab hangs under the other profession tabs
+  do
+    local b = flatButton(frame, 94, 30, nil, true)
+    b:SetPoint("TOPLEFT", frame, "TOPRIGHT", -1, -184)
+    b:SetScript("OnClick", function() setView("faid") end)
+    b.mark = b:CreateTexture(nil, "OVERLAY")
+    b.mark:SetPoint("TOPRIGHT", -1, -1)
+    b.mark:SetPoint("BOTTOMRIGHT", -1, 1)
+    b.mark:SetWidth(3)
+    setColor(b.mark, 0.90, 0.72, 0.25, 1)
+    b.base = { 0.018, 0.022, 0.034, 1 }; b.hover = { 0.050, 0.060, 0.088, 1 }; b.lockc = { 0.058, 0.070, 0.102, 1 }
+    local lock, unlock = b.LockHighlight, b.UnlockHighlight
+    b.LockHighlight = function(self) self:SetWidth(102); lock(self) end
+    b.UnlockHighlight = function(self) self:SetWidth(94); unlock(self) end
+    b.paint(false)
+    viewBtns.faid = b
+  end
+  -- the Herbalism tab hangs under the other profession tabs
+  do
+    local b = flatButton(frame, 94, 30, nil, true)
+    b:SetPoint("TOPLEFT", frame, "TOPRIGHT", -1, -184)
+    b:SetScript("OnClick", function() setView("herb") end)
+    b.mark = b:CreateTexture(nil, "OVERLAY")
+    b.mark:SetPoint("TOPRIGHT", -1, -1)
+    b.mark:SetPoint("BOTTOMRIGHT", -1, 1)
+    b.mark:SetWidth(3)
+    setColor(b.mark, 0.90, 0.72, 0.25, 1)
+    b.base = { 0.018, 0.022, 0.034, 1 }; b.hover = { 0.050, 0.060, 0.088, 1 }; b.lockc = { 0.058, 0.070, 0.102, 1 }
+    local lock, unlock = b.LockHighlight, b.UnlockHighlight
+    b.LockHighlight = function(self) self:SetWidth(102); lock(self) end
+    b.UnlockHighlight = function(self) self:SetWidth(94); unlock(self) end
+    b.paint(false)
+    viewBtns.herb = b
+  end
+  -- the Fishing tab hangs under the other profession tabs
+  do
+    local b = flatButton(frame, 94, 30, nil, true)
+    b:SetPoint("TOPLEFT", frame, "TOPRIGHT", -1, -184)
+    b:SetScript("OnClick", function() setView("fish") end)
+    b.mark = b:CreateTexture(nil, "OVERLAY")
+    b.mark:SetPoint("TOPRIGHT", -1, -1)
+    b.mark:SetPoint("BOTTOMRIGHT", -1, 1)
+    b.mark:SetWidth(3)
+    setColor(b.mark, 0.90, 0.72, 0.25, 1)
+    b.base = { 0.018, 0.022, 0.034, 1 }; b.hover = { 0.050, 0.060, 0.088, 1 }; b.lockc = { 0.058, 0.070, 0.102, 1 }
+    local lock, unlock = b.LockHighlight, b.UnlockHighlight
+    b.LockHighlight = function(self) self:SetWidth(102); lock(self) end
+    b.UnlockHighlight = function(self) self:SetWidth(94); unlock(self) end
+    b.paint(false)
+    viewBtns.fish = b
   end
 
   local setsBtn = flatButton(frame, 76, 26, "Sets v")
@@ -3717,6 +3916,17 @@ refresh = function()
   end
   if viewMode ~= "quests" and GearExportQuestUI then GearExportQuestUI.hide() end
   if viewMode ~= "smith" and FatchysSmith then pcall(FatchysSmith.hide) end
+  if viewMode ~= "mine" and FatchysMine then pcall(FatchysMine.hide) end
+  if viewMode ~= "leather" and FatchysLeather then pcall(FatchysLeather.hide) end
+  if viewMode ~= "skin" and FatchysSkin then pcall(FatchysSkin.hide) end
+  if viewMode ~= "ench" and FatchysEnchant then pcall(FatchysEnchant.hide) end
+  if viewMode ~= "alch" and FatchysAlch then pcall(FatchysAlch.hide) end
+  if viewMode ~= "tail" and FatchysTailor then pcall(FatchysTailor.hide) end
+  if viewMode ~= "eng" and FatchysEngineer then pcall(FatchysEngineer.hide) end
+  if viewMode ~= "cook" and FatchysCook then pcall(FatchysCook.hide) end
+  if viewMode ~= "faid" and FatchysFirstAid then pcall(FatchysFirstAid.hide) end
+  if viewMode ~= "herb" and FatchysHerb then pcall(FatchysHerb.hide) end
+  if viewMode ~= "fish" and FatchysFish then pcall(FatchysFish.hide) end
   if viewMode ~= "talents" and viewMode ~= "runs" and viewMode ~= "raids" and GX.hideExtra then pcall(GX.hideExtra) end
   if viewMode == "gear" then
     content:SetHeight(y)
@@ -3732,6 +3942,72 @@ refresh = function()
     if FatchysSmith then
       local okB, smithH = pcall(FatchysSmith.render, content, content:GetWidth(), function(h) content:SetHeight(h) end)
       if okB and tonumber(smithH) then content:SetHeight(smithH) else print("|cffff4040Fatchy's Gear & Class Helper blacksmith tab error:|r " .. tostring(smithH)) end
+    end
+  elseif viewMode == "mine" then
+    if panel then panel:Hide() end
+    if FatchysMine then
+      local okM, mineH = pcall(FatchysMine.render, content, content:GetWidth(), function(h) content:SetHeight(h) end)
+      if okM and tonumber(mineH) then content:SetHeight(mineH) else print("|cffff4040Fatchy's Gear & Class Helper mining tab error:|r " .. tostring(mineH)) end
+    end
+  elseif viewMode == "leather" then
+    if panel then panel:Hide() end
+    if FatchysLeather then
+      local ok_leather, h_leather = pcall(FatchysLeather.render, content, content:GetWidth(), function(h) content:SetHeight(h) end)
+      if ok_leather and tonumber(h_leather) then content:SetHeight(h_leather) else print("|cffff4040Fatchy's Gear & Class Helper leatherworking tab error:|r " .. tostring(h_leather)) end
+    end
+  elseif viewMode == "skin" then
+    if panel then panel:Hide() end
+    if FatchysSkin then
+      local ok_skin, h_skin = pcall(FatchysSkin.render, content, content:GetWidth(), function(h) content:SetHeight(h) end)
+      if ok_skin and tonumber(h_skin) then content:SetHeight(h_skin) else print("|cffff4040Fatchy's Gear & Class Helper skinning tab error:|r " .. tostring(h_skin)) end
+    end
+  elseif viewMode == "ench" then
+    if panel then panel:Hide() end
+    if FatchysEnchant then
+      local ok_ench, h_ench = pcall(FatchysEnchant.render, content, content:GetWidth(), function(h) content:SetHeight(h) end)
+      if ok_ench and tonumber(h_ench) then content:SetHeight(h_ench) else print("|cffff4040Fatchy's Gear & Class Helper enchanting tab error:|r " .. tostring(h_ench)) end
+    end
+  elseif viewMode == "alch" then
+    if panel then panel:Hide() end
+    if FatchysAlch then
+      local ok_alch, h_alch = pcall(FatchysAlch.render, content, content:GetWidth(), function(h) content:SetHeight(h) end)
+      if ok_alch and tonumber(h_alch) then content:SetHeight(h_alch) else print("|cffff4040Fatchy's Gear & Class Helper alchemy tab error:|r " .. tostring(h_alch)) end
+    end
+  elseif viewMode == "tail" then
+    if panel then panel:Hide() end
+    if FatchysTailor then
+      local ok_tail, h_tail = pcall(FatchysTailor.render, content, content:GetWidth(), function(h) content:SetHeight(h) end)
+      if ok_tail and tonumber(h_tail) then content:SetHeight(h_tail) else print("|cffff4040Fatchy's Gear & Class Helper tailoring tab error:|r " .. tostring(h_tail)) end
+    end
+  elseif viewMode == "eng" then
+    if panel then panel:Hide() end
+    if FatchysEngineer then
+      local ok_eng, h_eng = pcall(FatchysEngineer.render, content, content:GetWidth(), function(h) content:SetHeight(h) end)
+      if ok_eng and tonumber(h_eng) then content:SetHeight(h_eng) else print("|cffff4040Fatchy's Gear & Class Helper engineering tab error:|r " .. tostring(h_eng)) end
+    end
+  elseif viewMode == "cook" then
+    if panel then panel:Hide() end
+    if FatchysCook then
+      local ok_cook, h_cook = pcall(FatchysCook.render, content, content:GetWidth(), function(h) content:SetHeight(h) end)
+      if ok_cook and tonumber(h_cook) then content:SetHeight(h_cook) else print("|cffff4040Fatchy's Gear & Class Helper cooking tab error:|r " .. tostring(h_cook)) end
+    end
+  elseif viewMode == "faid" then
+    if panel then panel:Hide() end
+    if FatchysFirstAid then
+      local ok_faid, h_faid = pcall(FatchysFirstAid.render, content, content:GetWidth(), function(h) content:SetHeight(h) end)
+      if ok_faid and tonumber(h_faid) then content:SetHeight(h_faid) else print("|cffff4040Fatchy's Gear & Class Helper first aid tab error:|r " .. tostring(h_faid)) end
+    end
+  elseif viewMode == "herb" then
+    if panel then panel:Hide() end
+    if FatchysHerb then
+      local ok_herb, h_herb = pcall(FatchysHerb.render, content, content:GetWidth(), function(h) content:SetHeight(h) end)
+      if ok_herb and tonumber(h_herb) then content:SetHeight(h_herb) else print("|cffff4040Fatchy's Gear & Class Helper herbalism tab error:|r " .. tostring(h_herb)) end
+    end
+  elseif viewMode == "fish" then
+    if panel then panel:Hide() end
+    if FatchysFish then
+      local ok_fish, h_fish = pcall(FatchysFish.render, content, content:GetWidth(), function(h) content:SetHeight(h) end)
+      if ok_fish and tonumber(h_fish) then content:SetHeight(h_fish) else print("|cffff4040Fatchy's Gear & Class Helper fishing tab error:|r " .. tostring(h_fish)) end
     end
   elseif viewMode == "quests" then
     if panel then panel:Hide() end
@@ -4084,6 +4360,17 @@ local function migrateDB()
   if db.spec and SPECS[db.spec] then spec = db.spec end
   if db.view == "gear" or db.view == "stats" or db.view == "quests" or db.view == "talents" or db.view == "runs" or db.view == "raids" then viewMode = db.view end
   if db.view == "smith" and FatchysSmith and FatchysSmith.has and FatchysSmith.has() then viewMode = "smith" end
+  if db.view == "mine" and FatchysMine and FatchysMine.has and FatchysMine.has() then viewMode = "mine" end
+  if db.view == "leather" and FatchysLeather and FatchysLeather.has and FatchysLeather.has() then viewMode = "leather" end
+  if db.view == "skin" and FatchysSkin and FatchysSkin.has and FatchysSkin.has() then viewMode = "skin" end
+  if db.view == "ench" and FatchysEnchant and FatchysEnchant.has and FatchysEnchant.has() then viewMode = "ench" end
+  if db.view == "alch" and FatchysAlch and FatchysAlch.has and FatchysAlch.has() then viewMode = "alch" end
+  if db.view == "tail" and FatchysTailor and FatchysTailor.has and FatchysTailor.has() then viewMode = "tail" end
+  if db.view == "eng" and FatchysEngineer and FatchysEngineer.has and FatchysEngineer.has() then viewMode = "eng" end
+  if db.view == "cook" and FatchysCook and FatchysCook.has and FatchysCook.has() then viewMode = "cook" end
+  if db.view == "faid" and FatchysFirstAid and FatchysFirstAid.has and FatchysFirstAid.has() then viewMode = "faid" end
+  if db.view == "herb" and FatchysHerb and FatchysHerb.has and FatchysHerb.has() then viewMode = "herb" end
+  if db.view == "fish" and FatchysFish and FatchysFish.has and FatchysFish.has() then viewMode = "fish" end
 end
 
 local bankOpen = false

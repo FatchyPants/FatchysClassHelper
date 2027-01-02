@@ -9,6 +9,17 @@
 FatchysClassHelperPreview.lua
 FatchysDrops.lua
 FatchysBlacksmithing.lua
+FatchysMining.lua
+FatchysLeatherworking.lua
+FatchysSkinning.lua
+FatchysEnchanting.lua
+FatchysFishing.lua
+FatchysHerbalism.lua
+FatchysFirstAid.lua
+FatchysCooking.lua
+FatchysEngineering.lua
+FatchysTailoring.lua
+FatchysAlchemy.lua
 GearExportData.lua
 GearExportEnchants.lua
 GearExportQuestData.lua
